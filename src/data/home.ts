@@ -14,7 +14,7 @@ export const homeText = {
       ["10", "ready designs"],
       ["7 days", "to go live"],
       ["4", "languages"],
-      ["2", "offices: India & Germany"],
+      ["3", "offices: India, Germany & USA"],
     ],
     demo: {
       eyebrow: "try it yourself",
@@ -72,7 +72,7 @@ export const homeText = {
       ],
       cta: "see full pricing",
     },
-    global: { eyebrow: "global delivery", title: "one team,", accent: "two continents." },
+    global: { eyebrow: "global delivery", title: "one team,", accent: "three continents." },
   },
   de: {
     badge: "Festpreise · in wenigen Tagen live",
@@ -86,7 +86,7 @@ export const homeText = {
       ["10", "fertige Designs"],
       ["7 Tage", "bis zum Start"],
       ["4", "Sprachen"],
-      ["2", "Standorte: Indien & Kiel"],
+      ["3", "Standorte: Indien, Kiel & USA"],
     ],
     demo: {
       eyebrow: "selbst ausprobieren",
@@ -129,6 +129,6 @@ export const homeText = {
       ],
     },
     pricing: null,
-    global: { eyebrow: "globale umsetzung", title: "ein team,", accent: "zwei kontinente." },
+    global: { eyebrow: "globale umsetzung", title: "ein team,", accent: "drei kontinente." },
   },
 } satisfies Record<Lang, unknown>;

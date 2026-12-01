@@ -58,6 +58,7 @@ function orgJsonLd(lang: Lang) {
           streetAddress: o.postal!.street,
           postalCode: o.postal!.postalCode,
           addressLocality: o.postal!.city,
+          ...(o.postal!.region ? { addressRegion: o.postal!.region } : {}),
           addressCountry: o.postal!.countryCode,
         })),
     ],

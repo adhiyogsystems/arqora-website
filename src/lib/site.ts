@@ -45,16 +45,16 @@ export const siteText: Record<Lang, { tagline: string; description: string; loca
     tagline: "Tech solutions for every business.",
     description:
       "Arqora Technology Solutions builds websites, apps, CRM and business software, and data and automation solutions for businesses worldwide.",
-    location: "India · Germany",
+    location: "India · Germany · USA",
     seoTitle: "Arqora | Web, App & Custom Software Development Company",
     seoDescription:
-      "Global software development partner with teams in India and Germany: websites and SEO, PWA and mobile apps, custom CRM, dashboards and automation. Fixed quotes.",
+      "Global software development partner with offices in India, Germany and the USA: websites and SEO, PWA and mobile apps, custom CRM, dashboards and automation. Fixed quotes.",
   },
   de: {
     tagline: "Tech-Lösungen für jedes Unternehmen.",
     description:
       "Arqora Technology Solutions entwickelt Websites, Apps, CRM- und Unternehmenssoftware sowie Daten- und Automatisierungslösungen für Unternehmen weltweit.",
-    location: "Indien · Deutschland",
+    location: "Indien · Deutschland · USA",
     seoTitle: "Arqora | Web-, App- & Softwareentwicklung aus Kiel und Indien",
     seoDescription:
       "Ihr Partner für Softwareentwicklung: Websites & SEO, PWA- und App-Entwicklung, individuelle CRM-Software, Dashboards und Automatisierung. Festpreisangebote.",
@@ -93,7 +93,7 @@ export type Office = {
   /** Office-specific email. Empty hides it. */
   email?: string;
   /** For search engines. */
-  postal?: { street: string; postalCode: string; city: string; countryCode: string };
+  postal?: { street: string; postalCode: string; city: string; region?: string; countryCode: string };
 };
 
 const kielStreet = ["KITZ – Kieler Innovations- und Technologiezentrum", "Schauenburgerstraße 116"];
@@ -117,6 +117,17 @@ export const offices: Office[] = [
     phone: "", // TODO: add the German mobile number
     email: "arqoratech@gmx.de",
     postal: { street: "Schauenburgerstraße 116", postalCode: "24118", city: "Kiel", countryCode: "DE" },
+  },
+  {
+    key: "us",
+    country: { en: "USA", de: "USA" },
+    label: { en: "San Carlos office", de: "Büro San Carlos" },
+    lines: {
+      en: [site.name, "1500 Laurel Street", "San Carlos, CA 94070, USA"],
+      de: [site.name, "1500 Laurel Street", "San Carlos, CA 94070, USA"],
+    },
+    phone: "",
+    postal: { street: "1500 Laurel Street", postalCode: "94070", city: "San Carlos", region: "CA", countryCode: "US" },
   },
 ];
 

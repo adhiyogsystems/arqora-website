@@ -21,7 +21,7 @@ export const faqs: Record<Lang, { q: string; a: string }[]> = {
     },
     {
       q: "Do you work with clients outside India?",
-      a: "Yes. We work online with clients anywhere, have an office in Kiel, Germany, and plan calls around your time zone.",
+      a: "Yes. We work online with clients anywhere, have offices in Kiel, Germany and San Carlos, USA, and plan calls around your time zone.",
     },
     {
       q: "Who owns the code and data?",
@@ -63,7 +63,7 @@ export const faqs: Record<Lang, { q: string; a: string }[]> = {
     },
     {
       q: "Arbeiten Sie mit Kunden außerhalb Indiens?",
-      a: "Ja. Wir arbeiten online mit Kunden auf der ganzen Welt, haben einen Standort in Kiel und planen Termine passend zu Ihrer Zeitzone.",
+      a: "Ja. Wir arbeiten online mit Kunden auf der ganzen Welt, haben Standorte in Kiel und San Carlos (USA) und planen Termine passend zu Ihrer Zeitzone.",
     },
     {
       q: "Wem gehören Code und Daten?",

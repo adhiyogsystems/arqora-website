@@ -54,12 +54,12 @@ const en = {
   global: {
     eyebrow: "global delivery",
     title: "one team,",
-    accent: "two continents.",
-    text: "Engineering in India, with a presence in Kiel, Germany. We work in English and German, plan calls in your time zone, and deliver to clients anywhere.",
+    accent: "three continents.",
+    text: "Engineering in India, with offices in Kiel, Germany and San Carlos, USA. We work in English and German, plan calls in your time zone, and deliver to clients anywhere.",
     points: [
       ["india", "Engineering and delivery"],
       ["germany", "Kiel office for European clients"],
-      ["worldwide", "Online projects in any time zone"],
+      ["USA", "San Carlos office for US clients"],
       ["4 languages", "English, German, Hindi, Marathi"],
     ],
   },
@@ -231,12 +231,12 @@ const de: Dict = {
   global: {
     eyebrow: "weltweite umsetzung",
     title: "ein team,",
-    accent: "zwei kontinente.",
-    text: "Entwicklung in Indien, mit Standort in Kiel. Wir arbeiten auf Deutsch und Englisch, planen Termine in Ihrer Zeitzone und liefern an Kunden überall auf der Welt.",
+    accent: "drei kontinente.",
+    text: "Entwicklung in Indien, mit Standorten in Kiel und San Carlos (USA). Wir arbeiten auf Deutsch und Englisch, planen Termine in Ihrer Zeitzone und liefern an Kunden überall auf der Welt.",
     points: [
       ["indien", "Entwicklung und Umsetzung"],
       ["deutschland", "Büro Kiel für europäische Kunden"],
-      ["weltweit", "Online-Projekte in jeder Zeitzone"],
+      ["USA", "Büro San Carlos für Kunden in den USA"],
       ["4 sprachen", "Deutsch, Englisch, Hindi, Marathi"],
     ],
   },

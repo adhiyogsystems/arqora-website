@@ -352,7 +352,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      {/* Global: two offices, compact */}
+      {/* Global: our offices, compact */}
       <section data-theme="light" className="bg-white py-24 sm:py-28">
         <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
