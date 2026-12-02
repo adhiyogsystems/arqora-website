@@ -24,6 +24,17 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // The old Vercel address keeps working, but sends people (and Google) to the real domain.
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "arqoratech.vercel.app" }],
+        destination: "https://www.arqoratech.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

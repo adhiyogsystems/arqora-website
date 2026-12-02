@@ -1,6 +1,6 @@
 # Arqora: Global SEO & Growth Strategy
 
-Arqora Technology Solutions, a brand of Adhiyog Systems (India). Website: `arqoratech.vercel.app` → `arqoratech.com` once bought.
+Arqora Technology Solutions, a brand of Adhiyog Systems (India). Website: `www.arqoratech.com` (live since Dec 2026; `arqoratech.com` and `arqoratech.vercel.app` redirect there).
 Languages: English (`/`, global) and German (`/de`, DACH). Last reviewed: November 2026.
 
 **Legend:** ✅ done in code · 🔧 next code task · 👤 owner action (you or your partner) · 📊 measure

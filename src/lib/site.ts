@@ -3,18 +3,15 @@ import type { Lang } from "@/i18n/config";
 /**
  * One place for everything that identifies the business.
  *
- * The public address follows Vercel's production domain automatically: today
- * arqoratech.vercel.app, and the custom domain (e.g. arqoratech.com) as soon as
- * it is connected and set as the production domain in Vercel. Canonical links,
- * hreflang and the sitemap all use this, so they never point at a domain we
- * do not serve. NEXT_PUBLIC_SITE_URL overrides it if ever needed.
+ * The public address is www.arqoratech.com (arqoratech.com and the old
+ * arqoratech.vercel.app both redirect there). Canonical links, hreflang and
+ * the sitemap all use it. NEXT_PUBLIC_SITE_URL overrides it if ever needed.
  */
-const FALLBACK_URL = "https://arqoratech.vercel.app";
+const PRODUCTION_URL = "https://www.arqoratech.com";
 
 function resolveSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return process.env.NODE_ENV === "production" ? FALLBACK_URL : "http://localhost:3000";
+  return process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000";
 }
 
 export const siteUrl = new URL(resolveSiteUrl());
