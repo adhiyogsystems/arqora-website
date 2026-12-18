@@ -16,6 +16,8 @@ const live: Record<string, boolean> = {
   "crm-software": true,
   "data-automation": true,
   "ai-automation": true,
+  "google-growth": true,
+  consulting: true,
   "government-projects": true,
 };
 
@@ -97,6 +99,38 @@ const en: Service[] = [
       "Monitoring and monthly improvements",
     ],
     goodFor: ["Clinics and service businesses", "Sales and support teams", "E-commerce and retail", "Agencies"],
+  },
+  {
+    slug: "google-growth",
+    title: "Google Profile & Digital Management",
+    short: "Get found on Google, collect reviews and let us run your digital presence every month.",
+    intro:
+      "We set up and manage your Google Business Profile, local and technical SEO, reviews, social pages and ads, so customers find you first and choose you. One team looks after your whole digital presence, with a simple report every month.",
+    includes: [
+      "Google Business Profile setup, verification and weekly posts",
+      "Local SEO, Google Maps ranking and citations",
+      "Technical SEO, schema markup and Search Console",
+      "Review collection with QR codes and WhatsApp links",
+      "Social media pages, content calendars and Google Ads",
+      "Monthly report on calls, direction requests and rankings",
+    ],
+    goodFor: ["Clinics and hospitals", "Restaurants, hotels and shops", "Schools and coaching classes", "Companies selling in several cities"],
+  },
+  {
+    slug: "consulting",
+    title: "Tech Consultation & Digital Strategy",
+    short: "Clear technical advice before you spend: what to build, in which order, and with which stack.",
+    intro:
+      "Not sure what to build or who to trust? Our engineers review your idea, your current systems and your budget, and give you a written plan: the right architecture, a realistic roadmap and honest costs, whether or not you build it with us.",
+    includes: [
+      "Product and architecture review for new ideas",
+      "Audit of your existing website, software and data",
+      "Technology stack, cloud and security recommendations",
+      "Roadmap, budget and phased delivery plan",
+      "Digital transformation for clinics, hospitals and institutions",
+      "Fractional CTO and technical due diligence",
+    ],
+    goodFor: ["Founders and startups", "Hospitals and institutions", "Owners replacing old software", "Teams that need a second opinion"],
   },
   {
     slug: "government-projects",
@@ -195,6 +229,38 @@ const de: Service[] = [
     goodFor: ["Praxen und Dienstleister", "Vertriebs- und Supportteams", "E-Commerce und Handel", "Agenturen"],
   },
   {
+    slug: "google-growth",
+    title: "Google-Profil & Digitalmanagement",
+    short: "Bei Google gefunden werden, Bewertungen sammeln und Ihre digitale Präsenz monatlich betreuen lassen.",
+    intro:
+      "Wir richten Ihr Google-Unternehmensprofil, lokale und technische SEO, Bewertungen, Social-Media-Seiten und Anzeigen ein und betreuen sie laufend, damit Kunden Sie zuerst finden und wählen. Ein Team kümmert sich um Ihre gesamte digitale Präsenz, mit einem einfachen Monatsbericht.",
+    includes: [
+      "Einrichtung, Verifizierung und wöchentliche Beiträge im Google-Unternehmensprofil",
+      "Lokale SEO, Google-Maps-Ranking und Branchenverzeichnisse",
+      "Technische SEO, strukturierte Daten und Search Console",
+      "Bewertungen sammeln mit QR-Codes und WhatsApp-Links",
+      "Social-Media-Seiten, Redaktionspläne und Google Ads",
+      "Monatsbericht zu Anrufen, Routenanfragen und Rankings",
+    ],
+    goodFor: ["Praxen und Kliniken", "Restaurants, Hotels und Geschäfte", "Schulen und Bildungsanbieter", "Unternehmen mit mehreren Standorten"],
+  },
+  {
+    slug: "consulting",
+    title: "IT-Beratung & Digitalstrategie",
+    short: "Klare technische Beratung vor der Investition: was gebaut wird, in welcher Reihenfolge und mit welchem Stack.",
+    intro:
+      "Sie sind unsicher, was Sie bauen sollen oder wem Sie vertrauen können? Unsere Entwickler prüfen Ihre Idee, Ihre Systeme und Ihr Budget und liefern einen schriftlichen Plan: die passende Architektur, eine realistische Roadmap und ehrliche Kosten, egal ob Sie mit uns bauen oder nicht.",
+    includes: [
+      "Produkt- und Architekturprüfung für neue Ideen",
+      "Analyse Ihrer bestehenden Website, Software und Daten",
+      "Empfehlungen zu Technologie-Stack, Cloud und Sicherheit",
+      "Roadmap, Budget und Plan für die schrittweise Umsetzung",
+      "Digitalisierung für Praxen, Kliniken und Institutionen",
+      "Fractional CTO und technische Due Diligence",
+    ],
+    goodFor: ["Gründer und Start-ups", "Kliniken und Institutionen", "Inhaber, die alte Software ersetzen", "Teams, die eine zweite Meinung brauchen"],
+  },
+  {
     slug: "government-projects",
     title: "Projekte für Behörden & Institutionen",
     short: "Portale, Digitalisierung und öffentliche Aufträge, mit erfahrenen Partnern.",
@@ -268,6 +334,26 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
         { q: "Do you use n8n, Zapier or custom code?", a: "Whatever fits. We often use n8n because it is flexible and can run on your own server, and we write custom code where reliability or cost matters." },
       ],
     },
+    "google-growth": {
+      seoTitle: "Google Business Profile, Local SEO & Digital Marketing Management",
+      seoDescription:
+        "Google Business Profile setup, local SEO, review generation and monthly digital management for clinics, hospitals, hotels, schools and local businesses. Be found first on Google Maps.",
+      faqs: [
+        { q: "How do I get my business to show on Google Maps?", a: "We create and verify your Google Business Profile, complete every field, add photos, services and posts, and build consistent listings so Google trusts and ranks you in your area." },
+        { q: "How long does local SEO take to show results?", a: "Profile and review improvements often show within weeks. Competitive searches usually take three to six months of steady work, which is why we report calls, direction requests and rankings every month." },
+        { q: "Can you manage everything for us?", a: "Yes. Our digital management plan covers your Google profile, SEO, reviews, social pages, ads and website updates, with one monthly report." },
+      ],
+    },
+    consulting: {
+      seoTitle: "Technology Consulting & Digital Transformation Services",
+      seoDescription:
+        "Independent technology consulting: architecture review, software audits, technology stack advice, roadmaps and fractional CTO support for startups, hospitals and institutions.",
+      faqs: [
+        { q: "What do I get from a tech consultation?", a: "A written plan: recommended architecture and stack, a phased roadmap, realistic costs and risks. You can use it with us or with any other team." },
+        { q: "Do I have to build with Arqora afterwards?", a: "No. The advice is yours to use however you like, and we say so plainly if a simpler or cheaper option fits better." },
+        { q: "Can you review software we already have?", a: "Yes. We audit code, hosting, security, performance and data, then tell you what to keep, fix or replace." },
+      ],
+    },
     "government-projects": {
       seoTitle: "Government & Public Sector Software Development",
       seoDescription:
@@ -328,6 +414,26 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
         { q: "Was kann KI-Automatisierung für ein kleines Unternehmen leisten?", a: "Kundenfragen rund um die Uhr beantworten, Leads erfassen und nachfassen, Termine buchen, Rechnungen und Formulare auslesen und Daten zwischen Ihren Werkzeugen übertragen. Die meisten starten mit der Aufgabe, die am meisten Arbeitszeit kostet." },
         { q: "Was ist ein KI-Automatisierungs-Sprint?", a: "Ein zweiwöchiges Projekt zum Festpreis: Wir wählen mit Ihnen 2–3 wertvolle Workflows aus, bauen und testen sie und übergeben sie mit Überwachung. Ergebnisse sehen Sie in Tagen, nicht Monaten." },
         { q: "Nutzen Sie n8n, Zapier oder eigenen Code?", a: "Was am besten passt. Oft setzen wir n8n ein, weil es flexibel ist und auf Ihrem eigenen Server laufen kann, und schreiben eigenen Code, wo Zuverlässigkeit oder Kosten es erfordern." },
+      ],
+    },
+    "google-growth": {
+      seoTitle: "Google-Unternehmensprofil, lokale SEO & Digitalmanagement",
+      seoDescription:
+        "Einrichtung des Google-Unternehmensprofils, lokale SEO, Bewertungsgewinnung und monatliches Digitalmanagement für Praxen, Kliniken, Hotels, Schulen und lokale Unternehmen.",
+      faqs: [
+        { q: "Wie erscheint mein Unternehmen bei Google Maps?", a: "Wir legen Ihr Google-Unternehmensprofil an, verifizieren es, füllen alle Felder aus, ergänzen Fotos, Leistungen und Beiträge und bauen konsistente Einträge auf, damit Google Ihnen in Ihrer Region vertraut." },
+        { q: "Wie lange dauert lokale SEO bis zu Ergebnissen?", a: "Verbesserungen bei Profil und Bewertungen zeigen sich oft nach Wochen. Umkämpfte Suchbegriffe brauchen meist drei bis sechs Monate stetiger Arbeit, deshalb berichten wir monatlich über Anrufe, Routenanfragen und Rankings." },
+        { q: "Können Sie alles für uns übernehmen?", a: "Ja. Unser Digitalmanagement umfasst Google-Profil, SEO, Bewertungen, Social-Media-Seiten, Anzeigen und Website-Pflege, mit einem Monatsbericht." },
+      ],
+    },
+    consulting: {
+      seoTitle: "IT-Beratung & digitale Transformation",
+      seoDescription:
+        "Unabhängige IT-Beratung: Architekturprüfung, Software-Audits, Stack-Empfehlungen, Roadmaps und Fractional-CTO-Unterstützung für Start-ups, Kliniken und Institutionen.",
+      faqs: [
+        { q: "Was erhalte ich von einer IT-Beratung?", a: "Einen schriftlichen Plan: empfohlene Architektur und Stack, eine schrittweise Roadmap, realistische Kosten und Risiken. Sie können ihn mit uns oder jedem anderen Team umsetzen." },
+        { q: "Muss ich danach mit Arqora bauen?", a: "Nein. Der Rat gehört Ihnen, und wir sagen offen, wenn eine einfachere oder günstigere Lösung besser passt." },
+        { q: "Können Sie bestehende Software prüfen?", a: "Ja. Wir prüfen Code, Hosting, Sicherheit, Performance und Daten und sagen Ihnen, was Sie behalten, reparieren oder ersetzen sollten." },
       ],
     },
     "government-projects": {

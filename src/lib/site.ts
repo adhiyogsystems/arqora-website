@@ -39,22 +39,22 @@ export const payments = {
 
 export const siteText: Record<Lang, { tagline: string; description: string; location: string; seoTitle: string; seoDescription: string }> = {
   en: {
-    tagline: "Tech solutions for every business.",
+    tagline: "Software, AI and digital growth for businesses that lead.",
     description:
-      "Arqora Technology Solutions builds websites, apps, CRM and business software, and data and automation solutions for businesses worldwide.",
+      "Arqora Technology Solutions is a full-stack technology company: custom software and apps, AI automation, hospital management software, Google Business Profile and digital management, and tech consulting for businesses worldwide.",
     location: "India · Germany · USA",
-    seoTitle: "Arqora | Web, App & Custom Software Development Company",
+    seoTitle: "Arqora | Software, AI, Hospital Software & Google Growth",
     seoDescription:
-      "Global software development partner with offices in India, Germany and the USA: websites and SEO, PWA and mobile apps, custom CRM, dashboards and automation. Fixed quotes.",
+      "Full-stack software company in India, Germany and USA: custom software, mobile apps, AI chatbots and automation, hospital management software (offline and online), Google Business Profile, SEO and tech consulting.",
   },
   de: {
-    tagline: "Tech-Lösungen für jedes Unternehmen.",
+    tagline: "Software, KI und digitales Wachstum für Unternehmen mit Anspruch.",
     description:
-      "Arqora Technology Solutions entwickelt Websites, Apps, CRM- und Unternehmenssoftware sowie Daten- und Automatisierungslösungen für Unternehmen weltweit.",
+      "Arqora Technology Solutions ist ein Full-Stack-Technologieunternehmen: individuelle Software und Apps, KI-Automatisierung, Krankenhaus-Software, Google-Unternehmensprofil und Digitalmanagement sowie IT-Beratung für Unternehmen weltweit.",
     location: "Indien · Deutschland · USA",
-    seoTitle: "Arqora | Web-, App- & Softwareentwicklung aus Kiel und Indien",
+    seoTitle: "Arqora | Software, KI, Klinik-Software & Google-Wachstum",
     seoDescription:
-      "Ihr Partner für Softwareentwicklung: Websites & SEO, PWA- und App-Entwicklung, individuelle CRM-Software, Dashboards und Automatisierung. Festpreisangebote.",
+      "Full-Stack-Softwareunternehmen in Indien, Deutschland und den USA: individuelle Software, Apps, KI-Chatbots und Automatisierung, Krankenhaus-Software (offline und online), Google-Profil, SEO und IT-Beratung.",
   },
 };
 

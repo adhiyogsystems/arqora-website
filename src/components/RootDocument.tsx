@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 
 import { Footer } from "@/components/Footer";
+import { liveServices } from "@/data/services";
 import { Header } from "@/components/Header";
 import type { Lang } from "@/i18n/config";
 import { ogImage } from "@/i18n/config";
@@ -45,6 +46,13 @@ function orgJsonLd(lang: Lang) {
     legalName: legal.operator,
     parentOrganization: { "@type": "Organization", name: legal.operator, address: { "@type": "PostalAddress", addressCountry: "IN" } },
     slogan: siteText[lang].tagline,
+    knowsAbout: ["Full-stack software development", "Mobile app development", "Hospital management software", "AI automation and chatbots", "Google Business Profile management", "Search engine optimization", "Technology consulting", "CRM and business software"],
+    areaServed: "Worldwide",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Arqora services",
+      itemListElement: liveServices("en").map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.short } })),
+    },
     url: siteUrl.toString(),
     description: siteText[lang].description,
     email: site.email,

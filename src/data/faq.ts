@@ -4,6 +4,18 @@ import type { Lang } from "@/i18n/config";
 export const faqs: Record<Lang, { q: string; a: string }[]> = {
   en: [
     {
+      q: "Do you build hospital management software?",
+      a: "Yes. Arqora HMS is our flagship hospital management system: OPD, IPD, billing, pharmacy, lab and dashboards, designed to work offline and sync online. It is in early access, and we also build custom healthcare software.",
+    },
+    {
+      q: "Can you manage our Google Business Profile and SEO?",
+      a: "Yes. We set up and manage your Google Business Profile, local and technical SEO, reviews, social pages and ads, with a simple monthly report.",
+    },
+    {
+      q: "Do you offer AI services?",
+      a: "Yes: AI chatbots for WhatsApp and websites, document and email agents, and workflow automation. Most clients start with a two-week AI Automation Sprint.",
+    },
+    {
       q: "What does Arqora do?",
       a: "We design and build websites, apps, CRM and business software, and data and automation tools. One partner for the technology your business runs on, from the first website to the systems behind it.",
     },
@@ -45,6 +57,18 @@ export const faqs: Record<Lang, { q: string; a: string }[]> = {
     },
   ],
   de: [
+    {
+      q: "Entwickeln Sie Krankenhaus-Software?",
+      a: "Ja. Arqora HMS ist unser Flaggschiff-Produkt: Ambulanz, Station, Abrechnung, Apotheke, Labor und Dashboards, konzipiert für Offline-Betrieb mit Online-Synchronisation. Es befindet sich im Early Access, und wir entwickeln auch individuelle Gesundheitssoftware.",
+    },
+    {
+      q: "Können Sie Google-Unternehmensprofil und SEO betreuen?",
+      a: "Ja. Wir richten Ihr Google-Unternehmensprofil, lokale und technische SEO, Bewertungen, Social-Media-Seiten und Anzeigen ein und betreuen sie, mit einem einfachen Monatsbericht.",
+    },
+    {
+      q: "Bieten Sie KI-Leistungen an?",
+      a: "Ja: KI-Chatbots für WhatsApp und Websites, Agenten für Dokumente und E-Mails sowie Workflow-Automatisierung. Die meisten Kunden starten mit einem zweiwöchigen KI-Automatisierungs-Sprint.",
+    },
     {
       q: "Was macht Arqora?",
       a: "Wir entwerfen und entwickeln Websites, Apps, CRM- und Unternehmenssoftware sowie Daten- und Automatisierungslösungen. Ein Partner für die Technologie, auf der Ihr Unternehmen läuft, von der ersten Website bis zu den Systemen dahinter.",

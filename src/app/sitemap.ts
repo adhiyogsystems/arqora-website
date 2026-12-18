@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/services",
     ...liveServices("en").map((s) => `/services/${s.slug}`),
+    "/products/hospital-management",
     "/templates",
     "/work",
     "/about",
@@ -24,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...paths.flatMap((p) =>
       langs.map((lang) => ({
         url: abs(localePath(lang, p)),
-        priority: p === "/" ? 1 : p === "/impressum" || p === "/privacy" ? 0.2 : 0.7,
+        priority: p === "/" ? 1 : p.startsWith("/products") ? 0.9 : p === "/impressum" || p === "/privacy" ? 0.2 : 0.7,
         alternates: { languages: { en: abs(p), de: abs(localePath("de", p)) } },
       })),
     ),

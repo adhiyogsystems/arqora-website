@@ -6,6 +6,7 @@ import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ServiceRows } from "@/components/ServiceRows";
 import { ButtonLink, Container, CtaBand, Eyebrow, PageHero } from "@/components/ui";
 import { getProjects } from "@/data/projects";
+import { hospital } from "@/data/products";
 import { getService, liveServices, serviceSeo } from "@/data/services";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
@@ -266,7 +267,10 @@ export const contactMeta = (lang: Lang) =>
 
 export function ContactView({ lang, service }: { lang: Lang; service?: string }) {
   const t = dict[lang].contactPage;
-  const options = liveServices(lang).map((s) => ({ slug: s.slug, title: s.title }));
+  const options = [
+    ...liveServices(lang).map((s) => ({ slug: s.slug, title: s.title })),
+    { slug: "hospital-management", title: `${hospital.name} (${hospital.status[lang]})` },
+  ];
   const preset = options.some((o) => o.slug === service) ? service : undefined;
   const wa = whatsappLink(dict[lang].cta.waMessage);
   const email = primaryEmail(lang);

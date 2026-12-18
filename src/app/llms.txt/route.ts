@@ -1,5 +1,6 @@
 import { faqs } from "@/data/faq";
 import { getProjects } from "@/data/projects";
+import { hospital } from "@/data/products";
 import { liveServices, serviceSeo } from "@/data/services";
 import { localePath } from "@/i18n/config";
 import { legal, offices, site, siteText, siteUrl } from "@/lib/site";
@@ -18,6 +19,9 @@ export function GET() {
     "",
     "## Services",
     ...liveServices("en").map((s) => `- [${serviceSeo("en", s.slug)?.seoTitle ?? s.title}](${u(`/services/${s.slug}`)}): ${s.short}`),
+    "",
+    "## Flagship product",
+    `- [${hospital.name}: hospital management software](${u(`/products/${hospital.slug}`)}): offline-first and cloud-synced hospital management (OPD, IPD, billing, pharmacy, lab, patient app, dashboards). Currently in early access.`,
     "",
     "## Engagement models",
     "- Fixed-price project: defined scope, fixed price and delivery date.",
