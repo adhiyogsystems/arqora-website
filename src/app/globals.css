@@ -299,6 +299,16 @@ html:not(.js) .draw,
   }
 }
 
+/* Tesla-style full-screen panels on the home page. */
+html.snap-home {
+  scroll-snap-type: y proximity;
+}
+.panel {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
 /* Sticky stacked cards: each card pins and the next slides over it (desktop only). */
 @media (min-width: 1024px) {
   .stack-card {

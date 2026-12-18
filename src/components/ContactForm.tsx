@@ -15,7 +15,7 @@ const field =
  * No backend yet: the form writes the enquiry into a WhatsApp message (when a
  * number is set in lib/site.ts) or opens the visitor's email app.
  */
-export function ContactForm({ lang, services, defaultService }: { lang: Lang; services: Option[]; defaultService?: string }) {
+export function ContactForm({ lang, services, defaultService, defaultMessage }: { lang: Lang; services: Option[]; defaultService?: string; defaultMessage?: string }) {
   const t = dict[lang].form;
   const email = primaryEmail(lang);
   const [sent, setSent] = useState(false);
@@ -68,7 +68,7 @@ export function ContactForm({ lang, services, defaultService }: { lang: Lang; se
       </label>
       <label className="text-sm font-medium">
         {t.more}
-        <textarea name="message" required rows={5} className={field} placeholder={t.placeholder} />
+        <textarea name="message" required rows={5} defaultValue={defaultMessage} className={field} placeholder={t.placeholder} />
       </label>
       <button type="submit" className="rounded-xl bg-night px-6 py-4 font-semibold text-white transition-colors hover:bg-brand">
         {t.send}

@@ -102,19 +102,21 @@ const en: Service[] = [
   },
   {
     slug: "google-growth",
-    title: "Google Profile & Digital Management",
-    short: "Get found on Google, collect reviews and let us run your digital presence every month.",
+    title: "Digital Marketing & Brand Growth",
+    short: "SEO, paid ads, social media, branding, photography and reputation: one team grows your brand and your Google presence.",
     intro:
-      "We set up and manage your Google Business Profile, local and technical SEO, reviews, social pages and ads, so customers find you first and choose you. One team looks after your whole digital presence, with a simple report every month.",
+      "Everything that makes customers find you, trust you and choose you, under one team: SEO and Google Business Profile, paid ads, social media management, branding, photography and reputation management, with a simple report every month.",
     includes: [
+      "SEO: local, technical and content SEO, schema and Search Console",
+      "Paid ads on Google, Meta and YouTube, with tracked leads",
+      "Social media management: strategy, content calendar, posting and community",
+      "Web development that converts, built for speed and search",
+      "Photography and video: business, product, hospital and team shoots",
+      "Reputation management: review generation, replies and monitoring",
+      "Branding: create your brand, logo, colours, voice and guidelines",
       "Google Business Profile setup, verification and weekly posts",
-      "Local SEO, Google Maps ranking and citations",
-      "Technical SEO, schema markup and Search Console",
-      "Review collection with QR codes and WhatsApp links",
-      "Social media pages, content calendars and Google Ads",
-      "Monthly report on calls, direction requests and rankings",
     ],
-    goodFor: ["Clinics and hospitals", "Restaurants, hotels and shops", "Schools and coaching classes", "Companies selling in several cities"],
+    goodFor: ["Clinics and hospitals", "Restaurants, hotels and shops", "Schools and coaching classes", "New brands and startups"],
   },
   {
     slug: "consulting",
@@ -230,17 +232,19 @@ const de: Service[] = [
   },
   {
     slug: "google-growth",
-    title: "Google-Profil & Digitalmanagement",
-    short: "Bei Google gefunden werden, Bewertungen sammeln und Ihre digitale Präsenz monatlich betreuen lassen.",
+    title: "Digital-Marketing & Markenaufbau",
+    short: "SEO, bezahlte Anzeigen, Social Media, Branding, Fotografie und Reputation: ein Team für Marke und Google-Präsenz.",
     intro:
-      "Wir richten Ihr Google-Unternehmensprofil, lokale und technische SEO, Bewertungen, Social-Media-Seiten und Anzeigen ein und betreuen sie laufend, damit Kunden Sie zuerst finden und wählen. Ein Team kümmert sich um Ihre gesamte digitale Präsenz, mit einem einfachen Monatsbericht.",
+      "Alles, was Kunden dazu bringt, Sie zu finden, Ihnen zu vertrauen und Sie zu wählen, in einem Team: SEO und Google-Unternehmensprofil, bezahlte Anzeigen, Social-Media-Management, Branding, Fotografie und Reputationsmanagement, mit einem einfachen Monatsbericht.",
     includes: [
+      "SEO: lokale, technische und Content-SEO, strukturierte Daten und Search Console",
+      "Bezahlte Anzeigen auf Google, Meta und YouTube mit messbaren Anfragen",
+      "Social-Media-Management: Strategie, Redaktionsplan, Posting und Community",
+      "Webentwicklung, die konvertiert, schnell und suchmaschinenfreundlich",
+      "Fotografie und Video: Unternehmens-, Produkt-, Klinik- und Teamshootings",
+      "Reputationsmanagement: Bewertungen gewinnen, beantworten und überwachen",
+      "Branding: Marke, Logo, Farben, Tonalität und Richtlinien entwickeln",
       "Einrichtung, Verifizierung und wöchentliche Beiträge im Google-Unternehmensprofil",
-      "Lokale SEO, Google-Maps-Ranking und Branchenverzeichnisse",
-      "Technische SEO, strukturierte Daten und Search Console",
-      "Bewertungen sammeln mit QR-Codes und WhatsApp-Links",
-      "Social-Media-Seiten, Redaktionspläne und Google Ads",
-      "Monatsbericht zu Anrufen, Routenanfragen und Rankings",
     ],
     goodFor: ["Praxen und Kliniken", "Restaurants, Hotels und Geschäfte", "Schulen und Bildungsanbieter", "Unternehmen mit mehreren Standorten"],
   },
@@ -335,13 +339,15 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "google-growth": {
-      seoTitle: "Google Business Profile, Local SEO & Digital Marketing Management",
+      seoTitle: "Digital Marketing Agency: SEO, Paid Ads, Social Media, Branding & Reputation",
       seoDescription:
-        "Google Business Profile setup, local SEO, review generation and monthly digital management for clinics, hospitals, hotels, schools and local businesses. Be found first on Google Maps.",
+        "Full-service digital marketing: SEO, Google Ads and Meta ads, social media management, branding, photography, reputation management and Google Business Profile for clinics, hospitals, hotels, schools and local businesses.",
       faqs: [
         { q: "How do I get my business to show on Google Maps?", a: "We create and verify your Google Business Profile, complete every field, add photos, services and posts, and build consistent listings so Google trusts and ranks you in your area." },
         { q: "How long does local SEO take to show results?", a: "Profile and review improvements often show within weeks. Competitive searches usually take three to six months of steady work, which is why we report calls, direction requests and rankings every month." },
         { q: "Can you manage everything for us?", a: "Yes. Our digital management plan covers your Google profile, SEO, reviews, social pages, ads and website updates, with one monthly report." },
+        { q: "Do you run paid ads and social media?", a: "Yes. We plan and run Google, Meta and YouTube ads with tracked leads, and manage your social media with a content calendar, posting and community replies." },
+        { q: "Can you create a brand from scratch?", a: "Yes. We build your brand: name support, logo, colours, voice and guidelines, plus brand photography and a website to match." },
       ],
     },
     consulting: {
@@ -417,13 +423,15 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "google-growth": {
-      seoTitle: "Google-Unternehmensprofil, lokale SEO & Digitalmanagement",
+      seoTitle: "Digital-Marketing-Agentur: SEO, Anzeigen, Social Media, Branding & Reputation",
       seoDescription:
-        "Einrichtung des Google-Unternehmensprofils, lokale SEO, Bewertungsgewinnung und monatliches Digitalmanagement für Praxen, Kliniken, Hotels, Schulen und lokale Unternehmen.",
+        "Digital-Marketing aus einer Hand: SEO, Google- und Meta-Anzeigen, Social-Media-Management, Branding, Fotografie, Reputationsmanagement und Google-Unternehmensprofil für Praxen, Kliniken, Hotels, Schulen und lokale Unternehmen.",
       faqs: [
         { q: "Wie erscheint mein Unternehmen bei Google Maps?", a: "Wir legen Ihr Google-Unternehmensprofil an, verifizieren es, füllen alle Felder aus, ergänzen Fotos, Leistungen und Beiträge und bauen konsistente Einträge auf, damit Google Ihnen in Ihrer Region vertraut." },
         { q: "Wie lange dauert lokale SEO bis zu Ergebnissen?", a: "Verbesserungen bei Profil und Bewertungen zeigen sich oft nach Wochen. Umkämpfte Suchbegriffe brauchen meist drei bis sechs Monate stetiger Arbeit, deshalb berichten wir monatlich über Anrufe, Routenanfragen und Rankings." },
         { q: "Können Sie alles für uns übernehmen?", a: "Ja. Unser Digitalmanagement umfasst Google-Profil, SEO, Bewertungen, Social-Media-Seiten, Anzeigen und Website-Pflege, mit einem Monatsbericht." },
+        { q: "Schalten Sie bezahlte Anzeigen und betreuen Social Media?", a: "Ja. Wir planen und schalten Google-, Meta- und YouTube-Anzeigen mit messbaren Anfragen und betreuen Ihre Social-Media-Kanäle mit Redaktionsplan, Posting und Community-Antworten." },
+        { q: "Können Sie eine Marke von Grund auf entwickeln?", a: "Ja. Wir bauen Ihre Marke auf: Logo, Farben, Tonalität und Richtlinien, dazu Markenfotografie und eine passende Website." },
       ],
     },
     consulting: {

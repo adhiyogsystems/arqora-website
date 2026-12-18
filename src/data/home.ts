@@ -3,6 +3,50 @@ import type { Lang } from "@/i18n/config";
 /** Copy for the home page. Short on purpose: the pictures and demos do the talking. */
 export const homeText = {
   en: {
+    panels: {
+      nav: ["home", "build", "AI", "marketing", "hospital", "advise"],
+      scroll: "scroll",
+      ask: {
+        label: "tell us what you want",
+        placeholder: "e.g. a website for my clinic with online booking…",
+        go: "start",
+        chips: [
+          ["a website", "websites"],
+          ["a mobile app", "apps"],
+          ["hospital software", "hospital-management"],
+          ["an AI chatbot", "ai-automation"],
+          ["more customers on Google", "google-growth"],
+          ["a brand and logo", "google-growth"],
+        ],
+      },
+      build: { cta: "explore engineering", chips: ["Next.js", "React", "Node", "Python", "Android", "iOS", "Cloud", "Offline-first"] },
+      ai: { cta: "explore AI services", typing: "Arqora AI is typing", tools: ["WhatsApp", "n8n", "Gmail", "Sheets", "Slack", "Your CRM"] },
+      grow: {
+        eyebrow: "03 · digital marketing",
+        title: "grow your brand,",
+        accent: "own your Google.",
+        text: "Eight things that make customers find you, trust you and choose you. One team, one monthly report.",
+        cta: "explore digital marketing",
+        items: [
+          ["SEO", "Local, technical and content SEO that ranks."],
+          ["Paid ads", "Google, Meta and YouTube ads with tracked leads."],
+          ["Social media", "Strategy, content calendar, posting and community."],
+          ["Web development", "Fast sites built to convert and to rank."],
+          ["Photography & video", "Business, product, hospital and team shoots."],
+          ["Reputation", "More 5-star reviews, replies and monitoring."],
+          ["Branding", "Create your brand: logo, colours, voice, guidelines."],
+          ["Google profile", "Maps ranking, posts, photos and Q&A managed."],
+        ],
+      },
+      advise: {
+        eyebrow: "05 · tech consultation",
+        title: "know what to build",
+        accent: "before you spend.",
+        text: "A written plan from our engineers: architecture, stack, roadmap and honest costs. Use it with us or with anyone else.",
+        cta: "book a consultation",
+        points: [["Audit", "Review of your site, software and data"], ["Architect", "Stack, cloud and security advice"], ["Roadmap", "Phases, budget and timeline"], ["CTO", "Fractional CTO for growing teams"]],
+      },
+    },
     hero: {
       badge: "Full-stack software · AI · Google growth · Tech consulting",
       title: "software, AI & digital growth",
@@ -21,7 +65,7 @@ export const homeText = {
         [4, "", "languages supported"],
       ],
     },
-    marquee: ["Full-stack development", "Hospital management software", "AI chatbots & agents", "Google Business Profile", "Local & technical SEO", "Mobile apps", "CRM & billing", "Dashboards & data", "Workflow automation", "Tech consultation", "E-governance", "Cloud & offline-first systems"],
+    marquee: ["Full-stack development", "Hospital management software", "AI chatbots & agents", "Digital marketing", "SEO & paid ads", "Social media management", "Branding", "Photography", "Reputation management", "Mobile apps", "CRM & billing", "Dashboards & data", "Workflow automation", "Tech consultation", "E-governance", "Cloud & offline-first systems"],
     pillars: {
       eyebrow: "what we do",
       title: "everything digital,",
@@ -45,9 +89,9 @@ export const homeText = {
         },
         {
           tag: "03 · grow",
-          title: "Google profile & digital management",
-          text: "Be the business people find first. We manage your Google Business Profile, SEO, reviews, social pages and ads, with a clear monthly report.",
-          points: ["Google Business Profile and Maps", "Local and technical SEO", "Review generation and reputation", "Ads, social and monthly reporting"],
+          title: "Digital marketing & branding",
+          text: "Be the business people find first. SEO, paid ads, social media, photography, reputation and brand creation, with a clear monthly report.",
+          points: ["SEO and Google Business Profile", "Paid ads and social media", "Photography and branding", "Reputation management"],
           slug: "google-growth",
         },
         {
@@ -202,6 +246,50 @@ export const homeText = {
     global: { eyebrow: "global delivery", title: "one team,", accent: "three continents." },
   },
   de: {
+    panels: {
+      nav: ["Start", "Bauen", "KI", "Marketing", "Klinik", "Beraten"],
+      scroll: "scrollen",
+      ask: {
+        label: "sagen sie uns, was sie brauchen",
+        placeholder: "z. B. eine Website für meine Praxis mit Online-Terminen…",
+        go: "los",
+        chips: [
+          ["eine Website", "websites"],
+          ["eine mobile App", "apps"],
+          ["Klinik-Software", "hospital-management"],
+          ["ein KI-Chatbot", "ai-automation"],
+          ["mehr Kunden über Google", "google-growth"],
+          ["Marke und Logo", "google-growth"],
+        ],
+      },
+      build: { cta: "entwicklung ansehen", chips: ["Next.js", "React", "Node", "Python", "Android", "iOS", "Cloud", "Offline-First"] },
+      ai: { cta: "KI-Services ansehen", typing: "Arqora KI schreibt", tools: ["WhatsApp", "n8n", "Gmail", "Sheets", "Slack", "Ihr CRM"] },
+      grow: {
+        eyebrow: "03 · digital-marketing",
+        title: "marke aufbauen,",
+        accent: "google erobern.",
+        text: "Acht Bausteine, damit Kunden Sie finden, Ihnen vertrauen und Sie wählen. Ein Team, ein Monatsbericht.",
+        cta: "digital-marketing ansehen",
+        items: [
+          ["SEO", "Lokale, technische und Content-SEO, die rankt."],
+          ["Bezahlte Anzeigen", "Google-, Meta- und YouTube-Anzeigen mit messbaren Anfragen."],
+          ["Social Media", "Strategie, Redaktionsplan, Posting und Community."],
+          ["Webentwicklung", "Schnelle Websites, die konvertieren und ranken."],
+          ["Foto & Video", "Unternehmens-, Produkt-, Klinik- und Teamshootings."],
+          ["Reputation", "Mehr 5-Sterne-Bewertungen, Antworten und Monitoring."],
+          ["Branding", "Marke aufbauen: Logo, Farben, Tonalität, Richtlinien."],
+          ["Google-Profil", "Maps-Ranking, Beiträge, Fotos und Q&A betreut."],
+        ],
+      },
+      advise: {
+        eyebrow: "05 · it-beratung",
+        title: "wissen, was zu bauen ist,",
+        accent: "bevor sie investieren.",
+        text: "Ein schriftlicher Plan unserer Entwickler: Architektur, Stack, Roadmap und ehrliche Kosten. Nutzbar mit uns oder jedem anderen.",
+        cta: "beratung buchen",
+        points: [["Audit", "Prüfung von Website, Software und Daten"], ["Architektur", "Stack-, Cloud- und Sicherheitsberatung"], ["Roadmap", "Phasen, Budget und Zeitplan"], ["CTO", "Fractional CTO für wachsende Teams"]],
+      },
+    },
     hero: {
       badge: "Full-Stack-Software · KI · Google-Wachstum · IT-Beratung",
       title: "software, KI & digitales wachstum",
@@ -220,7 +308,7 @@ export const homeText = {
         [4, "", "unterstützte Sprachen"],
       ],
     },
-    marquee: ["Full-Stack-Entwicklung", "Krankenhaus-Software", "KI-Chatbots & Agenten", "Google-Unternehmensprofil", "Lokale & technische SEO", "Mobile Apps", "CRM & Rechnungen", "Dashboards & Daten", "Workflow-Automatisierung", "IT-Beratung", "E-Government", "Cloud & Offline-First-Systeme"],
+    marquee: ["Full-Stack-Entwicklung", "Krankenhaus-Software", "KI-Chatbots & Agenten", "Digital-Marketing", "SEO & Anzeigen", "Social-Media-Management", "Branding", "Fotografie", "Reputationsmanagement", "Mobile Apps", "CRM & Rechnungen", "Dashboards & Daten", "Workflow-Automatisierung", "IT-Beratung", "E-Government", "Cloud & Offline-First-Systeme"],
     pillars: {
       eyebrow: "was wir tun",
       title: "alles digitale,",
@@ -244,8 +332,8 @@ export const homeText = {
         },
         {
           tag: "03 · wachsen",
-          title: "Google-Profil & Digitalmanagement",
-          text: "Werden Sie zuerst gefunden. Wir betreuen Ihr Google-Unternehmensprofil, SEO, Bewertungen, Social-Media-Seiten und Anzeigen, mit klarem Monatsbericht.",
+          title: "Digital-Marketing & Branding",
+          text: "Werden Sie zuerst gefunden. SEO, bezahlte Anzeigen, Social Media, Fotografie, Reputation und Markenaufbau, mit klarem Monatsbericht.",
           points: ["Google-Unternehmensprofil und Maps", "Lokale und technische SEO", "Bewertungen und Reputation", "Anzeigen, Social Media und Reporting"],
           slug: "google-growth",
         },

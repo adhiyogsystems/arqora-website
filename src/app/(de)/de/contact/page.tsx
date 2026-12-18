@@ -2,8 +2,9 @@ import { contactMeta, ContactView } from "@/views/pages";
 
 export const metadata = contactMeta("de");
 
-type Props = { searchParams: Promise<{ service?: string }> };
+type Props = { searchParams: Promise<{ service?: string; idea?: string }> };
 
 export default async function Page({ searchParams }: Props) {
-  return <ContactView lang="de" service={(await searchParams).service} />;
+  const sp = await searchParams;
+  return <ContactView lang="de" service={sp.service} idea={sp.idea} />;
 }

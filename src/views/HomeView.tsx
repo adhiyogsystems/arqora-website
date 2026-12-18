@@ -1,11 +1,14 @@
-import { ArrowUpRight, BarChart3, Bot, Check, Compass, Database, Globe2, Landmark, MapPin, Smartphone, WifiOff } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Camera, Check, Compass, Database, Globe2, Landmark, Megaphone, MapPin, Palette, Search, Share2, Smartphone, Star, WifiOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Faq } from "@/components/Faq";
 import { DemoSwitcher, type DemoItem } from "@/components/home/DemoSwitcher";
-import { HospitalMock, OrbitDiagram } from "@/components/home/visuals";
-import { Counter, Magnetic, Parallax, RotatingWords, ScrollProgress, Spotlight, Tilt } from "@/components/motion";
+import { BrowserFrame, PhoneFrame } from "@/components/home/frames";
+import { Logo3DClient } from "@/components/home/Logo3DClient";
+import { IdeaBox, PanelNav } from "@/components/home/PanelUI";
+import { HospitalMock } from "@/components/home/visuals";
+import { Magnetic, Parallax, RotatingWords, ScrollProgress, Tilt } from "@/components/motion";
 import { ButtonLink, Container, CtaBand, Eyebrow } from "@/components/ui";
 import { faqs } from "@/data/faq";
 import { homeText } from "@/data/home";
@@ -19,6 +22,15 @@ import { dict } from "@/i18n/dict";
 import { deLabels } from "@/views/TemplatesView";
 
 /** Order of business types in the demo switcher: the most common first. */
+const panelIds = ["p-home", "p-build", "p-ai", "p-grow", "p-hospital", "p-advise"];
+const marketingIcons = [Search, Megaphone, Share2, Globe2, Camera, Star, Palette, MapPin];
+
+const glows = {
+  iris: "bg-[radial-gradient(circle,rgba(140,155,255,0.32),transparent_62%)]",
+  violet: "bg-[radial-gradient(circle,rgba(201,167,255,0.3),transparent_62%)]",
+  saffron: "bg-[radial-gradient(circle,rgba(240,160,75,0.28),transparent_62%)]",
+};
+
 const demoOrder = ["restaurant", "salon", "clinic", "gym", "hotel", "bakery", "school", "supermarket", "coaching", "bookshop"];
 
 export function HomeView({ lang }: { lang: Lang }) {
@@ -48,6 +60,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       points: lang === "en" ? n.highlights.map((x) => x[0]) : [],
     }));
 
+  const pn = h.panels;
   const stagger = (i: number, step = 80) => ({ "--d": `${i * step}ms` }) as React.CSSProperties;
 
   const serviceIcons: Record<string, typeof Globe2> = {
@@ -60,12 +73,6 @@ export function HomeView({ lang }: { lang: Lang }) {
     consulting: Compass,
     "government-projects": Landmark,
   };
-  const pillarTones = [
-    "bg-night text-white",
-    "bg-[#e9ecff] text-ink",
-    "bg-[#fdf1e4] text-ink",
-    "bg-[#e3f7ea] text-ink",
-  ];
   const product = localePath(lang, `/products/${hospital.slug}`);
   const early = `${contact}?service=${hospital.slug}`;
 
@@ -73,150 +80,141 @@ export function HomeView({ lang }: { lang: Lang }) {
     <>
       <ScrollProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <PanelNav ids={panelIds} labels={pn.nav} scrollLabel={pn.scroll} />
 
-      {/* Hero */}
-      <Spotlight className="overflow-hidden rounded-b-[2.5rem] bg-night text-white sm:rounded-b-[4rem]">
-        <section data-theme="dark" className="relative">
-          <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0" />
+      {/* 1 · Hero: the 3D logo fills the screen, everything is visible without scrolling */}
+      <section id="p-home" data-theme="dark" className="panel relative flex flex-col overflow-hidden bg-night text-white">
+        <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0" />
+        <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0" />
+        <div className="absolute inset-0 z-0">
+          <Logo3DClient className="h-full w-full" />
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(9,12,24,0.75)_100%)]" />
 
-          <Container className="relative grid items-center gap-10 pb-16 pt-32 sm:pt-40 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:pb-24">
-            <div>
-              <p className="word shine inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur">
-                <span className="pulse-ring h-2 w-2 rounded-full bg-[#25d366]" />
-                {h.hero.badge}
-              </p>
-              <h1 lang={lang} className="word mt-7 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.045em] [hyphens:auto] sm:text-6xl lg:text-[4.3rem]" style={{ "--i": 2 } as React.CSSProperties}>
-                {h.hero.title} <span className="text-gradient">{h.hero.accent}</span>
-              </h1>
-              <p className="word mt-6 font-display text-xl font-medium text-white/90 sm:text-2xl" style={{ "--i": 4 } as React.CSSProperties}>
-                {h.hero.lead} <RotatingWords words={h.hero.words} className="text-gradient" />
-              </p>
-              <p className="word mt-5 max-w-xl text-lg leading-relaxed text-mute" style={{ "--i": 6 } as React.CSSProperties}>
-                {h.hero.intro}
-              </p>
-              <div className="word mt-9 flex flex-col gap-3 sm:flex-row" style={{ "--i": 8 } as React.CSSProperties}>
-                <Magnetic><ButtonLink href={contact} variant="light">{h.hero.cta}</ButtonLink></Magnetic>
-                <Magnetic><ButtonLink href={product} variant="ghost-light">{h.hero.cta2}</ButtonLink></Magnetic>
-              </div>
+        <div className="pointer-events-none relative z-10 flex flex-1 flex-col items-center px-5 pb-10 pt-28 text-center sm:pt-32">
+          <p className="fade-in shine pointer-events-auto hidden items-center gap-2 sm:inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur sm:text-sm">
+            <span className="pulse-ring h-2 w-2 rounded-full bg-[#25d366]" />
+            {h.hero.badge}
+          </p>
+          <h1 lang={lang} className="word mt-5 max-w-5xl font-display text-[2.2rem] font-semibold leading-[1.02] tracking-[-0.045em] [hyphens:auto] sm:text-6xl lg:text-7xl [@media(max-height:820px)]:lg:text-6xl" style={{ "--i": 2 } as React.CSSProperties}>
+            {h.hero.title} <span className="text-gradient">{h.hero.accent}</span>
+          </h1>
+          <p className="word mt-4 font-display text-lg font-medium text-white/90 sm:text-2xl" style={{ "--i": 4 } as React.CSSProperties}>
+            {h.hero.lead} <RotatingWords words={h.hero.words} className="text-gradient" />
+          </p>
+
+          <div className="flex-1" />
+
+          <div className="fade-in pointer-events-auto flex w-full flex-col items-center gap-6 [animation-delay:0.5s]">
+            <IdeaBox contactPath={contact} label={pn.ask.label} placeholder={pn.ask.placeholder} go={pn.ask.go} chips={pn.ask.chips} />
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Magnetic><ButtonLink href={contact} variant="light">{h.hero.cta}</ButtonLink></Magnetic>
+              <Magnetic><ButtonLink href={product} variant="ghost-light">{h.hero.cta2}</ButtonLink></Magnetic>
             </div>
-            <div className="word" style={{ "--i": 5 } as React.CSSProperties}>
-              <OrbitDiagram labels={h.hero.orbit} />
-            </div>
-          </Container>
+          </div>
+        </div>
+      </section>
 
-          <Container className="relative pb-12">
-            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {(h.hero.stats as [number, string, string][]).map(([n, suffix, label]) => (
-                <div key={label} className="rounded-3xl border border-white/10 bg-white/[0.04] px-5 py-4 backdrop-blur">
-                  <dt className="font-display text-3xl font-semibold sm:text-4xl">
-                    <Counter to={n} suffix={suffix} />
-                  </dt>
-                  <dd className="mt-0.5 text-sm text-mute">{label}</dd>
-                </div>
-              ))}
-            </dl>
-          </Container>
-        </section>
-      </Spotlight>
+      {/* 2 · Build */}
+      <Panel id="p-build" glow="iris" eyebrow={h.pillars.items[0].tag} title={h.pillars.items[0].title} text={h.pillars.items[0].text} cta={pn.build.cta} href={service("crm-software")}>
+        <div className="relative mx-auto w-full max-w-xl lg:max-w-[34rem]">
+          <Parallax speed={-0.04}>
+            <Tilt max={4}>
+              <BrowserFrame src="/showcase/desk-hotel.jpg" alt="Website built by Arqora" url="your-brand.com" sizes="(min-width: 1024px) 560px, 92vw" className="float-slow" />
+            </Tilt>
+          </Parallax>
+          <PhoneFrame src="/showcase/phone-clinic.jpg" alt="Clinic app built by Arqora" sizes="220px" className="float-fast absolute -bottom-6 -right-4 hidden w-[19%] max-w-[8rem] sm:block lg:-right-14" />
+          <PhoneFrame src="/showcase/phone-hotel.jpg" alt="Hotel booking app built by Arqora" sizes="220px" className="float-fast absolute -bottom-8 -left-4 hidden w-[17%] max-w-[7.5rem] sm:block lg:-left-12" />
+        </div>
+      </Panel>
 
-      {/* Capability ticker */}
-      <div aria-hidden="true" className="overflow-hidden border-b border-ink/10 bg-white py-5">
-        <div className="marquee gap-0">
-          {[0, 1].map((k) => (
-            <ul key={k} className="flex shrink-0 items-center">
-              {h.marquee.map((m) => (
-                <li key={m} className="flex items-center whitespace-nowrap font-display text-lg font-medium text-ink/70 sm:text-xl">
-                  <span className="mx-6 h-1.5 w-1.5 rounded-full bg-saffron" />
-                  {m}
+      {/* 3 · AI */}
+      <Panel id="p-ai" glow="violet" eyebrow={h.pillars.items[1].tag} title={h.pillars.items[1].title} text={h.pillars.items[1].text} cta={pn.ai.cta} href={service("ai-automation")}>
+        <div className="mx-auto grid w-full max-w-4xl items-center gap-8 md:grid-cols-[1fr_1fr]">
+          <div className="space-y-3 rounded-[2rem] border border-white/10 bg-white/[0.06] p-5 text-[15px] backdrop-blur-xl sm:p-7">
+            <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-[#d9fdd3] px-4 py-2.5 text-ink shadow-sm">{h.services.mock.chatIn}</p>
+            <p className="w-fit max-w-[88%] rounded-2xl rounded-bl-md bg-white px-4 py-2.5 text-ink shadow-sm">{h.services.mock.chatOut}</p>
+            <p className="flex w-fit items-center gap-2 rounded-2xl rounded-bl-md bg-white/10 px-4 py-2.5 text-sm text-white/80">
+              {pn.ai.typing}
+              <span className="flex gap-1" aria-hidden="true">
+                {[0, 1, 2].map((d) => (
+                  <span key={d} style={{ animationDelay: `${d * 150}ms` }} className="h-1.5 w-1.5 animate-bounce rounded-full bg-saffron" />
+                ))}
+              </span>
+            </p>
+          </div>
+          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-2">
+            {pn.ai.tools.map((tool, i) => (
+              <li key={tool} data-reveal style={stagger(i, 60)} className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3.5 text-sm font-semibold backdrop-blur">
+                <Bot size={15} className="text-iris" /> {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Panel>
+
+      {/* 4 · Digital marketing */}
+      <Panel id="p-grow" glow="saffron" eyebrow={pn.grow.eyebrow} title={pn.grow.title} accent={pn.grow.accent} text={pn.grow.text} cta={pn.grow.cta} href={service("google-growth")}>
+        <ul className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+          {pn.grow.items.map(([title, text], i) => {
+            const Icon = marketingIcons[i];
+            return (
+              <li key={title} data-reveal style={stagger(i, 55)}>
+                <Tilt max={7} className="h-full rounded-3xl">
+                  <div className="h-full rounded-3xl border border-white/10 bg-white/[0.05] p-4 text-left backdrop-blur-xl transition-colors hover:bg-white/[0.1] sm:p-5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-saffron/15 text-saffron"><Icon size={19} /></span>
+                    <h3 className="mt-3 font-display text-base font-semibold sm:text-lg">{title}</h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-mute sm:text-sm">{text}</p>
+                  </div>
+                </Tilt>
+              </li>
+            );
+          })}
+        </ul>
+      </Panel>
+
+      {/* 5 · Flagship: hospital software */}
+      <section id="p-hospital" data-theme="dark" className="panel relative flex flex-col justify-center overflow-hidden bg-night py-28 text-white">
+        <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 opacity-80" />
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <span className="shine inline-flex items-center gap-2 rounded-full bg-saffron px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-night">{h.flagship.badge}</span>
+            <h2 data-reveal className="mt-6 font-display text-4xl font-semibold leading-[1.03] tracking-[-0.04em] sm:text-6xl">
+              {h.flagship.title} <span className="text-gradient">{h.flagship.accent}</span>
+            </h2>
+            <p data-reveal className="mt-5 max-w-lg text-lg leading-relaxed text-mute">{h.flagship.text}</p>
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+              {h.flagship.features.slice(0, 4).map(([title]) => (
+                <li key={title} className="flex items-center gap-2.5 text-[15px] font-medium text-white/90">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-saffron text-night"><Check size={12} strokeWidth={3} /></span>
+                  {title}
                 </li>
               ))}
             </ul>
-          ))}
-        </div>
-      </div>
-
-      {/* Four pillars: cards pin and stack as you scroll */}
-      <section data-theme="light" className="bg-white py-24 sm:py-32">
-        <Container>
-          <div className="max-w-3xl">
-            <Eyebrow>{h.pillars.eyebrow}</Eyebrow>
-            <h2 data-reveal className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-6xl">
-              {h.pillars.title} <span className="text-gradient-dark">{h.pillars.accent}</span>
-            </h2>
-            <p data-reveal className="mt-5 text-lg text-ink-soft">{h.pillars.text}</p>
+            <div data-reveal className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={early} variant="light">{h.flagship.cta}</ButtonLink>
+              <ButtonLink href={product} variant="ghost-light">{h.flagship.cta2}</ButtonLink>
+            </div>
+            <p className="mt-4 flex items-center gap-2 text-sm text-mute"><WifiOff size={14} className="text-saffron" /> {h.flagship.note}</p>
           </div>
-
-          <div className="mt-14 space-y-5 lg:space-y-8">
-            {h.pillars.items.map((p, i) => (
-              <Link
-                key={p.slug}
-                href={service(p.slug)}
-                style={{ "--i": i } as React.CSSProperties}
-                className={`stack-card group block overflow-hidden rounded-[2rem] p-7 shadow-[0_30px_70px_-40px_rgba(14,18,34,0.55)] sm:rounded-[2.5rem] sm:p-12 ${pillarTones[i]}`}
-              >
-                <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-                  <div>
-                    <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${i === 0 ? "text-mute" : "text-ink-soft"}`}>{p.tag}</p>
-                    <h3 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">{p.title}</h3>
-                    <p className={`mt-4 max-w-xl text-lg leading-relaxed ${i === 0 ? "text-white/75" : "text-ink-soft"}`}>{p.text}</p>
-                    <span className={`mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${i === 0 ? "bg-white text-night group-hover:bg-saffron" : "bg-night text-white group-hover:bg-brand"}`}>
-                      {h.pillars.learn} <ArrowUpRight size={16} />
-                    </span>
-                  </div>
-                  <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-                    {p.points.map((pt) => (
-                      <li key={pt} className={`flex items-center gap-3 rounded-2xl px-4 py-3 font-medium ${i === 0 ? "bg-white/10" : "bg-white/80"}`}>
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-saffron text-night"><Check size={13} strokeWidth={3} /></span>
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Tilt max={5}>
+            <HospitalMock t={h.flagship.mock} />
+          </Tilt>
         </Container>
       </section>
 
-      {/* Flagship: hospital management software */}
-      <section data-theme="dark" className="bg-white pb-6">
-        <Spotlight className="mx-3 overflow-hidden rounded-[2.5rem] bg-night py-20 text-white sm:mx-6 sm:rounded-[3.5rem] sm:py-28">
-          <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 opacity-80" />
-          <Container className="relative">
-            <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr]">
-              <div>
-                <span className="shine inline-flex items-center gap-2 rounded-full bg-saffron px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-night">{h.flagship.badge}</span>
-                <h2 data-reveal className="mt-6 font-display text-4xl font-semibold leading-[1.03] tracking-[-0.04em] sm:text-6xl">
-                  {h.flagship.title} <span className="text-gradient">{h.flagship.accent}</span>
-                </h2>
-                <p data-reveal className="mt-6 max-w-lg text-lg leading-relaxed text-mute">{h.flagship.text}</p>
-                <div data-reveal className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink href={early} variant="light">{h.flagship.cta}</ButtonLink>
-                  <ButtonLink href={product} variant="ghost-light">{h.flagship.cta2}</ButtonLink>
-                </div>
-                <p data-reveal className="mt-5 flex items-center gap-2 text-sm text-mute"><WifiOff size={14} className="text-saffron" /> {h.flagship.note}</p>
-              </div>
-              <Parallax speed={-0.05}>
-                <div data-reveal>
-                  <Tilt max={5}>
-                    <HospitalMock t={h.flagship.mock} />
-                  </Tilt>
-                </div>
-              </Parallax>
-            </div>
-
-            <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {h.flagship.features.map(([title, text], i) => (
-                <li key={title} data-reveal style={stagger(i % 3)} className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors hover:bg-white/[0.09]">
-                  <h3 className="font-display text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-mute">{text}</p>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Spotlight>
-      </section>
+      {/* 6 · Advise */}
+      <Panel id="p-advise" glow="iris" eyebrow={pn.advise.eyebrow} title={pn.advise.title} accent={pn.advise.accent} text={pn.advise.text} cta={pn.advise.cta} href={service("consulting")}>
+        <ol className="mx-auto grid w-full max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {pn.advise.points.map(([title, text], i) => (
+            <li key={title} data-reveal style={stagger(i, 80)} className="rounded-3xl border border-white/10 bg-white/[0.05] p-5 text-left backdrop-blur-xl">
+              <span className="font-display text-3xl font-semibold text-white/20">0{i + 1}</span>
+              <h3 className="mt-2 font-display text-lg font-semibold">{title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-mute">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </Panel>
 
       {/* Every service */}
       <section data-theme="light" className="bg-white py-24 sm:py-32">
@@ -420,5 +418,45 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       <CtaBand lang={lang} />
     </>
+  );
+}
+
+/** One full-screen panel: title at the top, a visual in the middle, call to action at the bottom. */
+function Panel({
+  id,
+  glow,
+  eyebrow,
+  title,
+  accent,
+  text,
+  cta,
+  href,
+  children,
+}: {
+  id: string;
+  glow: keyof typeof glows;
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  text: string;
+  cta: string;
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} data-theme="dark" className="panel relative flex flex-col overflow-hidden bg-night text-white">
+      <div aria-hidden="true" className={`orb pointer-events-none absolute -right-40 -top-40 h-[44rem] w-[44rem] rounded-full ${glows[glow]}`} />
+      <div aria-hidden="true" className="orb pointer-events-none absolute -bottom-60 -left-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(140,155,255,0.16),transparent_62%)] [animation-delay:-9s]" />
+      <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0 opacity-70" />
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-5 pb-10 pt-28 text-center sm:px-6 sm:pt-32">
+        <p className="text-xs font-semibold uppercase tracking-[0.26em] text-mute">{eyebrow}</p>
+        <h2 data-reveal className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[1.03] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+          {title} {accent && <span className="text-gradient">{accent}</span>}
+        </h2>
+        <p data-reveal className="mt-4 max-w-2xl text-base leading-relaxed text-mute sm:text-lg">{text}</p>
+        <div data-reveal className="flex w-full flex-1 flex-col items-center justify-center py-8">{children}</div>
+        <ButtonLink href={href} variant="light">{cta}</ButtonLink>
+      </div>
+    </section>
   );
 }

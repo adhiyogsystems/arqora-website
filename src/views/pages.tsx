@@ -265,7 +265,7 @@ export function AboutView({ lang }: { lang: Lang }) {
 export const contactMeta = (lang: Lang) =>
   pageMetadata(lang, "/contact", lang === "de" ? "Kontakt" : "Contact", dict[lang].contactPage.metaDescription);
 
-export function ContactView({ lang, service }: { lang: Lang; service?: string }) {
+export function ContactView({ lang, service, idea }: { lang: Lang; service?: string; idea?: string }) {
   const t = dict[lang].contactPage;
   const options = [
     ...liveServices(lang).map((s) => ({ slug: s.slug, title: s.title })),
@@ -287,7 +287,7 @@ export function ContactView({ lang, service }: { lang: Lang; service?: string })
       <PageHero eyebrow={t.eyebrow} title={t.title} accent={t.accent} intro={t.intro} />
       <section data-theme="light" className="bg-cream py-20 sm:py-28">
         <Container className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
-          <ContactForm lang={lang} services={options} defaultService={preset} />
+          <ContactForm lang={lang} services={options} defaultService={preset} defaultMessage={idea?.slice(0, 500)} />
           <aside className="space-y-3">
             {channels.map((c) => (
               <a
