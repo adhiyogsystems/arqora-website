@@ -1,10 +1,11 @@
 import type { Lang } from "@/i18n/config";
 
-export type MenuLink = { label: string; href: string; badge?: string };
+export type MenuLink = { label: string; href: string; hint?: string };
 
 export type MenuData = {
   company: { title: string; links: MenuLink[] };
   menu: string;
+  more: string;
   close: string;
   talk: string;
   talkHref: string;
@@ -17,32 +18,34 @@ export type MenuData = {
 export const menuData: Record<Lang, MenuData> = {
   en: {
     menu: "Menu",
+    more: "More",
     close: "Close",
     talk: "let's talk",
     talkHref: "/contact",
     company: {
       title: "Explore",
       links: [
-        { label: "Our work", href: "/work" },
-        { label: "Website templates", href: "/templates" },
-        { label: "Pricing (India)", href: "/pricing" },
-        { label: "About us", href: "/about" },
-        { label: "Contact", href: "/contact" },
+        { label: "Our work", href: "/work", hint: "Live projects in use" },
+        { label: "Website templates", href: "/templates", hint: "Ten ready designs to try" },
+        { label: "Pricing (India)", href: "/pricing", hint: "Websites from ₹4,999" },
+        { label: "About us", href: "/about", hint: "India, Germany and the USA" },
+        { label: "Contact", href: "/contact", hint: "A reply within a day" },
       ],
     },
   },
   de: {
     menu: "Menü",
+    more: "Mehr",
     close: "Schließen",
     talk: "kontakt",
     talkHref: "/contact",
     company: {
       title: "Entdecken",
       links: [
-        { label: "Projekte", href: "/work" },
-        { label: "Website-Vorlagen", href: "/templates" },
-        { label: "Über uns", href: "/about" },
-        { label: "Kontakt", href: "/contact" },
+        { label: "Projekte", href: "/work", hint: "Live im Einsatz" },
+        { label: "Website-Vorlagen", href: "/templates", hint: "Zehn fertige Designs zum Testen" },
+        { label: "Über uns", href: "/about", hint: "Indien, Deutschland und USA" },
+        { label: "Kontakt", href: "/contact", hint: "Antwort innerhalb eines Tages" },
       ],
     },
   },

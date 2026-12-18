@@ -22,12 +22,19 @@ export function Logo3D({ className = "" }: { className?: string }) {
 
     (async () => {
       try {
+        // Let the page paint first: load the 3D code when the browser is idle.
+        await new Promise<void>((resolve) => {
+          const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+          if (w.requestIdleCallback) w.requestIdleCallback(() => resolve(), { timeout: 1500 });
+          else setTimeout(resolve, 300);
+        });
+        if (disposed) return;
         const THREE = await import("three");
         const { RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js");
         if (disposed) return;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
         el.appendChild(renderer.domElement);

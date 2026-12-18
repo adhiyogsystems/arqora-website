@@ -309,51 +309,44 @@ html.snap-home {
   scroll-snap-stop: normal;
 }
 
-/* Header tray: drops from the top, links rise in one after another. */
+/* Header tray: fades and slides on the graphics card only (opacity and transform), no blur, no clip. */
 .tray {
-  --sx: 70%;
-  --sy: 30%;
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
   visibility: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
   transition:
-    clip-path 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
-    visibility 0s linear 0.55s;
+    opacity 0.32s ease,
+    transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1),
+    visibility 0s linear 0.45s;
 }
 .tray[data-open="true"] {
-  clip-path: inset(0 0 0 0);
-  visibility: visible;
-  transition:
-    clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-    visibility 0s;
-}
-.tray-aura {
-  background: radial-gradient(520px circle at var(--sx) var(--sy), rgba(140, 155, 255, 0.2), rgba(240, 160, 75, 0.06) 45%, transparent 70%);
-}
-.tray .tray-item {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
-}
-.tray[data-open="true"] .tray-item {
   opacity: 1;
   transform: none;
+  visibility: visible;
+  pointer-events: auto;
   transition:
-    opacity 0.55s ease,
-    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 28ms + 140ms);
+    opacity 0.4s ease,
+    transform 0.55s cubic-bezier(0.22, 0.8, 0.2, 1),
+    visibility 0s;
+}
+/* Pictures inside the tray stay still; only the page itself moves. */
+.tray .packet,
+.tray .queue-row,
+.tray .pulse-ring,
+.tray .shine::after,
+.tray .animate-bounce {
+  animation: none;
 }
 
-/* Content inside the tray that changes as you point at things. */
-.swap-in {
-  animation: swap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 45ms);
+/* Content inside the tray cross-fades when you point at something else. */
+.fade-swap {
+  animation: fade-swap 0.28s ease both;
 }
-@keyframes swap {
+@keyframes fade-swap {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
 }
 
@@ -403,7 +396,7 @@ html.snap-home {
   .queue-row,
   .shine::after,
   .roll-in,
-  .swap-in {
+  .fade-swap {
     animation: none;
   }
   html.js [data-reveal] {
@@ -423,11 +416,8 @@ html.snap-home {
     transform: none;
   }
   .tray,
-  .tray[data-open="true"],
-  .tray .tray-item,
-  .tray[data-open="true"] .tray-item {
+  .tray[data-open="true"] {
     transition: none;
-    transition-delay: 0s;
   }
 }
 
