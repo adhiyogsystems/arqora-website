@@ -71,19 +71,31 @@ export function Logo3D({ className = "" }: { className?: string }) {
           return g;
         };
 
-        const inner = new THREE.MeshPhysicalMaterial({ color: 0x6f7dff, metalness: 0.9, roughness: 0.25, transparent: true, opacity: 0.55, envMapIntensity: 1.2 });
         group.add(tube(R, 0.42, H, metal));
-        group.add(tube(1.05, 0.3, H, inner, -0.05));
 
-        // Keystone
-        const keyMat = new THREE.MeshStandardMaterial({ color: 0xf0a04b, emissive: 0xf0a04b, emissiveIntensity: 1.1, metalness: 0.3, roughness: 0.25 });
-        const key = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 32), keyMat);
-        key.position.set(0, R + 1.25, 0);
+        // The aura: a glowing core inside the arch, with a thin ring and a soft halo.
+        const keyMat = new THREE.MeshStandardMaterial({ color: 0xffb870, emissive: 0xf0a04b, emissiveIntensity: 1.1, metalness: 0.1, roughness: 0.3 });
+        const key = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 32), keyMat);
+        key.position.set(0, 0.1, 0);
         group.add(key);
-        const halo = new THREE.Mesh(
-          new THREE.SphereGeometry(0.95, 32, 24),
-          new THREE.MeshBasicMaterial({ color: 0xf0a04b, transparent: true, opacity: 0.14, depthWrite: false }),
-        );
+        const auraRing = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.018, 12, 120), new THREE.MeshBasicMaterial({ color: 0xffd9a8, transparent: true, opacity: 0.5 }));
+        auraRing.position.copy(key.position);
+        group.add(auraRing);
+        // A soft radial glow behind the core, drawn once on a small canvas.
+        const glow = document.createElement("canvas");
+        glow.width = glow.height = 256;
+        const gx = glow.getContext("2d")!;
+        const grad = gx.createRadialGradient(128, 128, 0, 128, 128, 128);
+        grad.addColorStop(0, "rgba(255,196,120,0.95)");
+        grad.addColorStop(0.3, "rgba(240,160,75,0.42)");
+        grad.addColorStop(0.65, "rgba(140,155,255,0.12)");
+        grad.addColorStop(1, "rgba(140,155,255,0)");
+        gx.fillStyle = grad;
+        gx.fillRect(0, 0, 256, 256);
+        const glowTex = new THREE.CanvasTexture(glow);
+        glowTex.colorSpace = THREE.SRGBColorSpace;
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false }));
+        halo.scale.set(5.2, 5.2, 1);
         halo.position.copy(key.position);
         group.add(halo);
         let baseY = -0.9;
@@ -171,7 +183,7 @@ export function Logo3D({ className = "" }: { className?: string }) {
             ring2.rotation.z = -t * 0.18;
             points.rotation.y = t * 0.04;
             const s = 1 + Math.sin(t * 2.2) * 0.06;
-            halo.scale.setScalar(s);
+            halo.scale.set(5.2 * s, 5.2 * s, 1);
             keyMat.emissiveIntensity = 1 + Math.sin(t * 2.2) * 0.35;
           }
           renderer.render(scene, camera);
