@@ -345,6 +345,18 @@ html.snap-home {
   transition-delay: calc(var(--i, 0) * 28ms + 140ms);
 }
 
+/* Content inside the tray that changes as you point at things. */
+.swap-in {
+  animation: swap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 /* Sticky stacked cards: each card pins and the next slides over it (desktop only). */
 @media (min-width: 1024px) {
   .stack-card {
@@ -390,7 +402,8 @@ html.snap-home {
   .packet,
   .queue-row,
   .shine::after,
-  .roll-in {
+  .roll-in,
+  .swap-in {
     animation: none;
   }
   html.js [data-reveal] {
@@ -416,4 +429,12 @@ html.snap-home {
     transition: none;
     transition-delay: 0s;
   }
+}
+
+/* Horizontal pill menus without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

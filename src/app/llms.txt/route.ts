@@ -1,5 +1,6 @@
 import { faqs } from "@/data/faq";
 import { getProjects } from "@/data/projects";
+import { aspects } from "@/data/aspects";
 import { hospital } from "@/data/products";
 import { liveServices, serviceSeo } from "@/data/services";
 import { localePath } from "@/i18n/config";
@@ -19,6 +20,9 @@ export function GET() {
     "",
     "## Services",
     ...liveServices("en").map((s) => `- [${serviceSeo("en", s.slug)?.seoTitle ?? s.title}](${u(`/services/${s.slug}`)}): ${s.short}`),
+    "",
+    "## What we do",
+    ...aspects.en.map((a) => `- [${a.label}: ${a.seoTitle}](${u(`/${a.slug}`)}): ${a.sections.map((x) => x.nav).join(", ")}.`),
     "",
     "## Flagship product",
     `- [${hospital.name}: hospital management software](${u(`/products/${hospital.slug}`)}): offline-first and cloud-synced hospital management (OPD, IPD, billing, pharmacy, lab, patient app, dashboards). Currently in early access.`,
