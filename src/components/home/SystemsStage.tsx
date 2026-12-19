@@ -51,7 +51,7 @@ export function SystemsStage({ copy, visual, modules }: { copy: ReactNode; visua
               onFocus={() => setActive(m.key)}
               onBlur={() => setActive(null)}
             >
-              <Image src={m.img} alt={`${m.num} ${m.title}. ${m.text}`} width={1200} height={675} sizes="(min-width: 768px) 46vw, 94vw" className="sy-cardImg" />
+              <Image src={m.img} alt={`${m.num} ${m.title}. ${m.text}`} width={1200} height={675} sizes="(min-width: 900px) 22vw, 48vw" className="sy-cardImg" />
               <span className="sr-only">{m.cta}</span>
             </Link>
           </li>

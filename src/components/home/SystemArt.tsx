@@ -138,9 +138,23 @@ export function SystemVisual() {
           <stop offset=".48" stopColor="#ffdca1" stopOpacity=".42" />
           <stop offset="1" stopColor="#ffdca1" stopOpacity="0" />
         </linearGradient>
+        <linearGradient id="sy-cube-f-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fffaf0" stopOpacity=".95" />
+          <stop offset=".55" stopColor="#ffe0a0" stopOpacity=".85" />
+          <stop offset="1" stopColor="#f5b45a" stopOpacity=".75" />
+        </linearGradient>
+        <linearGradient id="sy-cube-f-left" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f3a947" stopOpacity=".82" />
+          <stop offset="1" stopColor="#7a3f10" stopOpacity=".7" />
+        </linearGradient>
+        <linearGradient id="sy-cube-f-right" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd488" stopOpacity=".88" />
+          <stop offset="1" stopColor="#b8681f" stopOpacity=".72" />
+        </linearGradient>
         <filter id="sy-visual-glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="5" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          <feGaussianBlur stdDeviation="9" result="b" />
+          <feGaussianBlur stdDeviation="3" in="SourceGraphic" result="c" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="c" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <filter id="sy-visual-soft" x="-100%" y="-100%" width="300%" height="300%">
           <feGaussianBlur stdDeviation="20" />
@@ -181,17 +195,26 @@ export function SystemVisual() {
 
       {/* illuminated central intelligence core */}
       <g data-g="intel" className="sy-core">
-        <circle cx="400" cy="295" r="150" fill="url(#sy-visual-core)" opacity=".9" />
-        <circle cx="400" cy="295" r="88" fill="url(#sy-visual-core)" opacity=".38" filter="url(#sy-visual-soft)" />
+        <circle cx="400" cy="295" r="235" fill="url(#sy-visual-core)" opacity=".55" filter="url(#sy-visual-soft)" />
+        <circle cx="400" cy="295" r="165" fill="url(#sy-visual-core)" opacity="1" />
+        <circle cx="400" cy="295" r="100" fill="url(#sy-visual-core)" opacity=".6" filter="url(#sy-visual-soft)" />
         <g className="sy-core-frame" filter="url(#sy-visual-glow)">
           {/* A true isometric glass cube: top, left and right faces are individually lit. */}
-          <path className="sy-cube-top" d="M400 207L474 249L400 292L326 249Z" fill="#f7c77e" fillOpacity=".23" stroke="#fff0cf" strokeWidth="2" />
-          <path className="sy-cube-left" d="M326 249L400 292V378L326 335Z" fill="#d9953b" fillOpacity=".2" stroke="#f7c77e" strokeWidth="1.8" />
-          <path className="sy-cube-right" d="M474 249L400 292V378L474 335Z" fill="#f6b85f" fillOpacity=".16" stroke="#ffe4b2" strokeWidth="1.8" />
-          <path d="M400 207V292M326 249L400 292L474 249M400 292V378" fill="none" stroke="#fff8e8" strokeOpacity=".92" strokeWidth="1.5" />
-          <path d="M340 257L400 292L460 257M340 326L400 361L460 326" fill="none" stroke="#ffe5b8" strokeOpacity=".55" strokeWidth="1.1" />
-          <path d="M400 221L451 250L400 280L349 250Z" fill="none" stroke="#fff0cf" strokeOpacity=".7" strokeWidth="1.2" />
-          <path d="M400 292L400 361M326 249L326 335M474 249L474 335" fill="none" stroke="#fff4d9" strokeOpacity=".48" />
+          {/* back faces seen through the glass give real depth */}
+          <path d="M400 207L474 249L474 335L400 293L326 335L326 249Z" fill="#8a4a14" fillOpacity=".45" />
+          <path d="M326 335L400 293L474 335M400 293V207" fill="none" stroke="#ffe4b2" strokeOpacity=".5" strokeWidth="1.1" strokeDasharray="3 3" />
+          {/* inner glowing cube */}
+          <path d="M400 250L437 271L437 313L400 335L363 313L363 271Z" fill="#fff3d0" fillOpacity=".55" stroke="#fffaf0" strokeWidth="1.4" />
+          <path d="M400 250V292M363 271L400 292L437 271M400 292V335" fill="none" stroke="#fff8e8" strokeOpacity=".9" strokeWidth="1.1" />
+          {/* shaded front faces: top is lit, left mid, right in warm shade */}
+          <path className="sy-cube-top" d="M400 207L474 249L400 292L326 249Z" fill="url(#sy-cube-f-top)" stroke="#fff6e0" strokeWidth="2" />
+          <path className="sy-cube-left" d="M326 249L400 292V378L326 335Z" fill="url(#sy-cube-f-left)" stroke="#f7c77e" strokeWidth="1.8" />
+          <path className="sy-cube-right" d="M474 249L400 292V378L474 335Z" fill="url(#sy-cube-f-right)" stroke="#ffe4b2" strokeWidth="1.8" />
+          <path d="M400 207V292M326 249L400 292L474 249M400 292V378" fill="none" stroke="#fffaf0" strokeOpacity=".95" strokeWidth="1.8" />
+          <path d="M340 257L400 292L460 257M340 326L400 361L460 326" fill="none" stroke="#ffe5b8" strokeOpacity=".4" strokeWidth="1" />
+          {/* specular highlights */}
+          <path d="M404 214L462 247L440 247L400 224Z" fill="#fff" fillOpacity=".5" />
+          <path d="M331 256L331 300L338 304L338 260Z" fill="#fff" fillOpacity=".28" />
           {/* Internal circuit traces and luminous processor */}
           <g className="sy-cube-circuit" fill="none" stroke="#fff0cf" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
             <path d="M400 238V257M365 260L383 270M435 260L417 270M365 315L383 305M435 315L417 305M400 324V344" />
