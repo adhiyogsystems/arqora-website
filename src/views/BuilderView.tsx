@@ -12,7 +12,7 @@ import { img, kits, looks } from "@/demo/looks";
 import { getNiche, niches, type Niche } from "@/demo/niches";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { site, siteUrl } from "@/lib/site";
+import { site, siteUrl, orgRef } from "@/lib/site";
 
 const order = ["clinic", "restaurant", "salon", "gym", "hotel", "school", "coaching", "bakery", "supermarket", "bookshop"];
 const ordered = order.map((s) => getNiche(s)).filter((n): n is Niche => Boolean(n));
@@ -140,13 +140,14 @@ const builderCopy: Record<Lang, BuilderCopy> = {
 const page = {
   en: {
     crumb: "Website builder",
+    start: "Start building, free",
     home: "Home",
-    title: { absolute: "Free Website Builder for Small Business: Preview Yours in 1 Minute | ArqoraTech" },
+    title: { absolute: "Website Builder: Free Preview in 1 Minute | ArqoraTech" },
     description:
-      "Build a website for your clinic, restaurant, salon, gym, hotel, school or shop in one minute. Pick a design, add your logo and colours, see it live, and we make it real. From ₹4,999.",
+      "Preview your website free in one minute: clinic, restaurant, salon, gym, hotel, school or shop. Add your logo and colours. We build it for you from ₹4,999.",
     eyebrow: "Website builder",
     h1: ["Build your business website", "in one minute."],
-    intro: "Pick your industry and a design, type your name, add your logo and colours. Your website appears live. Like it? We make it real, usually within a week.",
+    intro: "Pick your industry and a design, type your name, add your logo and colours. Your website appears live. The preview is free; you pay only when we build it for you, usually within a week.",
     stats: [["10", "industries"], ["4", "design levels"], ["₹4,999", "starting price"]],
     builderEyebrow: "Try it now",
     builderTitle: ["Your website,", "live as you type."],
@@ -182,13 +183,14 @@ const page = {
   },
   de: {
     crumb: "Website-Baukasten",
+    start: "Kostenlos starten",
     home: "Startseite",
-    title: { absolute: "Website-Baukasten für kleine Unternehmen: Vorschau in 1 Minute | ArqoraTech" },
+    title: { absolute: "Website-Baukasten: kostenlose Vorschau | ArqoraTech" },
     description:
-      "Erstellen Sie in einer Minute eine Website für Praxis, Restaurant, Salon, Fitnessstudio, Hotel, Schule oder Laden. Design wählen, Logo und Farben hinzufügen, live ansehen. Wir machen sie echt.",
+      "Kostenlose Website-Vorschau in einer Minute für Praxis, Restaurant, Salon, Studio, Hotel, Schule oder Laden. Mit Ihrem Logo und Ihren Farben. Wir bauen sie.",
     eyebrow: "Website-Baukasten",
     h1: ["Ihre Unternehmenswebsite", "in einer Minute."],
-    intro: "Branche und Design wählen, Namen eingeben, Logo und Farben hinzufügen. Ihre Website erscheint live. Gefällt sie Ihnen? Wir machen sie echt, meist innerhalb einer Woche.",
+    intro: "Branche und Design wählen, Namen eingeben, Logo und Farben hinzufügen. Ihre Website erscheint live. Die Vorschau ist kostenlos; Sie zahlen erst, wenn wir sie bauen, meist innerhalb einer Woche.",
     stats: [["10", "Branchen"], ["4", "Design-Stufen"], ["1 Min.", "bis zur Vorschau"]],
     builderEyebrow: "Jetzt ausprobieren",
     builderTitle: ["Ihre Website,", "live beim Tippen."],
@@ -230,8 +232,8 @@ const nicheSeo = (n: Niche, lang: Lang) => {
   const l = label(n, lang);
   if (lang === "de") {
     return {
-      title: { absolute: `Website für ${l} erstellen: kostenlose Vorschau | ArqoraTech` },
-      description: `Website für ${l} in einer Minute: Design wählen, Logo und Farben hinzufügen, live ansehen. ${n.feature.type === "order" ? "Bestellungen" : n.feature.type === "enquiry" ? "Anfragen" : "Buchungen"} direkt per WhatsApp. Wir bringen sie live.`,
+      title: { absolute: `Website für ${l} | ArqoraTech` },
+      description: `Kostenlose Vorschau Ihrer Website für ${l}: ${n.feature.type === "order" ? "Bestellungen" : n.feature.type === "enquiry" ? "Anfragen" : "Buchungen"} per WhatsApp, Google Maps, Ihr Logo und Ihre Farben. Wir bringen sie live.`,
       h1: [`Website für ${l},`, "in einer Minute."],
       intro: `Ein Design, gemacht für ${l}: ${n.feature.type === "order" ? "Bestellungen" : n.feature.type === "enquiry" ? "Anfragen" : "Buchungen"} direkt auf Ihr WhatsApp, Google Maps, Bewertungen und ein Look, der zu Ihrer Marke passt. Probieren Sie es unten aus.`,
       includesTitle: [`Was Ihre Website`, `für ${l} enthält.`] as [string, string],
@@ -239,8 +241,8 @@ const nicheSeo = (n: Niche, lang: Lang) => {
   }
   const short = l.toLowerCase();
   return {
-    title: { absolute: `${l} Website Builder: Free Preview in 1 Minute | ArqoraTech` },
-    description: `Build a ${short} website in one minute. ${n.feature.title} on WhatsApp, Google Maps, reviews, your logo and colours. Preview it free, live from ₹4,999.`,
+    title: { absolute: `${l} Website: Free Preview | ArqoraTech` },
+    description: `Free ${short} website preview in one minute: ${n.feature.type === "order" ? "orders" : n.feature.type === "enquiry" ? "enquiries" : "bookings"} on WhatsApp, Google Maps, your logo and colours. Built for you from ₹4,999.`,
     h1: [`Your ${short} website,`, "built in a minute."],
     intro: `${n.sub.replaceAll("{name}", "your business").replaceAll("{city}", "your city")} See your own version below, with your name, logo and colours.`,
     includesTitle: [`What your ${short}`, "website includes."] as [string, string],
@@ -284,7 +286,7 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description: seo?.description ?? t.description,
-      provider: { "@type": "Organization", name: site.name, url: siteUrl.toString() },
+      provider: orgRef,
       offers: [
         { "@type": "Offer", name: "Simple website", price: "4999", priceCurrency: "INR" },
         { "@type": "Offer", name: "Motion website", price: "15000", priceCurrency: "INR" },
@@ -322,6 +324,10 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
           <p className="ap-eyebrow">{t.eyebrow}</p>
           <h1 id="wb-title" className="ap-h1"><span>{h1[0]}</span> <em className="ap-gold">{h1[1]}</em></h1>
           <p className="ap-intro">{seo?.intro ?? t.intro}</p>
+          <div className="ap-ctas">
+            <a href="#wb-try" className="ap-btn ap-btn-gold">{t.start} <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href="#wb-tiers" className="ap-btn ap-btn-ghost">{t.tiersEyebrow}</a>
+          </div>
           <ul className="ap-stats">
             {t.stats.map(([k, v]) => <li key={v}><strong>{k}</strong><span>{v}</span></li>)}
           </ul>

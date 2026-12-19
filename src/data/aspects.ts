@@ -60,8 +60,8 @@ const en: Aspect[] = [
     title: "software that",
     accent: "runs your business.",
     intro: "Websites, apps, CRM and business platforms, engineered end to end by one team that stays after launch.",
-    seoTitle: "Custom Software Development: Websites, Apps, CRM & ERP",
-    seoDescription: "Custom websites, mobile and web apps, CRM, ERP and business software and e-governance portals, hand-coded end to end by ArqoraTech in India, Germany and the USA.",
+    seoTitle: "Custom Software, Apps, CRM & ERP Development",
+    seoDescription: "Custom websites, mobile and web apps, CRM, ERP, business software and e-governance portals, hand-coded by ArqoraTech in India, Germany and the USA.",
     sections: [
       { id: "websites", nav: "Websites", title: "A website that works as hard as you do.", hook: "Fast, beautiful and found on Google.", persona: "Owners whose website is outdated, slow or invisible.", points: ["Mobile-first design in your own brand", "Technical SEO and Google Maps built in", "WhatsApp booking, forms and payments"], visual: "site" },
       { id: "apps", nav: "Apps", title: "An app your customers keep on their home screen.", hook: "Android, iPhone and installable web apps.", persona: "Businesses with bookings, orders or loyal repeat customers.", points: ["Booking, ordering and loyalty apps", "Works on weak networks, even offline", "Admin panel to run it day to day"], visual: "app" },
@@ -78,7 +78,7 @@ const en: Aspect[] = [
     title: "AI that does the",
     accent: "work for you.",
     intro: "Chatbots, agents and automations that answer, follow up and process, so your team can focus on people.",
-    seoTitle: "AI Automation: WhatsApp Chatbots, AI Agents, Workflows & Dashboards",
+    seoTitle: "AI Automation, WhatsApp Chatbots & AI Agents",
     seoDescription: "AI chatbots for WhatsApp and websites, AI agents for documents and email, n8n workflow automation and live dashboards. Fixed-price AI Automation Sprints.",
     sections: [
       { id: "chatbots", nav: "Chatbots & agents", title: "Answer every customer, on WhatsApp, around the clock.", hook: "Trained on your own content.", persona: "Clinics, shops and agencies drowning in the same questions.", points: ["WhatsApp and website chatbots", "Hands over to your team when needed", "Books appointments and captures leads"], visual: "chat" },
@@ -96,7 +96,7 @@ const en: Aspect[] = [
     title: "grow your brand,",
     accent: "own your Google.",
     intro: "SEO, paid ads, social media, photography, reputation and branding: one team, one monthly report.",
-    seoTitle: "Digital Marketing Agency: SEO, Paid Ads, Social Media, Photography, Reputation & Branding",
+    seoTitle: "Digital Marketing: SEO, Ads, Social & Branding",
     seoDescription: "Full-service digital marketing: local and technical SEO, Google and Meta ads, social media management, photography, reputation management and brand creation.",
     sections: [
       { id: "seo", nav: "SEO & Google", title: "Be the first name on Google and Maps.", hook: "Local, technical and content SEO that ranks.", persona: "Businesses invisible to people searching nearby.", points: ["Google Business Profile, managed weekly", "Technical SEO, schema and Search Console", "Monthly report: calls, directions, rankings"], visual: "rank" },
@@ -116,7 +116,7 @@ const en: Aspect[] = [
     title: "know what to build",
     accent: "before you spend.",
     intro: "Independent advice from engineers: a written plan you can use with us or with anyone else.",
-    seoTitle: "Technology Consulting: Architecture, Software Audits & Fractional CTO",
+    seoTitle: "Tech Consulting & Fractional CTO Services",
     seoDescription: "Independent technology consulting: product and architecture review, software audits, technology stack advice, roadmaps and fractional CTO support.",
     sections: [
       { id: "strategy", nav: "Tech consultation", title: "A written plan, not a sales pitch.", hook: "Architecture, stack, roadmap and honest costs.", persona: "Founders and owners unsure what to build first.", points: ["Stack, cloud and security advice", "Phased roadmap and budget", "Yours to use with any team"], visual: "roadmap" },
@@ -137,8 +137,8 @@ const de: Aspect[] = [
     title: "software, die",
     accent: "Ihr Geschäft trägt.",
     intro: "Websites, Apps, CRM und Unternehmensplattformen, durchgängig entwickelt von einem Team, das nach dem Start bleibt.",
-    seoTitle: "Individuelle Softwareentwicklung: Websites, Apps, CRM & ERP",
-    seoDescription: "Individuelle Websites, mobile und Web-Apps, CRM, ERP und Unternehmenssoftware und E-Government-Portale, handcodiert von ArqoraTech in Indien, Deutschland und den USA.",
+    seoTitle: "Softwareentwicklung: Websites, Apps, CRM & ERP",
+    seoDescription: "Individuelle Websites, Web-Apps, CRM, ERP, Unternehmenssoftware und E-Government-Portale, handcodiert von ArqoraTech in Indien, Deutschland und den USA.",
     sections: [
       { id: "websites", nav: "Websites", title: "Eine Website, die so hart arbeitet wie Sie.", hook: "Schnell, schön und bei Google gefunden.", persona: "Inhaber mit veralteter, langsamer oder unsichtbarer Website.", points: ["Mobile-first-Design in Ihrer Marke", "Technische SEO und Google Maps inklusive", "WhatsApp-Buchung, Formulare und Zahlung"], visual: "site" },
       { id: "apps", nav: "Apps", title: "Eine App, die Kunden auf dem Startbildschirm behalten.", hook: "Android, iPhone und installierbare Web-Apps.", persona: "Unternehmen mit Buchungen, Bestellungen oder Stammkunden.", points: ["Buchungs-, Bestell- und Treue-Apps", "Funktioniert bei schwachem Netz, auch offline", "Admin-Bereich für den Alltag"], visual: "app" },
@@ -155,7 +155,7 @@ const de: Aspect[] = [
     title: "KI, die die",
     accent: "Arbeit für Sie erledigt.",
     intro: "Chatbots, Agenten und Automatisierungen, die antworten, nachfassen und verarbeiten, damit Ihr Team sich um Menschen kümmern kann.",
-    seoTitle: "KI-Automatisierung: WhatsApp-Chatbots, KI-Agenten, Workflows & Dashboards",
+    seoTitle: "KI-Automatisierung & WhatsApp-Chatbots",
     seoDescription: "KI-Chatbots für WhatsApp und Websites, KI-Agenten für Dokumente und E-Mails, n8n-Workflow-Automatisierung und Live-Dashboards. KI-Sprints zum Festpreis.",
     sections: [
       { id: "chatbots", nav: "Chatbots & Agenten", title: "Jeden Kunden beantworten, auf WhatsApp, rund um die Uhr.", hook: "Trainiert mit Ihren eigenen Inhalten.", persona: "Praxen, Läden und Agenturen, die immer dieselben Fragen beantworten.", points: ["Chatbots für WhatsApp und Website", "Übergabe an Ihr Team bei Bedarf", "Bucht Termine und erfasst Leads"], visual: "chat" },
@@ -173,8 +173,8 @@ const de: Aspect[] = [
     title: "marke aufbauen,",
     accent: "Google erobern.",
     intro: "SEO, bezahlte Anzeigen, Social Media, Fotografie, Reputation und Branding: ein Team, ein Monatsbericht.",
-    seoTitle: "Digital-Marketing-Agentur: SEO, Anzeigen, Social Media, Fotografie, Reputation & Branding",
-    seoDescription: "Digital-Marketing aus einer Hand: lokale und technische SEO, Google- und Meta-Anzeigen, Social-Media-Management, Fotografie, Reputationsmanagement und Markenaufbau.",
+    seoTitle: "Digital-Marketing: SEO, Anzeigen & Social Media",
+    seoDescription: "Digital-Marketing aus einer Hand: lokale und technische SEO, Google- und Meta-Anzeigen, Social Media, Fotografie, Reputation und Markenaufbau.",
     sections: [
       { id: "seo", nav: "SEO & Google", title: "Der erste Name bei Google und Maps sein.", hook: "Lokale, technische und Content-SEO, die rankt.", persona: "Unternehmen, die für Suchende in der Nähe unsichtbar sind.", points: ["Google-Unternehmensprofil, wöchentlich betreut", "Technische SEO, strukturierte Daten, Search Console", "Monatsbericht: Anrufe, Routen, Rankings"], visual: "rank" },
       { id: "ads", nav: "Anzeigen", title: "Nur für Menschen zahlen, die anrufen wollen.", hook: "Google, Meta und YouTube, bis zur Anfrage gemessen.", persona: "Inhaber, die Kunden diesen Monat wollen, nicht nächstes Jahr.", points: ["Kampagnen mit einem klaren Ziel", "Jeder Anruf und jedes Formular gemessen", "Budget wandert zu dem, was funktioniert"], visual: "ads" },
@@ -193,7 +193,7 @@ const de: Aspect[] = [
     title: "wissen, was zu bauen ist,",
     accent: "bevor Sie investieren.",
     intro: "Unabhängiger Rat von Entwicklern: ein schriftlicher Plan, den Sie mit uns oder jedem anderen umsetzen können.",
-    seoTitle: "IT-Beratung: Architektur, Software-Audits & Fractional CTO",
+    seoTitle: "IT-Beratung, Software-Audits & Fractional CTO",
     seoDescription: "Unabhängige IT-Beratung: Produkt- und Architekturprüfung, Software-Audits, Stack-Empfehlungen, Roadmaps und Fractional-CTO-Unterstützung.",
     sections: [
       { id: "strategy", nav: "IT-Beratung", title: "Ein schriftlicher Plan, kein Verkaufsgespräch.", hook: "Architektur, Stack, Roadmap und ehrliche Kosten.", persona: "Gründer und Inhaber, die nicht wissen, womit sie anfangen sollen.", points: ["Stack-, Cloud- und Sicherheitsberatung", "Stufenplan und Budget", "Mit jedem Team umsetzbar"], visual: "roadmap" },

@@ -271,7 +271,7 @@ export function Header({ lang }: { lang: Lang }) {
                   </ul>
                   {caps.length > 0 && (
                     <div className="mt-4 border-t border-ink/10 pt-3">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">{lang === "de" ? "Außerdem" : "Also"}</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand">{lang === "de" ? "Außerdem" : "Also"}</p>
                       <ul className="mt-2 flex max-w-md flex-wrap gap-1.5">
                         {caps.map((c) => (
                           <li key={c}>
@@ -285,7 +285,7 @@ export function Header({ lang }: { lang: Lang }) {
                 <Link key={sec.id} href={`${localePath(lang, `/${current.slug}`)}#${sec.id}`} className="fade-swap group block self-center">
                   <div className="mx-auto w-[82%]"><Visual kind={sec.visual} lang={lang} /></div>
                   <p className="mt-4 font-display text-[1.2rem] font-semibold leading-snug tracking-[-0.02em]">{sec.title}</p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink-soft"><span className="mr-2 text-[10px] font-bold uppercase tracking-[0.16em] text-brand">{aspectUi[lang].forLabel}</span>{sec.persona}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-ink-soft"><span className="mr-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand">{aspectUi[lang].forLabel}</span>{sec.persona}</p>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold">
                     {aspectUi[lang].explore} <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>

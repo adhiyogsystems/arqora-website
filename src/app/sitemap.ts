@@ -5,6 +5,8 @@ import { niches } from "@/demo/niches";
 import { langs, localePath } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
 
+const siteUpdated = new Date("2026-12-19");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
@@ -23,16 +25,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/impressum",
     "/privacy",
   ];
-  const abs = (p: string) => new URL(p, siteUrl).toString();
+  // The home page canonical has no trailing slash; keep the sitemap identical.
+  const abs = (p: string) => (p === "/" ? siteUrl.origin : new URL(p, siteUrl).toString());
+  // Bump when page content changes; Google uses lastmod only when it is accurate.
+  const lastModified = siteUpdated;
   // Pricing is in rupees for Indian businesses, so it has no German version.
-  const englishOnly = [{ url: abs("/pricing"), priority: 0.8 }];
+  const englishOnly = [{ url: abs("/pricing"), lastModified }];
   return [
     ...englishOnly,
     ...paths.flatMap((p) =>
       langs.map((lang) => ({
         url: abs(localePath(lang, p)),
-        priority: p === "/" ? 1 : p.startsWith("/products") || ["/build", "/ai", "/grow", "/advise"].includes(p) ? 0.9 : p === "/impressum" || p === "/privacy" ? 0.2 : 0.7,
-        alternates: { languages: { en: abs(p), de: abs(localePath("de", p)) } },
+        lastModified,
+        alternates: { languages: { en: abs(p), de: abs(localePath("de", p)), "x-default": abs(p) } },
       })),
     ),
   ];

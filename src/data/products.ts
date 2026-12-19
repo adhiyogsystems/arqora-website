@@ -40,7 +40,7 @@ export type HospitalCopy = {
 
 export const hospitalCopy: Record<Lang, HospitalCopy> = {
   en: {
-    seoTitle: "Hospital Management Software (HMS): Offline & Online | Arqora HMS",
+    seoTitle: "Hospital Management Software, Offline & Online | Arqora",
     seoDescription:
       "Hospital management software that works offline and online: OPD, IPD, billing, pharmacy, lab, patient app and dashboards. Join early access to Arqora HMS.",
     eyebrow: "arqora hms · early access",
@@ -96,7 +96,7 @@ export const hospitalCopy: Record<Lang, HospitalCopy> = {
   de: {
     seoTitle: "Krankenhaus-Software (KIS): offline & online | Arqora HMS",
     seoDescription:
-      "Krankenhaus-Verwaltungssoftware, die offline und online funktioniert: Ambulanz, Station, Abrechnung, Apotheke, Labor, Patienten-App und Dashboards. Early Access für Arqora HMS.",
+      "Krankenhaus-Software, offline und online: Ambulanz, Station, Abrechnung, Apotheke, Labor, Patienten-App und Dashboards. Early Access für Arqora HMS.",
     eyebrow: "arqora hms · early access",
     title: "krankenhaus-software,",
     accent: "die auch offline weiterläuft.",

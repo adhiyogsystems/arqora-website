@@ -7,7 +7,7 @@ import { hospital, hospitalCopy } from "@/data/products";
 import { homeText } from "@/data/home";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { site, siteUrl } from "@/lib/site";
+import { site, siteUrl, orgRef } from "@/lib/site";
 
 const moduleIcons = [HeartPulse, CalendarCheck, BedDouble, ReceiptText, Pill, FlaskConical, Users, LayoutDashboard];
 
@@ -35,7 +35,7 @@ export function HospitalView({ lang }: { lang: Lang }) {
     url,
     inLanguage: lang,
     featureList: c.modules.map(([t]) => t),
-    publisher: { "@type": "Organization", name: site.name, url: siteUrl.toString() },
+    publisher: orgRef,
   };
   const faqLd = {
     "@context": "https://schema.org",

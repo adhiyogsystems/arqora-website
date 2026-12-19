@@ -291,7 +291,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
     websites: {
       seoTitle: "Website Development & SEO Services",
       seoDescription:
-        "Fast, mobile-first business websites with technical SEO, Google Business setup and multilingual content. Hand-coded website development by ArqoraTech, from ₹4,999.",
+        "Fast, mobile-first business websites with technical SEO, Google Business setup and multilingual content. Hand-coded by ArqoraTech, from ₹4,999.",
       faqs: [
         { q: "How much does a business website cost?", a: "In India, a starter business website is ₹4,999 (domain name, hosting and other third-party charges are paid by the customer). A premium motion website is ₹15,000 with the domain name included. Dynamic websites with a backend, admin panel, logins or payments are priced on a call." },
         { q: "Will my website rank on Google?", a: "Every site we build includes technical SEO: fast loading, clean URLs, structured data, a sitemap and Google Search Console setup. Rankings also depend on content and competition, and we can help with both." },
@@ -319,9 +319,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "data-automation": {
-      seoTitle: "Data Analytics, Dashboards & Business Automation",
+      seoTitle: "Data Analytics, Dashboards & Automation",
       seoDescription:
-        "Turn Excel and Google Sheets into live dashboards, clean your datasets, and automate reports, reminders and WhatsApp messages. AI chatbots for websites and WhatsApp.",
+        "Turn Excel and Google Sheets into live dashboards, clean your data, and automate reports, reminders and WhatsApp messages for your business.",
       faqs: [
         { q: "Can you turn our Excel sheets into a dashboard?", a: "Yes. We clean and structure your sheets, connect them to a database or Google Sheets, and build live dashboards that update automatically." },
         { q: "What can be automated?", a: "Recurring reports, reminders, follow-ups, WhatsApp and email messages, data entry between tools and simple approvals." },
@@ -329,9 +329,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "ai-automation": {
-      seoTitle: "AI Automation Agency: WhatsApp Chatbots, AI Agents & n8n Workflows",
+      seoTitle: "AI Automation Agency: Chatbots, Agents & n8n",
       seoDescription:
-        "AI chatbots for WhatsApp and websites, AI agents for documents and emails, and n8n workflow automation for small and mid-sized businesses. Fixed-price AI Automation Sprints.",
+        "AI chatbots for WhatsApp and websites, AI agents for documents and email, and n8n workflow automation for small businesses. Fixed-price AI Sprints.",
       faqs: [
         { q: "What can AI automation do for a small business?", a: "Answer customer questions 24/7, capture and follow up leads, book appointments, read invoices and forms, and move data between your tools. Most businesses start with the one task that takes the most staff time." },
         { q: "What is an AI Automation Sprint?", a: "A fixed-price, two-week project: we pick 2–3 high-value workflows with you, build and test them, and hand them over with monitoring. You see results in days, not months." },
@@ -339,9 +339,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "google-growth": {
-      seoTitle: "Digital Marketing Agency: SEO, Paid Ads, Social Media, Branding & Reputation",
+      seoTitle: "Digital Marketing Agency: SEO, Ads & Social",
       seoDescription:
-        "Full-service digital marketing: SEO, Google Ads and Meta ads, social media management, branding, photography, reputation management and Google Business Profile for clinics, hospitals, hotels, schools and local businesses.",
+        "SEO, Google and Meta ads, social media, branding, photography, reviews and Google Business Profile for clinics, hotels, schools and local businesses.",
       faqs: [
         { q: "How do I get my business to show on Google Maps?", a: "We create and verify your Google Business Profile, complete every field, add photos, services and posts, and build consistent listings so Google trusts and ranks you in your area." },
         { q: "How long does local SEO take to show results?", a: "Profile and review improvements often show within weeks. Competitive searches usually take three to six months of steady work, which is why we report calls, direction requests and rankings every month." },
@@ -351,9 +351,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     consulting: {
-      seoTitle: "Technology Consulting & Digital Transformation Services",
+      seoTitle: "Tech Consulting & Digital Transformation",
       seoDescription:
-        "Independent technology consulting: architecture review, software audits, technology stack advice, roadmaps and fractional CTO support for startups, hospitals and institutions.",
+        "Independent tech consulting: architecture review, software audits, stack advice, roadmaps and fractional CTO support for startups and institutions.",
       faqs: [
         { q: "What do I get from a tech consultation?", a: "A written plan: recommended architecture and stack, a phased roadmap, realistic costs and risks. You can use it with us or with any other team." },
         { q: "Do I have to build with Arqora afterwards?", a: "No. The advice is yours to use however you like, and we say so plainly if a simpler or cheaper option fits better." },
@@ -361,7 +361,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "government-projects": {
-      seoTitle: "Government & Public Sector Software Development",
+      seoTitle: "Government & Public Sector Software",
       seoDescription:
         "E-governance portals, record digitisation and accessible, multilingual websites for government offices, local bodies and institutions.",
       faqs: [
@@ -385,7 +385,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
     apps: {
       seoTitle: "App-Entwicklung: PWA, Android & iOS",
       seoDescription:
-        "Progressive Web Apps und native Android- und iOS-Apps: Buchungs-, Bestell- und Business-Apps für jedes Smartphone. App-Entwicklung aus Indien und Deutschland.",
+        "Progressive Web Apps und native Android- und iOS-Apps: Buchungs-, Bestell- und Business-Apps für jedes Smartphone, aus Indien und Deutschland.",
       faqs: [
         { q: "Was ist eine PWA, und brauche ich eine native App?", a: "Eine Progressive Web App lässt sich wie eine normale App über Ihre Website installieren, funktioniert bei schwachem Netz und kostet deutlich weniger. Viele Unternehmen starten mit einer PWA und ergänzen später native Apps." },
         { q: "Veröffentlichen Sie meine App bei Google Play und im App Store?", a: "Ja. Wir bereiten native Apps vor und reichen sie über Ihre eigenen Entwicklerkonten ein, damit die Apps Ihnen gehören." },
@@ -405,7 +405,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
     "data-automation": {
       seoTitle: "Datenanalyse, Dashboards & Automatisierung",
       seoDescription:
-        "Aus Excel und Google Sheets werden Live-Dashboards: Datenbereinigung, automatisierte Berichte, Erinnerungen und WhatsApp-Nachrichten sowie KI-Chatbots.",
+        "Aus Excel und Google Sheets werden Live-Dashboards: Datenbereinigung, automatisierte Berichte, Erinnerungen und WhatsApp-Nachrichten.",
       faqs: [
         { q: "Können Sie aus unseren Excel-Tabellen ein Dashboard machen?", a: "Ja. Wir bereinigen und strukturieren Ihre Tabellen, verbinden sie mit einer Datenbank oder Google Sheets und bauen Live-Dashboards, die sich automatisch aktualisieren." },
         { q: "Was lässt sich automatisieren?", a: "Wiederkehrende Berichte, Erinnerungen, Nachfassaktionen, WhatsApp- und E-Mail-Nachrichten, Datenübertragung zwischen Werkzeugen und einfache Freigaben." },
@@ -413,9 +413,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "ai-automation": {
-      seoTitle: "KI-Automatisierung: WhatsApp-Chatbots, KI-Agenten & n8n-Workflows",
+      seoTitle: "KI-Automatisierung: Chatbots, Agenten & n8n",
       seoDescription:
-        "KI-Chatbots für WhatsApp und Websites, KI-Agenten für Dokumente und E-Mails sowie n8n-Workflow-Automatisierung für KMU. KI-Automatisierungs-Sprints zum Festpreis.",
+        "KI-Chatbots für WhatsApp und Websites, KI-Agenten für Dokumente und E-Mails sowie n8n-Workflows für KMU. KI-Sprints zum Festpreis.",
       faqs: [
         { q: "Was kann KI-Automatisierung für ein kleines Unternehmen leisten?", a: "Kundenfragen rund um die Uhr beantworten, Leads erfassen und nachfassen, Termine buchen, Rechnungen und Formulare auslesen und Daten zwischen Ihren Werkzeugen übertragen. Die meisten starten mit der Aufgabe, die am meisten Arbeitszeit kostet." },
         { q: "Was ist ein KI-Automatisierungs-Sprint?", a: "Ein zweiwöchiges Projekt zum Festpreis: Wir wählen mit Ihnen 2–3 wertvolle Workflows aus, bauen und testen sie und übergeben sie mit Überwachung. Ergebnisse sehen Sie in Tagen, nicht Monaten." },
@@ -423,9 +423,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "google-growth": {
-      seoTitle: "Digital-Marketing-Agentur: SEO, Anzeigen, Social Media, Branding & Reputation",
+      seoTitle: "Digital-Marketing: SEO, Anzeigen & Social Media",
       seoDescription:
-        "Digital-Marketing aus einer Hand: SEO, Google- und Meta-Anzeigen, Social-Media-Management, Branding, Fotografie, Reputationsmanagement und Google-Unternehmensprofil für Praxen, Kliniken, Hotels, Schulen und lokale Unternehmen.",
+        "SEO, Google- und Meta-Anzeigen, Social Media, Branding, Fotografie, Bewertungen und Google-Unternehmensprofil für Praxen, Hotels und lokale Firmen.",
       faqs: [
         { q: "Wie erscheint mein Unternehmen bei Google Maps?", a: "Wir legen Ihr Google-Unternehmensprofil an, verifizieren es, füllen alle Felder aus, ergänzen Fotos, Leistungen und Beiträge und bauen konsistente Einträge auf, damit Google Ihnen in Ihrer Region vertraut." },
         { q: "Wie lange dauert lokale SEO bis zu Ergebnissen?", a: "Verbesserungen bei Profil und Bewertungen zeigen sich oft nach Wochen. Umkämpfte Suchbegriffe brauchen meist drei bis sechs Monate stetiger Arbeit, deshalb berichten wir monatlich über Anrufe, Routenanfragen und Rankings." },
@@ -437,7 +437,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
     consulting: {
       seoTitle: "IT-Beratung & digitale Transformation",
       seoDescription:
-        "Unabhängige IT-Beratung: Architekturprüfung, Software-Audits, Stack-Empfehlungen, Roadmaps und Fractional-CTO-Unterstützung für Start-ups, Kliniken und Institutionen.",
+        "Unabhängige IT-Beratung: Architekturprüfung, Software-Audits, Stack-Empfehlungen, Roadmaps und Fractional CTO für Start-ups und Institutionen.",
       faqs: [
         { q: "Was erhalte ich von einer IT-Beratung?", a: "Einen schriftlichen Plan: empfohlene Architektur und Stack, eine schrittweise Roadmap, realistische Kosten und Risiken. Sie können ihn mit uns oder jedem anderen Team umsetzen." },
         { q: "Muss ich danach mit Arqora bauen?", a: "Nein. Der Rat gehört Ihnen, und wir sagen offen, wenn eine einfachere oder günstigere Lösung besser passt." },
@@ -445,7 +445,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       ],
     },
     "government-projects": {
-      seoTitle: "Software für Behörden & öffentliche Einrichtungen",
+      seoTitle: "Software für Behörden & Verwaltung",
       seoDescription:
         "E-Government-Portale, Digitalisierung von Akten und barrierefreie, mehrsprachige Websites für Behörden, Kommunen und Institutionen.",
       faqs: [

@@ -61,7 +61,7 @@
 }
 .wy-content { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: 0 .25rem; transform: rotate(-45deg); text-align: center; }
 .wy-ico { width: 1.25rem; height: 1.25rem; color: #f0c27a; transition: color .3s ease; }
-.wy-short { display: none; max-width: calc(var(--s) * .95); font-size: 10.5px; font-weight: 600; line-height: 1.15; letter-spacing: .02em; color: #f6ead2; }
+.wy-short { display: none; max-width: calc(var(--s) * .95); font-size: 11px; font-weight: 600; line-height: 1.15; letter-spacing: .02em; color: #f6ead2; }
 @media (min-width: 640px) { .wy-short { display: block; } .wy-ico { width: 1.45rem; height: 1.45rem; } }
 @media (min-width: 1100px) { .wy-short { font-size: 11.5px; } }
 .wy-photo { object-fit: cover; transform: rotate(-45deg) scale(1.45); opacity: .55; }

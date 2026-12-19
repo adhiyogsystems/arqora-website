@@ -11,7 +11,7 @@ import { liveServices } from "@/data/services";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
 import { dict } from "@/i18n/dict";
-import { legal, offices, primaryEmail, site, siteUrl, telHref, whatsappLink } from "@/lib/site";
+import { legal, offices, primaryEmail, site, siteUrl, telHref, whatsappLink, orgRef } from "@/lib/site";
 
 const Ld = ({ data }: { data: object[] }) => <>{data.map((d, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />)}</>;
 const crumbLd = (lang: Lang, label: string, path: string) => ({
@@ -28,8 +28,8 @@ const crumbLd = (lang: Lang, label: string, path: string) => ({
 const contactCopy = {
   en: {
     label: "Contact",
-    title: "Contact ArqoraTech: Start Your Website, Software or AI Project",
-    description: `Talk to an engineer at ArqoraTech. WhatsApp or call ${site.phone}, email ${site.email}, or send an enquiry. Offices in India, Kiel (Germany) and San Carlos (USA).`,
+    title: "Contact ArqoraTech: Websites, Software & AI",
+    description: `Talk to an engineer at ArqoraTech: WhatsApp or call ${site.phone}, or send an enquiry. Offices in India, Kiel (Germany) and San Carlos (USA).`,
     eyebrow: "Contact",
     h1a: "Let's talk about",
     h1b: "your next system.",
@@ -45,8 +45,8 @@ const contactCopy = {
   },
   de: {
     label: "Kontakt",
-    title: "Kontakt zu ArqoraTech: Website-, Software- oder KI-Projekt starten",
-    description: `Sprechen Sie mit einem Entwickler von ArqoraTech. WhatsApp oder Anruf ${site.phone}, E-Mail oder Anfrage senden. Büros in Indien, Kiel und San Carlos (USA).`,
+    title: "Kontakt: Websites, Software & KI",
+    description: `Sprechen Sie mit einem Entwickler von ArqoraTech: WhatsApp, Anruf unter ${site.phone} oder Anfrage. Büros in Kiel, Indien und San Carlos (USA).`,
     eyebrow: "Kontakt",
     h1a: "Sprechen wir über",
     h1b: "Ihr nächstes System.",
@@ -171,7 +171,22 @@ const steps = [
   ["Launch & handover", "Your site goes live, and everything is handed over to you."],
 ];
 
+/** Typical Indian market ranges (December 2026), so the page answers "how much does a website cost in India". */
+const marketRanges: [string, string, string][] = [
+  ["DIY website builder", "₹3,000 – ₹15,000 a year", "A monthly or yearly subscription. You build and update everything yourself, on a template."],
+  ["Freelancer, basic website", "₹5,000 – ₹20,000", "Quality and support vary a lot. Check past work and who owns the code and domain."],
+  ["Agency business website (5–10 pages)", "₹15,000 – ₹60,000", "Custom design, content help and SEO basics. Many quotes add 18% GST on top."],
+  ["Dynamic website or online shop", "₹40,000 – ₹2,00,000+", "Admin panel, logins, payments or a product catalogue. Priced by features."],
+];
+const runningCosts: [string, string][] = [
+  ["Domain name (.com or .in)", "₹500 – ₹1,500 a year"],
+  ["Hosting", "₹0 – ₹6,000 a year (fast static sites can cost almost nothing)"],
+  ["SSL certificate (https)", "Usually free"],
+  ["Updates and maintenance", "₹3,000 – ₹15,000 a year, or pay per change"],
+];
+
 const faqs = [
+  { q: "How much does a website cost in India in 2026?", a: "A basic business website typically costs ₹5,000 to ₹20,000 from a freelancer and ₹15,000 to ₹60,000 from an agency; dynamic websites and online shops start around ₹40,000. Add ₹500 to ₹1,500 a year for the domain and up to ₹6,000 a year for hosting. At ArqoraTech, a hand-coded Starter website is ₹4,999 and a Motion website is ₹15,000 with the domain included." },
   { q: "What is the difference between the Starter and Motion website?", a: "Both are hand-coded, fast and mobile-first. The Starter website (₹4,999) is a clean business website that gets you found and contacted. The Motion website (₹15,000) adds signature animation and brand-first visuals, and includes your domain name." },
   { q: "What does \"domain and third-party charges paid by the customer\" mean?", a: "For the Starter website, things bought from other companies, such as the domain name, hosting and any paid tools, are paid by you. They stay in your name. The Motion website includes the domain name." },
   { q: "Why is the dynamic website priced on a call?", a: "Dynamic websites differ a lot: admin panels, logins, payments, integrations and data. A short call lets us understand what you need and give you a clear written price, so you never pay for things you do not use." },
@@ -181,7 +196,7 @@ const faqs = [
 ];
 
 export const pricingMeta = (): Metadata => {
-  const m = pageMetadata("en", "/pricing", { absolute: "Website Price in India: Starter ₹4,999, Motion ₹15,000 | ArqoraTech" }, "Clear website pricing from ArqoraTech: a Starter business website for ₹4,999, a premium Motion website for ₹15,000 with domain, and dynamic websites, apps, software and AI priced on a call.");
+  const m = pageMetadata("en", "/pricing", { absolute: "Website Design Price in India from ₹4,999 | ArqoraTech" }, "Website cost in India in 2026: a Starter website for ₹4,999, a Motion website for ₹15,000 with domain, plus what hosting, domain and upkeep really cost.");
   return { ...m, alternates: { canonical: "/pricing" } };
 };
 
@@ -193,7 +208,7 @@ export function PricingView() {
       "@type": "OfferCatalog",
       name: "ArqoraTech website plans",
       url: new URL("/pricing", siteUrl).toString(),
-      itemListElement: plans.filter((p) => p.price.startsWith("₹")).map((p) => ({ "@type": "Offer", name: p.name, description: p.pitch, price: p.price.replace(/[^\d]/g, ""), priceCurrency: "INR", seller: { "@type": "Organization", name: site.name } })),
+      itemListElement: plans.filter((p) => p.price.startsWith("₹")).map((p) => ({ "@type": "Offer", name: p.name, description: p.pitch, price: p.price.replace(/[^\d]/g, ""), priceCurrency: "INR", seller: orgRef })),
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     crumbLd("en", "Pricing", "/pricing"),
@@ -239,6 +254,30 @@ export function PricingView() {
             ))}
             <li><a href="#enquiry">Software customisation<ArrowUpRight size={16} /></a></li>
           </ul>
+        </div>
+      </section>
+
+      <section data-theme="dark" className="ap-dark ap-offers" aria-labelledby="pc-cost">
+        <span className="ap-line" aria-hidden="true" />
+        <div className="ap-wrap">
+          <p className="ap-eyebrow">Website cost in India, 2026</p>
+          <h2 id="pc-cost" className="ap-h2"><span>What a website</span> <em className="ap-gold">really costs.</em></h2>
+          <p className="ap-lead">A basic business website in India typically costs ₹5,000 to ₹20,000 from a freelancer and ₹15,000 to ₹60,000 from an agency. Dynamic websites and online shops start around ₹40,000. Here is how the market compares, and what you pay every year after launch.</p>
+          <div className="pc-tableWrap">
+            <table className="pc-table">
+              <caption className="sr-only">Typical website prices in India</caption>
+              <thead><tr><th scope="col">Option</th><th scope="col">Typical price</th><th scope="col">What to know</th></tr></thead>
+              <tbody>
+                {marketRanges.map(([o, p, n]) => <tr key={o}><th scope="row">{o}</th><td>{p}</td><td>{n}</td></tr>)}
+                <tr className="pc-us"><th scope="row">ArqoraTech</th><td>₹4,999 Starter · ₹15,000 Motion</td><td>Hand-coded, fast and mobile-first. Motion includes the domain name. Dynamic websites priced on a call.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 className="pc-subh">Yearly running costs</h3>
+          <dl className="pc-running">
+            {runningCosts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <p className="pc-foot" style={{ textAlign: "left", marginLeft: 0 }}>Typical market ranges as of December 2026, for guidance only. Your price depends on pages, features and content.</p>
         </div>
       </section>
 

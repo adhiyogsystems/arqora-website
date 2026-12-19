@@ -14,7 +14,7 @@ import { getProjects } from "@/data/projects";
 import { reasons } from "@/data/why";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { legal, offices, site, siteUrl } from "@/lib/site";
+import { legal, offices, site, siteUrl, orgRef } from "@/lib/site";
 
 function Crumbs({ lang, label }: { lang: Lang; label: string }) {
   return (
@@ -49,8 +49,8 @@ const Ld = ({ data }: { data: object[] }) => (
 const workCopy = {
   en: {
     label: "Our work",
-    title: "Our Work: Websites, Apps & Platforms Built by ArqoraTech",
-    description: "Live websites, installable apps, AI platforms and software built by ArqoraTech: Akkalkot Yatra, Sukh-Arogyam, Guru EduCircle, Agnihotra Homa and more, from India, Germany and the USA.",
+    title: "Our Work: Websites, Apps & Platforms",
+    description: "Live websites, apps, AI platforms and software built by ArqoraTech, including Akkalkot Yatra, Sukh-Arogyam, Guru EduCircle and Agnihotra Homa.",
     eyebrow: "Vision to reality",
     h1a: "Real work,",
     h1b: "in real use.",
@@ -71,8 +71,8 @@ const workCopy = {
   },
   de: {
     label: "Projekte",
-    title: "Projekte: Websites, Apps & Plattformen von ArqoraTech",
-    description: "Live-Websites, installierbare Apps, KI-Plattformen und Software von ArqoraTech: Akkalkot Yatra, Sukh-Arogyam, Guru EduCircle, Agnihotra Homa und mehr, aus Indien, Deutschland und den USA.",
+    title: "Projekte: Websites, Apps & Plattformen",
+    description: "Live-Websites, Apps, KI-Plattformen und Software von ArqoraTech, darunter Akkalkot Yatra, Sukh-Arogyam, Guru EduCircle und Agnihotra Homa.",
     eyebrow: "Von der Vision zur Realität",
     h1a: "Echte Projekte,",
     h1b: "im echten Einsatz.",
@@ -115,7 +115,7 @@ export function WorkView({ lang }: { lang: Lang }) {
         itemListElement: projects.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: { "@type": "CreativeWork", name: p.name, url: p.url, description: p.summary, genre: p.category, creator: { "@type": "Organization", name: site.name } },
+          item: { "@type": "CreativeWork", name: p.name, url: p.url, description: p.summary, genre: p.category, creator: orgRef },
         })),
       },
     },
@@ -235,8 +235,8 @@ export function WorkView({ lang }: { lang: Lang }) {
 const aboutCopy = {
   en: {
     label: "About",
-    title: "About ArqoraTech: Software, AI & Digital Growth from India, Germany and the USA",
-    description: "ArqoraTech (Arqora Technology Solutions, a brand of Adhiyog Systems) designs and engineers websites, software, AI and digital growth, with 10+ years of delivery and offices in India, Kiel and San Carlos.",
+    title: "About ArqoraTech: India, Germany & USA",
+    description: "ArqoraTech, a brand of Adhiyog Systems, builds websites, software, AI and digital growth, with 10+ years of delivery and offices in India, Kiel and San Carlos.",
     eyebrow: "About ArqoraTech",
     h1a: "Intelligence,",
     h1b: "architected.",
@@ -270,8 +270,8 @@ const aboutCopy = {
   },
   de: {
     label: "Über uns",
-    title: "Über ArqoraTech: Software, KI & digitales Wachstum aus Indien, Deutschland und den USA",
-    description: "ArqoraTech (Arqora Technology Solutions, eine Marke von Adhiyog Systems) gestaltet und entwickelt Websites, Software, KI und digitales Wachstum, mit über 10 Jahren Erfahrung und Büros in Indien, Kiel und San Carlos.",
+    title: "Über ArqoraTech: Indien, Deutschland & USA",
+    description: "ArqoraTech, eine Marke von Adhiyog Systems, entwickelt Websites, Software und KI, mit über 10 Jahren Erfahrung und Büros in Kiel, Indien und San Carlos.",
     eyebrow: "Über ArqoraTech",
     h1a: "Intelligence,",
     h1b: "architected.",

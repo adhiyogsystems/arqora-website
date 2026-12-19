@@ -23,7 +23,15 @@ export const site = {
   whatsapp: "917972091210",
   phone: "+91 79720 91210",
   email: "adhiyogsystems@gmail.com",
-} as const;
+  /** Official profiles (LinkedIn, Google Business Profile, Clutch…). Added to the Organization data for Google once filled in. */
+  sameAs: [] as string[],
+};
+
+/** One Organization record for the whole site; every other block points to it by @id. */
+export const orgId = new URL("/#organization", resolveSiteUrl()).toString();
+export const orgRef = { "@id": orgId } as const;
+/** Phone in international format (+917972091210) for structured data and tel: links. */
+export const phoneE164 = `+${site.whatsapp}`;
 
 /**
  * How clients pay. Fill in what you have; empty values are hidden.
@@ -43,18 +51,18 @@ export const siteText: Record<Lang, { tagline: string; description: string; loca
     description:
       "Arqora Technology Solutions is a full-stack technology company: custom websites, software and apps, AI automation and integrations, digital growth and tech consulting for businesses worldwide.",
     location: "India · Germany · USA",
-    seoTitle: "ArqoraTech | Websites, Software & AI, Architected",
+    seoTitle: "Website & Software Development Company in India | ArqoraTech",
     seoDescription:
-      "ArqoraTech builds coded websites, custom software, apps and AI automation from India, Germany and the USA. Websites from ₹4,999. Intelligence, Architected.",
+      "Website and software development company in India with offices in Germany and the USA. Coded websites from ₹4,999, custom software, apps and AI automation.",
   },
   de: {
     tagline: "Software, KI und digitales Wachstum für Unternehmen mit Anspruch.",
     description:
       "Arqora Technology Solutions ist ein Full-Stack-Technologieunternehmen: individuelle Websites, Software und Apps, KI-Automatisierung und Integrationen, digitales Wachstum sowie IT-Beratung für Unternehmen weltweit.",
     location: "Indien · Deutschland · USA",
-    seoTitle: "ArqoraTech | Websites, Software & KI, durchdacht gebaut",
+    seoTitle: "Webdesign, Software & KI-Automatisierung | ArqoraTech",
     seoDescription:
-      "ArqoraTech entwickelt programmierte Websites, individuelle Software, Apps und KI-Automatisierung aus Indien, Deutschland und den USA. Intelligence, Architected.",
+      "ArqoraTech entwickelt programmierte Websites, individuelle Software, Apps und KI-Automatisierung, mit Büros in Kiel, Indien und den USA.",
   },
 };
 

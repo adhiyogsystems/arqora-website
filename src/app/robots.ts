@@ -21,7 +21,8 @@ const aiCrawlers = [
 ];
 
 /** Sales demos and client tools: never indexed. */
-const privatePaths = ["/demo", "/p/", "/leads", "/r", "/reviews", "/api/"];
+// "/r$", "/r?" and "/r/" block only the review page, not future pages that start with r (e.g. /resources).
+const privatePaths = ["/demo", "/p/", "/leads", "/r$", "/r?", "/r/", "/reviews", "/api/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

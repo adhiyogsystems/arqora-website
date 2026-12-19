@@ -16,7 +16,7 @@ import { getVentures } from "@/data/journey";
 import { getService, liveServices, serviceSeo } from "@/data/services";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { site, siteUrl } from "@/lib/site";
+import { site, siteUrl, orgRef } from "@/lib/site";
 
 type Aspect = "build" | "ai" | "grow" | "advise";
 /** How each service ties into the rest of the site: its discipline, the offering it mirrors, capabilities, proof and form preset. */
@@ -34,8 +34,8 @@ const setup: Record<string, { aspect: Aspect; section: string; cap: CapKey; vent
 const ui = {
   en: {
     home: "Home", label: "Services",
-    title: "Services: Websites, Apps, Software, AI & Digital Marketing",
-    description: "Every service ArqoraTech offers: websites and SEO from ₹4,999, apps, CRM and business software, AI automation, data dashboards, digital marketing and technology consulting.",
+    title: "Website, App, Software & AI Services",
+    description: "Websites and SEO from ₹4,999, apps, CRM and business software, AI automation, dashboards, digital marketing and tech consulting from ArqoraTech.",
     eyebrow: "Services", h1a: "Everything your business", h1b: "runs on.",
     intro: "Eight services across four disciplines, designed and hand-coded by one team. Start with one clear goal and grow from there.",
     stats: [["8", "services"], ["4", "disciplines"], ["₹4,999", "websites from"]],
@@ -56,8 +56,8 @@ const ui = {
   },
   de: {
     home: "Startseite", label: "Leistungen",
-    title: "Leistungen: Websites, Apps, Software, KI & Digital-Marketing",
-    description: "Alle Leistungen von ArqoraTech: Websites und SEO ab ₹4.999, Apps, CRM und Unternehmenssoftware, KI-Automatisierung, Daten-Dashboards, Digital-Marketing und IT-Beratung.",
+    title: "Leistungen: Websites, Apps, Software & KI",
+    description: "Websites und SEO, Apps, CRM und Unternehmenssoftware, KI-Automatisierung, Dashboards, Digital-Marketing und IT-Beratung von ArqoraTech.",
     eyebrow: "Leistungen", h1a: "Alles, worauf Ihr Unternehmen", h1b: "läuft.",
     intro: "Acht Leistungen in vier Disziplinen, gestaltet und handcodiert von einem Team. Starten Sie mit einem klaren Ziel und wachsen Sie von dort.",
     stats: [["8", "Leistungen"], ["4", "Disziplinen"], ["₹4.999", "Websites ab"]],
@@ -245,7 +245,7 @@ export function ServiceView({ lang, slug }: { lang: Lang; slug: string }) {
       description: seo?.seoDescription ?? s.short,
       url,
       inLanguage: lang,
-      provider: { "@type": "Organization", name: site.name, url: siteUrl.toString() },
+      provider: orgRef,
       areaServed: ["IN", "DE", "US"],
       audience: s.goodFor.map((g) => ({ "@type": "Audience", audienceType: g })),
       ...(cfg.price ? { offers: [{ "@type": "Offer", name: lang === "de" ? "Einstiegs-Website" : "Starter website", price: "4999", priceCurrency: "INR" }, { "@type": "Offer", name: lang === "de" ? "Motion-Website" : "Motion website", price: "15000", priceCurrency: "INR" }] } : {}),

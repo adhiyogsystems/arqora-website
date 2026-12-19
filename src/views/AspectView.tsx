@@ -14,7 +14,7 @@ import { capabilities } from "@/data/capabilities";
 import { getVentures } from "@/data/journey";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { site, siteUrl } from "@/lib/site";
+import { site, siteUrl, orgRef } from "@/lib/site";
 
 export const aspectMeta = (lang: Lang, slug: string) => {
   const a = getAspect(lang, slug);
@@ -72,7 +72,7 @@ export function AspectView({ lang, slug }: { lang: Lang; slug: string }) {
       description: a.seoDescription,
       url,
       serviceType: main.title,
-      provider: { "@type": "Organization", name: site.name, url: siteUrl.toString() },
+      provider: orgRef,
       areaServed: ["IN", "DE", "US"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",

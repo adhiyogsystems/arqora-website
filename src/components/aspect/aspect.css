@@ -76,7 +76,7 @@
 .ap-rowTitle { margin: 1rem 0 0; font-family: var(--font-display); font-weight: 500; letter-spacing: -.04em; line-height: 1.06; font-size: clamp(1.9rem, 3.4vw, 3rem); color: #fbf4e6; }
 .ap-hook { margin: .8rem 0 0; font-size: clamp(15px, 1.3vw, 18px); color: rgba(246, 239, 226, .8); }
 .ap-persona { display: inline-flex; flex-wrap: wrap; gap: .45rem; align-items: baseline; margin: 1.2rem 0 0; padding: .55rem 1rem; border-radius: 1rem; background: rgba(240, 194, 122, .1); border: 1px solid rgba(240, 194, 122, .2); font-size: 13.5px; color: #f6dcae; }
-.ap-persona b { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #f0c27a; }
+.ap-persona b { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #f0c27a; }
 .ap-points { display: grid; gap: .7rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .ap-points li { display: flex; align-items: center; gap: .75rem; font-size: 15px; color: rgba(251, 244, 230, .88); }
 .ap-points li::before { content: ""; flex: none; width: .5rem; height: .5rem; transform: rotate(45deg); border-radius: 1px; background: linear-gradient(135deg, #fff0cc, #d48d3a); box-shadow: 0 0 10px rgba(240, 170, 70, .6); }
@@ -113,7 +113,7 @@ a.ap-card:hover { transform: translateY(-4px); border-color: rgba(255, 220, 160,
 .ap-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(6, 5, 4, .85)); }
 .ap-blue { position: absolute; inset: 0; display: grid; place-items: center; background-image: linear-gradient(rgba(240, 194, 122, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(240, 194, 122, .08) 1px, transparent 1px); background-size: 22px 22px; font-family: var(--font-display); font-size: 2.6rem; font-weight: 500; letter-spacing: -.04em; color: rgba(240, 194, 122, .5); }
 .ap-cardBody { display: flex; flex: 1; flex-direction: column; padding: 1.2rem 1.3rem 1.3rem; }
-.ap-stage { align-self: flex-start; padding: .25em .7em; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1d1206; background: linear-gradient(100deg, #fff0cc, #e9a94f); }
+.ap-stage { align-self: flex-start; padding: .25em .7em; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1d1206; background: linear-gradient(100deg, #fff0cc, #e9a94f); }
 .ap-stage[data-s="beta"] { color: #f3c06e; background: rgba(240, 194, 122, .14); border: 1px solid rgba(240, 194, 122, .4); }
 .ap-stage[data-s="studio"] { color: rgba(246, 239, 226, .75); background: transparent; border: 1px dashed rgba(246, 239, 226, .35); }
 .ap-cardBody h3 { margin: .8rem 0 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; color: #fbf4e6; }

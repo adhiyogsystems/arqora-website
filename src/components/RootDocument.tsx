@@ -6,7 +6,7 @@ import { liveServices } from "@/data/services";
 import { Header } from "@/components/Header";
 import type { Lang } from "@/i18n/config";
 import { ogImage } from "@/i18n/config";
-import { legal, offices, site, siteText, siteUrl } from "@/lib/site";
+import { legal, offices, orgId, orgRef, phoneE164, site, siteText, siteUrl } from "@/lib/site";
 import "@/app/globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -41,13 +41,15 @@ function orgJsonLd(lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": orgId,
     name: site.name,
     alternateName: site.shortName,
     legalName: legal.operator,
-    parentOrganization: { "@type": "Organization", name: legal.operator, address: { "@type": "PostalAddress", addressCountry: "IN" } },
     slogan: siteText[lang].tagline,
     knowsAbout: ["Full-stack software development", "Mobile app development", "Website design and development", "AI automation and chatbots", "Google Business Profile management", "Search engine optimization", "Technology consulting", "CRM and business software"],
-    areaServed: "Worldwide",
+    areaServed: [{ "@type": "Country", name: "India" }, { "@type": "Country", name: "Germany" }, { "@type": "Country", name: "United States" }],
+    logo: new URL("/apple-icon.png", siteUrl).toString(),
+    ...(site.sameAs.length ? { sameAs: site.sameAs } : {}),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Arqora services",
@@ -56,7 +58,7 @@ function orgJsonLd(lang: Lang) {
     url: siteUrl.toString(),
     description: siteText[lang].description,
     email: site.email,
-    telephone: site.phone,
+    telephone: phoneE164,
     address: [
       { "@type": "PostalAddress", addressCountry: "IN" },
       ...offices
@@ -71,7 +73,7 @@ function orgJsonLd(lang: Lang) {
         })),
     ],
     contactPoint: [
-      { "@type": "ContactPoint", contactType: "customer service", email: site.email, telephone: site.phone, areaServed: "IN" },
+      { "@type": "ContactPoint", contactType: "customer service", email: site.email, telephone: phoneE164, areaServed: "IN", availableLanguage: ["English", "Hindi", "Marathi"] },
       ...offices
         .filter((o) => o.email)
         .map((o) => ({ "@type": "ContactPoint", contactType: "customer service", email: o.email, areaServed: o.postal?.countryCode })),
@@ -94,11 +96,12 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
+              "@id": new URL(lang === "de" ? "/de#website" : "/#website", siteUrl).toString(),
               name: site.name,
               alternateName: site.shortName,
               url: new URL(lang === "de" ? "/de" : "/", siteUrl).toString(),
               inLanguage: lang,
-              publisher: { "@type": "Organization", name: site.name },
+              publisher: orgRef,
             }),
           }}
         />

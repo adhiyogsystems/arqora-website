@@ -28,7 +28,7 @@
 .st-form { display: grid; gap: 1rem; padding: 1.3rem; border-radius: 1.4rem; color: #f6efe2; border: 1px solid rgba(240, 194, 122, .5); background: linear-gradient(160deg, rgba(255, 228, 175, .1), rgba(10, 7, 4, .96) 45%), #0a0704; box-shadow: 0 34px 70px -30px rgba(60, 35, 5, .65), inset 0 1px 0 rgba(255, 235, 200, .14); }
 @media (min-width: 640px) { .st-form { padding: 1.6rem 1.7rem; } }
 .st-field { display: grid; gap: .45rem; min-width: 0; margin: 0; padding: 0; border: 0; }
-.st-label { padding: 0; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(240, 194, 122, .8); }
+.st-label { padding: 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(240, 194, 122, .8); }
 .st-niches { display: flex; flex-wrap: wrap; gap: .4rem; }
 .st-niche { position: relative; display: inline-flex; align-items: center; gap: .4rem; padding: .42em .8em; border-radius: 999px; font-size: 12.5px; font-weight: 500; cursor: pointer; color: rgba(246, 239, 226, .82); border: 1px solid rgba(240, 194, 122, .28); background: rgba(255, 230, 180, .04); transition: background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .st-niche input { position: absolute; opacity: 0; pointer-events: none; }
@@ -59,14 +59,14 @@
 .st-shot { object-fit: cover; object-position: top center; opacity: 0; transform: scale(1.04); transition: opacity .55s ease, transform .8s cubic-bezier(.22,.8,.2,1); }
 .st-shot[data-on="true"] { opacity: 1; transform: none; }
 .st-yours { position: relative; z-index: 1; margin: 1rem 0 0; max-width: 90%; text-align: center; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: #2a1b08; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.st-yours span { font-family: var(--font-sans, inherit); font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8a5a14; margin-right: .3rem; }
+.st-yours span { font-family: var(--font-sans, inherit); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8a5a14; margin-right: .3rem; }
 .st-chips { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .st-chips li { position: absolute; padding: .4em .85em; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; color: #f6e6c8; background: rgba(10, 7, 4, .9); border: 1px solid rgba(240, 194, 122, .6); box-shadow: 0 10px 24px -10px rgba(40, 22, 2, .6), 0 0 16px rgba(240, 170, 70, .2); }
 .st-chips li:nth-child(1) { top: 22%; left: 2%; }
 .st-chips li:nth-child(2) { top: 36%; right: 0; }
 .st-chips li:nth-child(3) { top: 58%; left: 0; }
 .st-chips li:nth-child(4) { top: 72%; right: 2%; }
-@media (max-width: 479px) { .st-chips li { font-size: 10.5px; } .st-chips li:nth-child(1), .st-chips li:nth-child(3) { left: -2%; } .st-chips li:nth-child(2), .st-chips li:nth-child(4) { right: -2%; } }
+@media (max-width: 479px) { .st-chips li { font-size: 11px; } .st-chips li:nth-child(1), .st-chips li:nth-child(3) { left: -2%; } .st-chips li:nth-child(2), .st-chips li:nth-child(4) { right: -2%; } }
 
 /* ---------- Other in-house products: capsules ---------- */
 .st-toolsTitle { margin: 0 0 .8rem; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #6b4410; }
