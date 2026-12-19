@@ -92,14 +92,14 @@ function InterfacePanel({
   );
 }
 
-function SlabLayer({ y, width, delay }: { y: number; width: number; delay: string }) {
+function SlabLayer({ id, y, width, delay }: { id: string; y: number; width: number; delay: string }) {
   const half = width / 2;
   const depth = width * .16;
   return (
     <g className="sy-core-layer" style={{ "--layer-delay": delay } as React.CSSProperties}>
-      <polygon points={`400,${y - depth} ${400 + half},${y} 400,${y + depth} ${400 - half},${y}`} fill="url(#sy-visual-glass)" stroke="#f7ca83" strokeOpacity=".78" strokeWidth="1.25" />
+      <polygon points={`400,${y - depth} ${400 + half},${y} 400,${y + depth} ${400 - half},${y}`} fill={`url(#${id}-glass)`} stroke="#f7ca83" strokeOpacity=".78" strokeWidth="1.25" />
       <path d={`M${400 - half} ${y}L400 ${y + depth}L${400 + half} ${y}`} fill="none" stroke="#fff0cf" strokeOpacity=".7" strokeWidth="1" />
-      <path d={`M${400 - half} ${y}L${400 - half} ${y + 11}L400 ${y + depth + 11}L${400 + half} ${y + 11}L${400 + half} ${y}`} fill="url(#sy-visual-glass-dark)" stroke="#dca45b" strokeOpacity=".48" />
+      <path d={`M${400 - half} ${y}L${400 - half} ${y + 11}L400 ${y + depth + 11}L${400 + half} ${y + 11}L${400 + half} ${y}`} fill={`url(#${id}-glass-dark)`} stroke="#dca45b" strokeOpacity=".48" />
       <path d={`M${400 - half + 18} ${y + 3}L400 ${y + depth - 8}L${400 + half - 18} ${y + 3}`} fill="none" stroke="#ffe2ad" strokeOpacity=".42" />
     </g>
   );
@@ -171,12 +171,12 @@ export function SystemVisual() {
 
       {/* central floating software layers */}
       <g className="sy-slabs" data-g="arch">
-        <SlabLayer y={420} width={530} delay="0s" />
-        <SlabLayer y={390} width={450} delay=".12s" />
-        <SlabLayer y={360} width={360} delay=".24s" />
-        <SlabLayer y={190} width={230} delay=".36s" />
-        <SlabLayer y={158} width={190} delay=".48s" />
-        <SlabLayer y={128} width={145} delay=".6s" />
+        <SlabLayer id={id} y={420} width={530} delay="0s" />
+        <SlabLayer id={id} y={390} width={450} delay=".12s" />
+        <SlabLayer id={id} y={360} width={360} delay=".24s" />
+        <SlabLayer id={id} y={190} width={230} delay=".36s" />
+        <SlabLayer id={id} y={158} width={190} delay=".48s" />
+        <SlabLayer id={id} y={128} width={145} delay=".6s" />
       </g>
 
       {/* illuminated central intelligence core */}
@@ -184,18 +184,33 @@ export function SystemVisual() {
         <circle cx="400" cy="295" r="150" fill="url(#sy-visual-core)" opacity=".9" />
         <circle cx="400" cy="295" r="88" fill="url(#sy-visual-core)" opacity=".38" filter="url(#sy-visual-soft)" />
         <g className="sy-core-frame" filter="url(#sy-visual-glow)">
-          <path d="M345 252L400 220L455 252V326L400 359L345 326Z" fill="url(#sy-visual-glass)" stroke="#ffe4b2" strokeWidth="1.8" />
-          <path d="M357 259L400 234L443 259V319L400 345L357 319Z" fill="none" stroke="#f5bd70" strokeOpacity=".82" />
-          <path d="M400 220V359M345 252L400 285L455 252M345 326L400 293L455 326" fill="none" stroke="#fff0d0" strokeOpacity=".58" />
-          <path d="M375 270L400 255L425 270V310L400 325L375 310Z" fill="url(#sy-visual-core)" stroke="#fff0d0" strokeWidth="1.1" />
-          <circle cx="400" cy="290" r="12" fill="#fff5dc" opacity=".92" />
-          <circle cx="400" cy="290" r="34" fill="none" stroke="#ffe0a7" strokeOpacity=".58" />
+          {/* A true isometric glass cube: top, left and right faces are individually lit. */}
+          <path className="sy-cube-top" d="M400 207L474 249L400 292L326 249Z" fill="#f7c77e" fillOpacity=".23" stroke="#fff0cf" strokeWidth="2" />
+          <path className="sy-cube-left" d="M326 249L400 292V378L326 335Z" fill="#d9953b" fillOpacity=".2" stroke="#f7c77e" strokeWidth="1.8" />
+          <path className="sy-cube-right" d="M474 249L400 292V378L474 335Z" fill="#f6b85f" fillOpacity=".16" stroke="#ffe4b2" strokeWidth="1.8" />
+          <path d="M400 207V292M326 249L400 292L474 249M400 292V378" fill="none" stroke="#fff8e8" strokeOpacity=".92" strokeWidth="1.5" />
+          <path d="M340 257L400 292L460 257M340 326L400 361L460 326" fill="none" stroke="#ffe5b8" strokeOpacity=".55" strokeWidth="1.1" />
+          <path d="M400 221L451 250L400 280L349 250Z" fill="none" stroke="#fff0cf" strokeOpacity=".7" strokeWidth="1.2" />
+          <path d="M400 292L400 361M326 249L326 335M474 249L474 335" fill="none" stroke="#fff4d9" strokeOpacity=".48" />
+          {/* Internal circuit traces and luminous processor */}
+          <g className="sy-cube-circuit" fill="none" stroke="#fff0cf" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M400 238V257M365 260L383 270M435 260L417 270M365 315L383 305M435 315L417 305M400 324V344" />
+            <path d="M350 274L370 286V309L350 321M450 274L430 286V309L450 321" strokeOpacity=".8" />
+            <path d="M375 281L400 266L425 281V310L400 325L375 310Z" stroke="#fff8e8" strokeWidth="1.5" />
+            <path d="M385 287L400 278L415 287V304L400 313L385 304Z" stroke="#ffd18a" />
+            <circle cx="400" cy="296" r="8" fill="#fff8e8" stroke="none" />
+            <circle cx="400" cy="296" r="21" stroke="#fff0cf" strokeOpacity=".75" />
+            <circle cx="400" cy="238" r="2.5" fill="#fff8e8" stroke="none" />
+            <circle cx="350" cy="274" r="2.5" fill="#fff8e8" stroke="none" />
+            <circle cx="450" cy="274" r="2.5" fill="#fff8e8" stroke="none" />
+          </g>
+          <path d="M400 207L474 249L474 335L400 378L326 335L326 249Z" fill="none" stroke="#fff0cf" strokeOpacity=".8" strokeWidth="1.7" />
         </g>
         <g className="sy-core-circuit" fill="none" stroke="#ffe2ac" strokeWidth="1.2" strokeOpacity=".8">
-          <path d="M345 270H324V286H309M455 270H476V286H491M345 310H322V326H306M455 310H478V326H494" />
-          <path d="M378 252V236H366V222M422 252V236H434V222M378 326V342H366V356M422 326V342H434V356" />
-          <circle cx="309" cy="286" r="3" fill="#fff1d1" /><circle cx="491" cy="286" r="3" fill="#fff1d1" />
-          <circle cx="306" cy="326" r="3" fill="#fff1d1" /><circle cx="494" cy="326" r="3" fill="#fff1d1" />
+          <path d="M326 270H304V286H289M474 270H496V286H511M326 310H304V326H289M474 310H496V326H511" />
+          <path d="M378 228V211H366V197M422 228V211H434V197M378 350V367H366V381M422 350V367H434V381" />
+          <circle cx="289" cy="286" r="3" fill="#fff1d1" /><circle cx="511" cy="286" r="3" fill="#fff1d1" />
+          <circle cx="289" cy="326" r="3" fill="#fff1d1" /><circle cx="511" cy="326" r="3" fill="#fff1d1" />
         </g>
       </g>
 

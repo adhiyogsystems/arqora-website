@@ -65,21 +65,12 @@
 .sy-light-trails path { stroke-dasharray: 7 8; }
 .sy-orbit-dot { filter: drop-shadow(0 0 5px #ffc56e); }
 
-.sy-modules { display: grid; gap: .9rem; margin: .35rem 0 0; padding: 0; list-style: none; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .sy-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .sy-modules { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: .1rem; } }
-.sy-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .45rem; height: 100%; min-height: 11.2rem; padding: 1.15rem 1.05rem 1.05rem; overflow: hidden; border-radius: 1.05rem; cursor: pointer; border: 1px solid rgba(226, 170, 94, .53); background: linear-gradient(145deg, rgba(239, 183, 103, .13), rgba(40, 25, 11, .48) 48%, rgba(8, 7, 5, .78)); box-shadow: inset 0 1px 0 rgba(255, 232, 190, .12), inset 0 0 32px rgba(230, 158, 72, .055), 0 8px 30px rgba(0, 0, 0, .22); transition: border-color .35s ease, box-shadow .4s ease, transform .4s cubic-bezier(.22,.8,.2,1), background .35s ease; }
-.sy-card::before { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(0deg, rgba(218, 143, 55, .11), transparent); opacity: .75; pointer-events: none; }
-.sy-card::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 214, 151, .85), transparent); opacity: .55; }
-.sy-cardText { position: relative; z-index: 1; min-width: 0; flex: 1; }
-.sy-num { display: block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 450; color: #efb96d; line-height: 1; text-shadow: 0 0 16px rgba(240, 170, 70, .24); }
-.sy-cardTitle { margin: .72rem 0 0; font-family: var(--font-display); font-size: 1.12rem; font-weight: 550; color: #f7f0e4; }
-.sy-cardP { margin: .52rem 0 0; font-size: 13px; line-height: 1.48; color: rgba(245, 239, 227, .77); transition: color .35s ease; }
-.sy-cardArt { position: relative; z-index: 1; flex: none; width: 6.2rem; align-self: center; margin-right: -.35rem; filter: drop-shadow(0 0 9px rgba(220, 151, 65, .18)); }
-.sy-art { display: block; width: 100%; height: auto; overflow: visible; }
-.sy-card[data-active="true"] { transform: translateY(-4px); border-color: #ffe0a5; background: linear-gradient(145deg, rgba(239, 183, 103, .19), rgba(40, 25, 11, .55) 48%, rgba(8, 7, 5, .82)); box-shadow: 0 0 28px rgba(229, 160, 77, .2), inset 0 0 38px rgba(240, 170, 70, .1), inset 0 1px 0 rgba(255, 232, 190, .2); }
-.sy-card[data-active="true"] .sy-cardP { color: rgba(255, 247, 231, .96); }
-.sy-stage[data-focus] .sy-card[data-active="false"] { opacity: .72; }
+.sy-modules { display: grid; gap: 1rem; margin: 1.2rem auto 0; padding: 0; list-style: none; grid-template-columns: 1fr; max-width: 78rem; }
+@media (min-width: 768px) { .sy-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+.sy-card { position: relative; display: block; overflow: hidden; border-radius: 1.6rem; background: #050403; box-shadow: 0 10px 34px rgba(0, 0, 0, .35); transition: box-shadow .4s ease, transform .4s cubic-bezier(.22,.8,.2,1), filter .4s ease; }
+.sy-cardImg { display: block; width: 100%; height: auto; }
+.sy-card[data-active="true"] { transform: translateY(-4px); box-shadow: 0 0 40px rgba(240, 160, 60, .35), 0 14px 40px rgba(0, 0, 0, .4); filter: brightness(1.08); }
+.sy-stage[data-focus] .sy-card[data-active="false"] { filter: brightness(.8); }
 .sy-visual [data-g] { transition: opacity .45s ease, filter .45s ease; }
 .sy-stage[data-focus="arch"] .sy-visual [data-g]:not([data-g="arch"]),
 .sy-stage[data-focus="intel"] .sy-visual [data-g]:not([data-g="intel"]),
@@ -90,23 +81,11 @@
 .sy-stage[data-focus="integ"] .sy-visual [data-g="integ"],
 .sy-stage[data-focus="evol"] .sy-visual [data-g="evol"] { filter: drop-shadow(0 0 8px rgba(255, 193, 105, .42)); }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .sy-card { padding-inline: .85rem; }
-  .sy-cardArt { width: 5.1rem; }
-  .sy-cardP { font-size: 12.5px; }
-}
 @media (max-width: 767px) {
   .sy-wrap { padding-top: 4.5rem; padding-bottom: 3rem; }
   .sy-title { font-size: clamp(2.35rem, 10vw, 3.5rem); }
   .sy-viz { margin: .25rem -.6rem -.2rem; }
   .sy-modules { margin-top: .7rem; }
-  .sy-card { min-height: 10.5rem; }
-}
-@media (max-width: 420px) {
-  .sy-card { padding: 1rem .9rem; }
-  .sy-cardArt { width: 5.2rem; }
-  .sy-cardTitle { font-size: 1.04rem; }
-  .sy-cardP { font-size: 12.5px; }
 }
 
 /* Motion is intentionally restrained; all content remains present without JS. */

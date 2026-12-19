@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ModuleArt, SystemVisual } from "@/components/home/SystemArt";
+import { SystemVisual } from "@/components/home/SystemArt";
 import { SystemsStage, type Module } from "@/components/home/SystemsStage";
 import "./systems.css";
 import type { Lang } from "@/i18n/config";
@@ -39,11 +39,14 @@ const copy = {
 
 export const philosophyLabel = { en: "Philosophy", de: "Philosophie" };
 const keys = ["arch", "intel", "integ", "evol"] as const;
+const imgs = ["architecture", "intelligence", "integration", "evolution"];
+const hrefs = ["/build", "/ai", "/services", "/advise"];
+const more = { en: "Explore", de: "Mehr erfahren" };
 
 /** Section 02. Everything important is server-rendered; one small client island handles the interaction. */
 export function Philosophy({ lang }: { lang: Lang }) {
   const c = copy[lang];
-  const modules: Module[] = c.dims.map(([num, title, text], i) => ({ key: keys[i], num, title, text, art: <ModuleArt kind={keys[i]} /> }));
+  const modules: Module[] = c.dims.map(([num, title, text], i) => ({ key: keys[i], num, title, text, img: `/philosophy/${imgs[i]}.webp`, href: localePath(lang, hrefs[i]), cta: `${more[lang]}: ${title}` }));
   const left = (
     <>
       <p className="sy-eyebrow">{c.eyebrow}<i aria-hidden="true" /></p>

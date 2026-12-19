@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 
-export type Module = { key: "arch" | "intel" | "integ" | "evol"; num: string; title: string; text: string; art: ReactNode };
+export type Module = { key: "arch" | "intel" | "integ" | "evol"; num: string; title: string; text: string; img: string; href: string; cta: string };
 
 /**
  * Lays out section 02 and wires the interaction. The copy, the big picture and the module
@@ -40,29 +42,18 @@ export function SystemsStage({ copy, visual, modules }: { copy: ReactNode; visua
       <ol className="sy-modules">
         {modules.map((m) => (
           <li key={m.key}>
-            <article
+            <Link
+              href={m.href}
               className="sy-card"
-              tabIndex={0}
               data-active={active === m.key}
               onPointerEnter={(e) => e.pointerType === "mouse" && setActive(m.key)}
               onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
               onFocus={() => setActive(m.key)}
               onBlur={() => setActive(null)}
-              onClick={() => setActive((a) => (a === m.key ? null : m.key))}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setActive((a) => (a === m.key ? null : m.key));
-                }
-              }}
             >
-              <div className="sy-cardText">
-                <span className="sy-num">{m.num}</span>
-                <h3 className="sy-cardTitle">{m.title}</h3>
-                <p className="sy-cardP">{m.text}</p>
-              </div>
-              <div className="sy-cardArt">{m.art}</div>
-            </article>
+              <Image src={m.img} alt={`${m.num} ${m.title}. ${m.text}`} width={1200} height={675} sizes="(min-width: 768px) 46vw, 94vw" className="sy-cardImg" />
+              <span className="sr-only">{m.cta}</span>
+            </Link>
           </li>
         ))}
       </ol>
