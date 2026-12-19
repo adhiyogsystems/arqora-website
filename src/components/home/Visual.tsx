@@ -9,7 +9,7 @@ import { homeText } from "@/data/home";
 import { img, looks } from "@/demo/looks";
 import type { Lang } from "@/i18n/config";
 
-const card = "relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-[#171c42] to-[#0b0e22] p-4 text-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] sm:p-6";
+const card = "relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] border border-[#f0c27a]/20 bg-gradient-to-br from-[#1d160d] to-[#0a0705] p-4 text-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] sm:p-6";
 const bar = "rounded-full bg-white/10";
 
 const bars = [38, 55, 44, 70, 62, 88, 100];

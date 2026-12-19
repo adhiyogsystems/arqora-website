@@ -52,8 +52,8 @@ function OfficeRow({ o, copy }: { o: Office; copy: TogetherCopy }) {
   );
 }
 
-export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, email }: { offers: Offer[]; offices: Office[]; copy: TogetherCopy; lang: string; whatsapp: string | null; phone: string; email: string }) {
-  const [interest, setInterest] = useState("");
+export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, email, initialInterest = "" }: { offers: Offer[]; offices: Office[]; copy: TogetherCopy; lang: string; whatsapp: string | null; phone: string; email: string; initialInterest?: string }) {
+  const [interest, setInterest] = useState(initialInterest);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "fallback" | "error">("idle");
   const formRef = useRef<HTMLFormElement>(null);
 

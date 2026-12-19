@@ -4,31 +4,38 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Menu that pops in under the header once you scroll past the page opening,
- * and highlights the section you are on. Also turns on full-screen snapping.
+ * and highlights the section you are on.
  */
 export function SectionNav({ items }: { items: { id: string; label: string }[] }) {
   const [active, setActive] = useState(-1);
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("snap-home");
     const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
     const hero = document.getElementById("top");
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          setActive(e.target === hero ? -1 : els.indexOf(e.target as HTMLElement));
-        }
-      },
-      { threshold: 0.55 },
-    );
-    els.forEach((el) => io.observe(el));
-    if (hero) io.observe(hero);
+    // Whatever sits under the middle of the screen wins: -1 hides the menu (opening), -2 shows it with nothing lit.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const mid = window.innerHeight / 2;
+      const hit = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= mid && r.bottom >= mid;
+      };
+      if (hero && hit(hero)) return setActive(-1);
+      const i = els.findIndex(hit);
+      setActive(i >= 0 ? i : -2);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      root.classList.remove("snap-home");
-      io.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [items]);
 
@@ -38,7 +45,7 @@ export function SectionNav({ items }: { items: { id: string; label: string }[] }
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [active]);
 
-  const visible = active >= 0;
+  const visible = active !== -1;
   return (
     <nav
       aria-label="Sections"

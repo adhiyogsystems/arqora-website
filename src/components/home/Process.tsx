@@ -37,6 +37,9 @@ const copy: Record<Lang, { eyebrow: string; line1: string; accent: string; lead:
   },
 };
 
+/** The five stages, shared with the Build, AI, Grow and Advise pages. */
+export const processSteps = { en: copy.en.steps, de: copy.de.steps };
+
 export const processLabel = { en: "Process", de: "Ablauf" };
 
 /** Line art that "prints" stroke by stroke. All paths use pathLength=1 so one animation fits all. */

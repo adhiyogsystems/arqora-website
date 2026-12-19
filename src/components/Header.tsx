@@ -124,8 +124,7 @@ export function Header({ lang }: { lang: Lang }) {
   const light = dark; // text colour on the bar
   const wa = whatsappLink(dict[lang].cta.waMessage);
   const email = primaryEmail(lang);
-  // Hospital software is behind the curtain until it launches: keep it out of the menu.
-  const items = aspects[lang].map((g) => ({ ...g, sections: g.sections.filter((x) => x.id !== "hospital") }));
+  const items = aspects[lang];
   const more = active === "more";
   const current = items.find((g) => g.slug === active) ?? items[0];
   const sec = current.sections[Math.min(hover, current.sections.length - 1)];
