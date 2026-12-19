@@ -490,18 +490,20 @@ html.snap-home {
 
 @media (prefers-reduced-motion: no-preference) {
   .ah-trace, .ah-head { stroke-dasharray: 1; }
-  .ah-trace { animation: ah-draw 1.8s cubic-bezier(0.55, 0, 0.25, 1) both; }
-  .ah-head { stroke-dasharray: 0.07 3; animation: ah-head 1.8s cubic-bezier(0.55, 0, 0.25, 1) both; }
+  .ah-trace { animation: ah-draw 1.25s cubic-bezier(0.5, 0, 0.3, 1) both; }
+  .ah-head { stroke-dasharray: 0.07 3; animation: ah-head 1.25s cubic-bezier(0.5, 0, 0.3, 1) both; }
+  .ah-head-glow { stroke-dasharray: 0.14 3; animation-name: ah-head2; }
   .ah-arch-0 .ah-trace, .ah-arch-0 .ah-head { animation-delay: 0.2s; }
-  .ah-arch-1 .ah-trace, .ah-arch-1 .ah-head { animation-delay: 0.85s; animation-duration: 1.6s; }
-  .ah-arch-2 .ah-trace { animation-delay: 1.35s; animation-duration: 1.4s; }
-  .ah-aura { opacity: 0; animation: ah-fade 2.2s ease 1.5s forwards, ah-breathe 10s ease-in-out 3.7s infinite; }
+  .ah-arch-1 .ah-trace, .ah-arch-1 .ah-head { animation-delay: 0.65s; animation-duration: 1.15s; }
+  .ah-arch-2 .ah-trace, .ah-arch-2 .ah-head { animation-delay: 1.05s; animation-duration: 1.0s; }
+  .ah-aura { opacity: 0; animation: ah-fade 1.8s ease 1.4s forwards, ah-breathe 10s ease-in-out 3.4s infinite; }
   .ah-water { opacity: 0; animation: ah-fade 2s ease 1.8s forwards; }
-  .ah-glint { stroke-dasharray: 0.05 3; opacity: 0; animation: ah-glint 12s ease-in-out 5s infinite; }
+  .ah-glint { stroke-dasharray: 0.05 3; opacity: 0; animation: ah-glint 14s ease-in-out 6s infinite; }
   .ah-scroll-line { animation: ah-pulse 3.2s ease-in-out 3s infinite; }
 }
 @keyframes ah-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ah-head { from { stroke-dashoffset: 0.07; opacity: 1; } to { stroke-dashoffset: -0.93; opacity: 0.1; } }
+@keyframes ah-head { from { stroke-dashoffset: 0.07; opacity: 1; } 88% { opacity: 1; } to { stroke-dashoffset: -0.93; opacity: 0; } }
+@keyframes ah-head2 { from { stroke-dashoffset: 0.14; opacity: 1; } 88% { opacity: 1; } to { stroke-dashoffset: -0.86; opacity: 0; } }
 @keyframes ah-fade { to { opacity: 1; } }
 @keyframes ah-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
 @keyframes ah-glint { 0% { stroke-dashoffset: 0.05; opacity: 0; } 4% { opacity: 0.8; } 26% { opacity: 0.45; } 32%, 100% { stroke-dashoffset: -0.95; opacity: 0; } }
@@ -519,9 +521,9 @@ html.snap-home {
 .ah-art-tall .ah-atmo { top: -50%; bottom: -10%; --hz: 87%; }
 .ah::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 62%, transparent 55%, rgba(0, 0, 0, 0.78) 100%); }
 @media (prefers-reduced-motion: no-preference) {
-  .ah-aura { animation: ah-fade 2.2s ease 2s forwards, ah-breathe 10s ease-in-out 4.2s infinite; }
-  .ah-water { animation: ah-fade 2.2s ease 2.3s forwards; }
-  .ah-atmo { opacity: 0; animation: ah-fade 2.4s ease 1.6s forwards; }
+  .ah-aura { animation: ah-fade 1.8s ease 1.5s forwards, ah-breathe 10s ease-in-out 3.5s infinite; }
+  .ah-water { animation: ah-fade 1.8s ease 1.7s forwards; }
+  .ah-atmo { opacity: 0; animation: ah-fade 1.8s ease 1.2s forwards; }
 }
 .ah-atmo { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 var(--hz), rgba(0, 0, 0, 0.3) calc(var(--hz) + 3%), rgba(0, 0, 0, 0.08) 100%); mask-image: linear-gradient(to bottom, #000 0, #000 var(--hz), rgba(0, 0, 0, 0.3) calc(var(--hz) + 3%), rgba(0, 0, 0, 0.08) 100%); }
 .ah-lead { text-wrap: balance; }

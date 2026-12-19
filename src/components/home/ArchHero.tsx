@@ -37,7 +37,7 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
   const top = hy - r[0];
   const arc = (rad: number) => `M${cx - rad} ${hy}A${rad} ${rad} 0 0 1 ${cx + rad} ${hy}`;
   const widths = [3.2 * k, 2.4 * k, 1.4 * k];
-  const halo = [[[34, 0.06], [14, 0.14], [6, 0.26]], [[22, 0.05], [9, 0.11], [4.5, 0.2]], [[10, 0.04], [4, 0.1]]];
+  const halo = [[[64, 0.045], [36, 0.08], [16, 0.16], [7, 0.3]], [[22, 0.05], [9, 0.11], [4.5, 0.2]], [[10, 0.04], [4, 0.1]]];
   const lines = Array.from({ length: ripples }, (_, i) => {
     const y = hy + 10 + i * ((h - hy - 14) / ripples);
     const col = [cx - r[0], cx - r[1], cx + r[1], cx + r[0]][(i * 3) % 4];
@@ -49,7 +49,7 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
       <defs>
         <linearGradient id={`${id}-s`} gradientUnits="userSpaceOnUse" x1="0" y1={top} x2="0" y2={hy}>
           <stop offset="0" stopColor="#ffe6b3" />
-          <stop offset=".5" stopColor="#b98a46" />
+          <stop offset=".5" stopColor="#cfa05a" />
           <stop offset="1" stopColor="#ffdba3" />
         </linearGradient>
         <radialGradient id={`${id}-in`} gradientUnits="userSpaceOnUse" cx={cx} cy={hy} r={r[1]}>
@@ -61,9 +61,10 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
           <stop offset="0" stopColor="#ffc46e" stopOpacity=".24" />
           <stop offset="1" stopColor="#ffc46e" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={`${id}-foot`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={r[0] * 0.3}>
-          <stop offset="0" stopColor="#ffd392" stopOpacity=".9" />
-          <stop offset=".4" stopColor="#f0a04b" stopOpacity=".22" />
+        <radialGradient id={`${id}-foot`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={r[0] * 0.42}>
+          <stop offset="0" stopColor="#ffe2ae" stopOpacity="1" />
+          <stop offset=".25" stopColor="#f6b45c" stopOpacity=".5" />
+          <stop offset=".6" stopColor="#e08a30" stopOpacity=".14" />
           <stop offset="1" stopColor="#f0a04b" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${id}-hz`} x1="0" y1="0" x2="1" y2="0">
@@ -93,10 +94,15 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
       <g className="ah-aura">
         <ellipse cx={cx} cy={hy} rx={r[1]} ry={r[1] * 0.95} fill={`url(#${id}-in)`} />
         <circle cx={cx} cy={top} r={r[0] * 0.2} fill={`url(#${id}-top)`} />
-        <circle cx={cx - r[0]} cy={hy} r={r[0] * 0.3} fill={`url(#${id}-foot)`} />
-        <circle cx={cx + r[0]} cy={hy} r={r[0] * 0.3} fill={`url(#${id}-foot)`} />
-        <circle cx={cx - r[1]} cy={hy} r={r[0] * 0.13} fill={`url(#${id}-foot)`} opacity=".7" />
-        <circle cx={cx + r[1]} cy={hy} r={r[0] * 0.13} fill={`url(#${id}-foot)`} opacity=".7" />
+        <circle cx={cx - r[0]} cy={hy} r={r[0] * 0.42} fill={`url(#${id}-foot)`} />
+        <circle cx={cx + r[0]} cy={hy} r={r[0] * 0.42} fill={`url(#${id}-foot)`} />
+        <circle cx={cx - r[1]} cy={hy} r={r[0] * 0.22} fill={`url(#${id}-foot)`} opacity=".8" />
+        <circle cx={cx + r[1]} cy={hy} r={r[0] * 0.22} fill={`url(#${id}-foot)`} opacity=".8" />
+        {[-r[0], r[0], -r[1], r[1]].map((dx, i) => (
+          <g key={dx}>
+            <circle cx={cx + dx} cy={hy} r={(i < 2 ? 4.5 : 3) * k} fill="#fff1cf" opacity=".9" />
+          </g>
+        ))}
       </g>
 
       {/* faint structure, always there */}
@@ -112,7 +118,8 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
           {i === 0 && <path d={arc(rad - 9 * k)} pathLength="1" className="ah-trace" stroke="#ffdca0" strokeOpacity=".22" strokeWidth={1 * k} />}
           {i === 2 && <path d={arc(rad - 10 * k)} pathLength="1" className="ah-trace" stroke="#ffdca0" strokeOpacity=".28" strokeWidth={0.8 * k} />}
           {i === 2 && <path d={arc(rad - 22 * k)} pathLength="1" className="ah-trace" stroke="#d9a24a" strokeOpacity=".12" strokeWidth={0.7 * k} />}
-          {i < 2 && <path d={arc(rad)} pathLength="1" className="ah-head" stroke="#fff1cf" strokeWidth={widths[i] * 1.8} />}
+          <path d={arc(rad)} pathLength="1" className="ah-head ah-head-glow" stroke="#ffb94f" strokeOpacity=".55" strokeWidth={(i === 0 ? 22 : 16) * k} />
+          <path d={arc(rad)} pathLength="1" className="ah-head" stroke="#fff6e0" strokeWidth={(i === 0 ? 5 : 4) * k} />
           {i === 0 && <path d={arc(rad)} pathLength="1" className="ah-glint" stroke="#fff1cf" strokeWidth={widths[0] * 1.5} />}
         </g>
       ))}

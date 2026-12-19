@@ -129,10 +129,10 @@ export function Header({ lang }: { lang: Lang }) {
   const sec = current.sections[Math.min(hover, current.sections.length - 1)];
 
   const barTone = open
-    ? "text-[#f4ecdc]"
+    ? "text-[#f4ecdc] bg-[#070605]/85 border-[#d9a24a]/25"
     : dark
-      ? `text-[#f4ecdc] ${scrolled ? "bg-[#070605]/65 backdrop-blur-xl" : ""}`
-      : `text-ink ${scrolled ? "bg-white/75 backdrop-blur-xl shadow-[0_8px_30px_-16px_rgba(14,18,34,0.25)]" : ""}`;
+      ? `text-[#f4ecdc] bg-[#070605]/55 border-[#d9a24a]/25 backdrop-blur-xl ${scrolled ? "bg-[#070605]/70" : ""}`
+      : `text-ink bg-white/75 border-ink/10 backdrop-blur-xl ${scrolled ? "shadow-[0_8px_30px_-16px_rgba(14,18,34,0.25)]" : ""}`;
 
   return (
     <>
@@ -151,8 +151,8 @@ export function Header({ lang }: { lang: Lang }) {
         }}
       >
         {/* The bar */}
-        <div ref={bar} className={`relative z-[2] transition-colors duration-500 ${barTone}`}>
-          <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-7">
+        <div ref={bar} className={`relative z-[2] mx-3 mt-3 rounded-full border transition-colors duration-500 sm:mx-6 ${barTone}`}>
+          <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-5 sm:h-[4.5rem] sm:px-8">
             <Link href={localePath(lang, "/")} className="flex items-center gap-2.5">
               <ArchMark size={44} />
               <span className="text-[15px] font-medium uppercase tracking-[0.28em] sm:text-[17px]">ARQORA<span className="text-[#d9a24a]">TECH</span></span>
@@ -212,7 +212,6 @@ export function Header({ lang }: { lang: Lang }) {
               </button>
             </div>
           </div>
-          {light && <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#d9a24a]/35 to-transparent" />}
         </div>
 
         {/* The tray: holds the whole site. Quiet on purpose: two zones, one fade. */}
