@@ -46,7 +46,7 @@ function orgJsonLd(lang: Lang) {
     legalName: legal.operator,
     parentOrganization: { "@type": "Organization", name: legal.operator, address: { "@type": "PostalAddress", addressCountry: "IN" } },
     slogan: siteText[lang].tagline,
-    knowsAbout: ["Full-stack software development", "Mobile app development", "Hospital management software", "AI automation and chatbots", "Google Business Profile management", "Search engine optimization", "Technology consulting", "CRM and business software"],
+    knowsAbout: ["Full-stack software development", "Mobile app development", "Website design and development", "AI automation and chatbots", "Google Business Profile management", "Search engine optimization", "Technology consulting", "CRM and business software"],
     areaServed: "Worldwide",
     hasOfferCatalog: {
       "@type": "OfferCatalog",

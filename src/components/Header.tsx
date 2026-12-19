@@ -124,7 +124,8 @@ export function Header({ lang }: { lang: Lang }) {
   const light = dark; // text colour on the bar
   const wa = whatsappLink(dict[lang].cta.waMessage);
   const email = primaryEmail(lang);
-  const items = aspects[lang];
+  // Hospital software is behind the curtain until it launches: keep it out of the menu.
+  const items = aspects[lang].map((g) => ({ ...g, sections: g.sections.filter((x) => x.id !== "hospital") }));
   const more = active === "more";
   const current = items.find((g) => g.slug === active) ?? items[0];
   const sec = current.sections[Math.min(hover, current.sections.length - 1)];
@@ -263,7 +264,6 @@ export function Header({ lang }: { lang: Lang }) {
                         >
                           <span className={`flex items-center gap-3 font-display text-[1.25rem] font-medium tracking-[-0.025em] transition-colors duration-300 ${hover === xi ? "text-ink" : "text-ink/35"}`}>
                             {x.nav}
-                            {x.id === "hospital" && <span className="rounded-full bg-saffron px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider text-night">{lang === "de" ? "Early Access" : "Early access"}</span>}
                           </span>
                           <span className={`mt-0.5 block text-[13px] transition-colors duration-300 ${hover === xi ? "text-ink-soft" : "text-transparent"}`}>{x.hook}</span>
                         </Link>

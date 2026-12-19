@@ -1,470 +1,111 @@
 import type { Lang } from "@/i18n/config";
 
-/** Copy for the home page. Short on purpose: the pictures and demos do the talking. */
+/**
+ * Leftover shared copy. The home page sections now carry their own text;
+ * this keeps only the first nav label, the scroll hint and the mock texts
+ * used by the product page and the header pictures.
+ */
 export const homeText = {
-  en: {
-    panels: {
-      nav: ["home", "build", "AI", "marketing", "hospital", "advise"],
-      scroll: "scroll",
-      ask: {
-        label: "tell us what you want",
-        placeholder: "e.g. a website for my clinic with online booking…",
-        go: "start",
-        chips: [
-          ["a website", "websites"],
-          ["a mobile app", "apps"],
-          ["hospital software", "hospital-management"],
-          ["an AI chatbot", "ai-automation"],
-          ["more customers on Google", "google-growth"],
-          ["a brand and logo", "google-growth"],
+  "en": {
+    "panels": {
+      "nav": [
+        "home"
+      ],
+      "scroll": "scroll"
+    },
+    "flagship": {
+      "mock": {
+        "title": "hms.your-hospital.in",
+        "patients": "Patients today",
+        "beds": "Bed occupancy",
+        "revenue": "Today's revenue",
+        "queue": "Live OPD queue",
+        "online": "Cloud",
+        "offline": "Clinic server",
+        "syncing": "auto-sync",
+        "rows": [
+          [
+            "Anita Rao",
+            "Cardiology",
+            "A-12"
+          ],
+          [
+            "Rahul Deshmukh",
+            "Ortho",
+            "B-07"
+          ],
+          [
+            "Meera Joshi",
+            "Paediatrics",
+            "C-03"
+          ],
+          [
+            "Sanjay Patil",
+            "General",
+            "A-13"
+          ]
         ],
-      },
-      build: { cta: "explore engineering", chips: ["Next.js", "React", "Node", "Python", "Android", "iOS", "Cloud", "Offline-first"] },
-      ai: { cta: "explore AI services", typing: "Arqora AI is typing", tools: ["WhatsApp", "n8n", "Gmail", "Sheets", "Slack", "Your CRM"] },
-      grow: {
-        eyebrow: "03 · digital marketing",
-        title: "grow your brand,",
-        accent: "own your Google.",
-        text: "Eight things that make customers find you, trust you and choose you. One team, one monthly report.",
-        cta: "explore digital marketing",
-        items: [
-          ["SEO", "Local, technical and content SEO that ranks."],
-          ["Paid ads", "Google, Meta and YouTube ads with tracked leads."],
-          ["Social media", "Strategy, content calendar, posting and community."],
-          ["Web development", "Fast sites built to convert and to rank."],
-          ["Photography & video", "Business, product, hospital and team shoots."],
-          ["Reputation", "More 5-star reviews, replies and monitoring."],
-          ["Branding", "Create your brand: logo, colours, voice, guidelines."],
-          ["Google profile", "Maps ranking, posts, photos and Q&A managed."],
-        ],
-      },
-      advise: {
-        eyebrow: "05 · tech consultation",
-        title: "know what to build",
-        accent: "before you spend.",
-        text: "A written plan from our engineers: architecture, stack, roadmap and honest costs. Use it with us or with anyone else.",
-        cta: "book a consultation",
-        points: [["Audit", "Review of your site, software and data"], ["Architect", "Stack, cloud and security advice"], ["Roadmap", "Phases, budget and timeline"], ["CTO", "Fractional CTO for growing teams"]],
-      },
+        "week": "Revenue this week"
+      }
     },
-    hero: {
-      badge: "Full-stack software · AI · Google growth · Tech consulting",
-      title: "software, AI & digital growth",
-      accent: "for businesses that lead.",
-      lead: "We build",
-      words: ["websites", "business software", "mobile apps", "hospital systems", "AI agents", "Google rankings"],
-      intro:
-        "Arqora is a full-stack technology company. We engineer custom software and apps, automate work with AI, run your Google presence and digital marketing, and advise you on technology. One partner across India, Germany and the USA.",
-      cta: "book a free consultation",
-      cta2: "see our hospital software",
-      orbit: { build: "build", ai: "AI", grow: "grow", advise: "advise" },
-      stats: [
-        [3, "", "offices on 3 continents"],
-        [8, "", "service lines, one team"],
-        [7, " days", "to your first preview"],
-        [4, "", "languages supported"],
-      ],
-    },
-    marquee: ["Full-stack development", "Hospital management software", "AI chatbots & agents", "Digital marketing", "SEO & paid ads", "Social media management", "Branding", "Photography", "Reputation management", "Mobile apps", "CRM & billing", "Dashboards & data", "Workflow automation", "Tech consultation", "E-governance", "Cloud & offline-first systems"],
-    pillars: {
-      eyebrow: "what we do",
-      title: "everything digital,",
-      accent: "under one roof.",
-      text: "Most companies need four different vendors for this. You need one team that builds it, automates it, markets it and advises you along the way.",
-      learn: "explore",
-      items: [
-        {
-          tag: "01 · build",
-          title: "Full-stack engineering",
-          text: "Websites, web and mobile apps, CRM, billing and hospital software, built end to end: design, backend, database, cloud and support.",
-          points: ["Next.js, React, Node and Python", "Android, iOS and installable PWAs", "Offline-first and cloud systems", "You own the code and the data"],
-          slug: "crm-software",
-        },
-        {
-          tag: "02 · automate",
-          title: "AI services",
-          text: "AI chatbots on WhatsApp and your website, agents that read documents and emails, and workflows that run your routine work without you.",
-          points: ["WhatsApp and website chatbots", "Document and email AI agents", "n8n and API workflow automation", "AI Automation Sprint in two weeks"],
-          slug: "ai-automation",
-        },
-        {
-          tag: "03 · grow",
-          title: "Digital marketing & branding",
-          text: "Be the business people find first. SEO, paid ads, social media, photography, reputation and brand creation, with a clear monthly report.",
-          points: ["SEO and Google Business Profile", "Paid ads and social media", "Photography and branding", "Reputation management"],
-          slug: "google-growth",
-        },
-        {
-          tag: "04 · advise",
-          title: "Tech consultation",
-          text: "Honest advice before you spend: what to build, in what order, with which stack, and what it will really cost. Use it with us or anyone else.",
-          points: ["Architecture and software audits", "Technology stack and cloud advice", "Roadmap, budget and phases", "Fractional CTO for growing teams"],
-          slug: "consulting",
-        },
-      ],
-    },
-    flagship: {
-      badge: "flagship product · early access",
-      title: "hospital management software",
-      accent: "that never stops, even offline.",
-      text: "One system for the whole hospital: appointments, patients, wards, pharmacy, lab and billing. It keeps working when the internet drops, then syncs to the cloud by itself.",
-      features: [
-        ["Offline + online", "Runs on a local server and syncs to the cloud automatically."],
-        ["OPD, IPD & beds", "Registration, tokens, admissions, discharge and bed status."],
-        ["Billing & insurance", "Itemised bills, GST, packages, TPA and insurance claims."],
-        ["Pharmacy & lab", "Stock, expiry alerts, test orders and reports in one place."],
-        ["Patient app & WhatsApp", "Bookings, reminders and reports on the patient's phone."],
-        ["Dashboards for owners", "Revenue, occupancy and doctor-wise numbers, live."],
-      ],
-      cta: "join early access",
-      cta2: "view the product",
-      note: "Launching soon. Early-access hospitals get priority onboarding.",
-      mock: {
-        title: "hms.your-hospital.in",
-        patients: "Patients today",
-        beds: "Bed occupancy",
-        revenue: "Today's revenue",
-        queue: "Live OPD queue",
-        online: "Cloud",
-        offline: "Clinic server",
-        syncing: "auto-sync",
-        rows: [
-          ["Anita Rao", "Cardiology", "A-12"],
-          ["Rahul Deshmukh", "Ortho", "B-07"],
-          ["Meera Joshi", "Paediatrics", "C-03"],
-          ["Sanjay Patil", "General", "A-13"],
-        ],
-        week: "Revenue this week",
-      },
-    },
-    catalog: {
-      eyebrow: "all services",
-      title: "eight ways we move",
-      accent: "your business forward.",
-      all: "see every service",
-    },
-    industries: {
-      eyebrow: "who we work with",
-      title: "built for",
-      accent: "regulated, busy, growing businesses.",
-      items: [
-        ["Hospitals & clinics", "Management software, patient apps, Google profile and reviews."],
-        ["Schools & institutes", "Admissions, fees, attendance and parent apps."],
-        ["Hotels & restaurants", "Booking engines, QR menus and WhatsApp ordering."],
-        ["Retail & distribution", "Billing, GST, stock and customer CRM."],
-        ["Startups", "MVPs, architecture advice and fractional CTO support."],
-        ["Government & trusts", "Portals, digitisation and accessible websites."],
-      ],
-    },
-    packages: {
-      eyebrow: "small business packages",
-      title: "just need a website?",
-      accent: "launch from ₹4,999.",
-      text: "Ready-made designs for shops, clinics, salons and schools, with WhatsApp booking, Google Maps and your own photos. Live in 7 days.",
-      cta: "see packages & pricing",
-    },
-    trust: {
-      eyebrow: "how we work",
-      title: "engineering you can trust,",
-      accent: "a partner who stays.",
-      steps: [
-        ["discover", "A free call to understand your business, users and goals. You get a written plan."],
-        ["design", "Clear screens and flows you approve before a line of code is written."],
-        ["build", "Weekly demos of working software. Fixed, written quotes. No surprises."],
-        ["grow", "Hosting, support, SEO and new features every month as you scale."],
-      ],
-    },
-    badge: "Websites from ₹4,999 · live in 7 days",
-    title: "websites that",
-    accent: "win you customers.",
-    intro: "Beautiful websites, apps and business software for shops, clinics, schools and companies. Your photos, your prices, WhatsApp built in.",
-    start: "get my website",
-    demos: "try a live demo",
-    chips: { order: "New WhatsApp order", booking: "Table booked · 8 pm", live: "Live in 7 days" },
-    stats: [
-      ["10", "ready designs"],
-      ["7 days", "to go live"],
-      ["4", "languages"],
-      ["3", "offices: India, Germany & USA"],
-    ],
-    demo: {
-      eyebrow: "try it yourself",
-      title: "pick your business.",
-      accent: "see your website.",
-      text: "Every design is a real, working website. Tap one, then try booking or ordering.",
-      open: "open live demo",
-      get: "I want this",
-      pick: "Business type",
-      all: "all 10 designs",
-      feature: { order: "WhatsApp ordering", booking: "Online booking", enquiry: "Enquiry form" },
-    },
-    services: {
-      eyebrow: "what we build",
-      title: "everything your business",
-      accent: "runs on.",
-      all: "all services",
-      web: ["Websites", "Fast, mobile-first websites with your photos, prices and Google Maps."],
-      apps: ["Apps", "Installable apps for Android, iPhone and the web."],
-      whatsapp: ["WhatsApp orders & bookings", "Customers order or book in one tap. It lands on your phone."],
-      crm: ["CRM & billing", "Customers, invoices, GST and stock in one place."],
-      data: ["Dashboards", "Live numbers for sales, staff and stock."],
-      google: ["Google & reviews", "Get found on Google Maps and collect more 5-star reviews."],
-      mock: {
-        chatIn: "Hi! 1 Special thali and 2 butter naan, please 🙏",
-        chatOut: "Order received ✅ Ready in 20 minutes.",
-        sales: "Sales this week",
-        review: "Amazing food and quick service!",
-      },
-    },
-    work: { eyebrow: "selected work", title: "live and", accent: "in use.", all: "all projects", visit: "visit site" },
-    process: {
-      eyebrow: "how it works",
-      title: "live in 4 simple steps.",
-      steps: [
-        ["talk", "A 10-minute call or WhatsApp chat."],
-        ["free preview", "We show you your website, with your name, before you pay."],
-        ["go live", "Your photos, prices and domain. Live in days."],
-        ["grow", "Updates, offers and support every month."],
-      ],
-    },
-    pricing: {
-      eyebrow: "simple pricing",
-      title: "one price.",
-      accent: "no per-page charges.",
-      price: "₹4,999",
-      once: "one-time",
-      monthly: "+ ₹499 / month for hosting, SSL and small updates",
-      items: [
-        "Full website, up to 8 pages",
-        "WhatsApp booking or ordering",
-        "Google Maps, call button and Google profile setup",
-        "Marathi or Hindi version",
-        "QR menu or poster, and a review page",
-      ],
-      cta: "see full pricing",
-    },
-    global: { eyebrow: "global delivery", title: "one team,", accent: "three continents." },
+    "services": {
+      "mock": {
+        "chatIn": "Hi! 1 Special thali and 2 butter naan, please 🙏",
+        "chatOut": "Order received ✅ Ready in 20 minutes.",
+        "sales": "Sales this week",
+        "review": "Amazing food and quick service!"
+      }
+    }
   },
-  de: {
-    panels: {
-      nav: ["Start", "Bauen", "KI", "Marketing", "Klinik", "Beraten"],
-      scroll: "scrollen",
-      ask: {
-        label: "sagen sie uns, was sie brauchen",
-        placeholder: "z. B. eine Website für meine Praxis mit Online-Terminen…",
-        go: "los",
-        chips: [
-          ["eine Website", "websites"],
-          ["eine mobile App", "apps"],
-          ["Klinik-Software", "hospital-management"],
-          ["ein KI-Chatbot", "ai-automation"],
-          ["mehr Kunden über Google", "google-growth"],
-          ["Marke und Logo", "google-growth"],
+  "de": {
+    "panels": {
+      "nav": [
+        "Start"
+      ],
+      "scroll": "scrollen"
+    },
+    "flagship": {
+      "mock": {
+        "title": "hms.ihre-klinik.de",
+        "patients": "Patienten heute",
+        "beds": "Bettenauslastung",
+        "revenue": "Umsatz heute",
+        "queue": "Live-Warteschlange",
+        "online": "Cloud",
+        "offline": "Klinik-Server",
+        "syncing": "Auto-Sync",
+        "rows": [
+          [
+            "Anita Rao",
+            "Kardiologie",
+            "A-12"
+          ],
+          [
+            "Rahul Deshmukh",
+            "Orthopädie",
+            "B-07"
+          ],
+          [
+            "Meera Joshi",
+            "Pädiatrie",
+            "C-03"
+          ],
+          [
+            "Sanjay Patil",
+            "Allgemein",
+            "A-13"
+          ]
         ],
-      },
-      build: { cta: "entwicklung ansehen", chips: ["Next.js", "React", "Node", "Python", "Android", "iOS", "Cloud", "Offline-First"] },
-      ai: { cta: "KI-Services ansehen", typing: "Arqora KI schreibt", tools: ["WhatsApp", "n8n", "Gmail", "Sheets", "Slack", "Ihr CRM"] },
-      grow: {
-        eyebrow: "03 · digital-marketing",
-        title: "marke aufbauen,",
-        accent: "google erobern.",
-        text: "Acht Bausteine, damit Kunden Sie finden, Ihnen vertrauen und Sie wählen. Ein Team, ein Monatsbericht.",
-        cta: "digital-marketing ansehen",
-        items: [
-          ["SEO", "Lokale, technische und Content-SEO, die rankt."],
-          ["Bezahlte Anzeigen", "Google-, Meta- und YouTube-Anzeigen mit messbaren Anfragen."],
-          ["Social Media", "Strategie, Redaktionsplan, Posting und Community."],
-          ["Webentwicklung", "Schnelle Websites, die konvertieren und ranken."],
-          ["Foto & Video", "Unternehmens-, Produkt-, Klinik- und Teamshootings."],
-          ["Reputation", "Mehr 5-Sterne-Bewertungen, Antworten und Monitoring."],
-          ["Branding", "Marke aufbauen: Logo, Farben, Tonalität, Richtlinien."],
-          ["Google-Profil", "Maps-Ranking, Beiträge, Fotos und Q&A betreut."],
-        ],
-      },
-      advise: {
-        eyebrow: "05 · it-beratung",
-        title: "wissen, was zu bauen ist,",
-        accent: "bevor sie investieren.",
-        text: "Ein schriftlicher Plan unserer Entwickler: Architektur, Stack, Roadmap und ehrliche Kosten. Nutzbar mit uns oder jedem anderen.",
-        cta: "beratung buchen",
-        points: [["Audit", "Prüfung von Website, Software und Daten"], ["Architektur", "Stack-, Cloud- und Sicherheitsberatung"], ["Roadmap", "Phasen, Budget und Zeitplan"], ["CTO", "Fractional CTO für wachsende Teams"]],
-      },
+        "week": "Umsatz diese Woche"
+      }
     },
-    hero: {
-      badge: "Full-Stack-Software · KI · Google-Wachstum · IT-Beratung",
-      title: "software, KI & digitales wachstum",
-      accent: "für unternehmen mit anspruch.",
-      lead: "Wir bauen",
-      words: ["Websites", "Unternehmenssoftware", "Mobile Apps", "Klinik-Software", "KI-Agenten", "Google-Rankings"],
-      intro:
-        "Arqora ist ein Full-Stack-Technologieunternehmen. Wir entwickeln individuelle Software und Apps, automatisieren Arbeit mit KI, betreuen Ihre Google-Präsenz und Ihr digitales Marketing und beraten Sie bei Technologie. Ein Partner in Indien, Deutschland und den USA.",
-      cta: "kostenlose beratung buchen",
-      cta2: "unsere klinik-software",
-      orbit: { build: "bauen", ai: "KI", grow: "wachsen", advise: "beraten" },
-      stats: [
-        [3, "", "Standorte auf 3 Kontinenten"],
-        [8, "", "Leistungen, ein Team"],
-        [7, " Tage", "bis zur ersten Vorschau"],
-        [4, "", "unterstützte Sprachen"],
-      ],
-    },
-    marquee: ["Full-Stack-Entwicklung", "Krankenhaus-Software", "KI-Chatbots & Agenten", "Digital-Marketing", "SEO & Anzeigen", "Social-Media-Management", "Branding", "Fotografie", "Reputationsmanagement", "Mobile Apps", "CRM & Rechnungen", "Dashboards & Daten", "Workflow-Automatisierung", "IT-Beratung", "E-Government", "Cloud & Offline-First-Systeme"],
-    pillars: {
-      eyebrow: "was wir tun",
-      title: "alles digitale,",
-      accent: "unter einem dach.",
-      text: "Meist braucht man dafür vier Dienstleister. Sie brauchen ein Team, das baut, automatisiert, vermarktet und Sie unterwegs berät.",
-      learn: "mehr erfahren",
-      items: [
-        {
-          tag: "01 · bauen",
-          title: "Full-Stack-Entwicklung",
-          text: "Websites, Web- und Mobile-Apps, CRM, Abrechnung und Klinik-Software, durchgängig gebaut: Design, Backend, Datenbank, Cloud und Support.",
-          points: ["Next.js, React, Node und Python", "Android, iOS und installierbare PWAs", "Offline-First- und Cloud-Systeme", "Code und Daten gehören Ihnen"],
-          slug: "crm-software",
-        },
-        {
-          tag: "02 · automatisieren",
-          title: "KI-Services",
-          text: "KI-Chatbots auf WhatsApp und Ihrer Website, Agenten, die Dokumente und E-Mails lesen, und Workflows, die Routinearbeit für Sie erledigen.",
-          points: ["Chatbots für WhatsApp und Website", "KI-Agenten für Dokumente und E-Mails", "Workflow-Automatisierung mit n8n und APIs", "KI-Sprint in zwei Wochen"],
-          slug: "ai-automation",
-        },
-        {
-          tag: "03 · wachsen",
-          title: "Digital-Marketing & Branding",
-          text: "Werden Sie zuerst gefunden. SEO, bezahlte Anzeigen, Social Media, Fotografie, Reputation und Markenaufbau, mit klarem Monatsbericht.",
-          points: ["Google-Unternehmensprofil und Maps", "Lokale und technische SEO", "Bewertungen und Reputation", "Anzeigen, Social Media und Reporting"],
-          slug: "google-growth",
-        },
-        {
-          tag: "04 · beraten",
-          title: "IT-Beratung",
-          text: "Ehrlicher Rat vor der Investition: was gebaut wird, in welcher Reihenfolge, mit welchem Stack und was es wirklich kostet. Nutzbar mit uns oder jedem anderen.",
-          points: ["Architektur und Software-Audits", "Technologie- und Cloud-Beratung", "Roadmap, Budget und Phasen", "Fractional CTO für wachsende Teams"],
-          slug: "consulting",
-        },
-      ],
-    },
-    flagship: {
-      badge: "flaggschiff-produkt · early access",
-      title: "krankenhaus-software,",
-      accent: "die auch offline nie stehen bleibt.",
-      text: "Ein System für das ganze Haus: Termine, Patienten, Stationen, Apotheke, Labor und Abrechnung. Es läuft weiter, wenn das Internet ausfällt, und synchronisiert sich danach selbstständig mit der Cloud.",
-      features: [
-        ["Offline + online", "Läuft auf einem lokalen Server und synchronisiert automatisch mit der Cloud."],
-        ["Ambulanz, Station & Betten", "Anmeldung, Aufrufsystem, Aufnahme, Entlassung und Bettenstatus."],
-        ["Abrechnung & Versicherung", "Detaillierte Rechnungen, Pauschalen und Versicherungsabrechnung."],
-        ["Apotheke & Labor", "Bestand, Verfallswarnungen, Laboraufträge und Befunde an einem Ort."],
-        ["Patienten-App & WhatsApp", "Termine, Erinnerungen und Befunde auf dem Smartphone."],
-        ["Dashboards für die Leitung", "Umsatz, Auslastung und Zahlen je Arzt, live."],
-      ],
-      cta: "early access sichern",
-      cta2: "produkt ansehen",
-      note: "Start in Kürze. Early-Access-Kliniken werden bevorzugt eingebunden.",
-      mock: {
-        title: "hms.ihre-klinik.de",
-        patients: "Patienten heute",
-        beds: "Bettenauslastung",
-        revenue: "Umsatz heute",
-        queue: "Live-Warteschlange",
-        online: "Cloud",
-        offline: "Klinik-Server",
-        syncing: "Auto-Sync",
-        rows: [
-          ["Anita Rao", "Kardiologie", "A-12"],
-          ["Rahul Deshmukh", "Orthopädie", "B-07"],
-          ["Meera Joshi", "Pädiatrie", "C-03"],
-          ["Sanjay Patil", "Allgemein", "A-13"],
-        ],
-        week: "Umsatz diese Woche",
-      },
-    },
-    catalog: {
-      eyebrow: "alle leistungen",
-      title: "acht wege, wie wir",
-      accent: "Ihr Unternehmen voranbringen.",
-      all: "alle leistungen ansehen",
-    },
-    industries: {
-      eyebrow: "für wen wir arbeiten",
-      title: "gebaut für",
-      accent: "anspruchsvolle, wachsende Unternehmen.",
-      items: [
-        ["Kliniken & Praxen", "Verwaltungssoftware, Patienten-Apps, Google-Profil und Bewertungen."],
-        ["Schulen & Institute", "Anmeldung, Gebühren, Anwesenheit und Eltern-Apps."],
-        ["Hotels & Restaurants", "Buchungssysteme, QR-Speisekarten und WhatsApp-Bestellung."],
-        ["Handel & Vertrieb", "Rechnungen, Lager und Kunden-CRM."],
-        ["Start-ups", "MVPs, Architekturberatung und Fractional-CTO-Unterstützung."],
-        ["Behörden & Stiftungen", "Portale, Digitalisierung und barrierefreie Websites."],
-      ],
-    },
-    packages: null,
-    trust: {
-      eyebrow: "so arbeiten wir",
-      title: "Technik, der Sie vertrauen können,",
-      accent: "ein Partner, der bleibt.",
-      steps: [
-        ["verstehen", "Ein kostenloses Gespräch zu Unternehmen, Nutzern und Zielen. Sie erhalten einen schriftlichen Plan."],
-        ["gestalten", "Klare Oberflächen und Abläufe, die Sie freigeben, bevor Code entsteht."],
-        ["bauen", "Wöchentliche Demos lauffähiger Software. Feste, schriftliche Angebote. Keine Überraschungen."],
-        ["wachsen", "Hosting, Support, SEO und neue Funktionen jeden Monat, während Sie wachsen."],
-      ],
-    },
-    badge: "Festpreise · in wenigen Tagen live",
-    title: "websites, die",
-    accent: "kunden gewinnen.",
-    intro: "Moderne Websites, Apps und Unternehmenssoftware für Läden, Praxen, Schulen und Unternehmen. Mit Ihren Fotos, Ihren Preisen und WhatsApp eingebaut.",
-    start: "projekt starten",
-    demos: "live-demo testen",
-    chips: { order: "Neue WhatsApp-Bestellung", booking: "Tisch gebucht · 20 Uhr", live: "In 7 Tagen live" },
-    stats: [
-      ["10", "fertige Designs"],
-      ["7 Tage", "bis zum Start"],
-      ["4", "Sprachen"],
-      ["3", "Standorte: Indien, Kiel & USA"],
-    ],
-    demo: {
-      eyebrow: "selbst ausprobieren",
-      title: "branche wählen.",
-      accent: "website sehen.",
-      text: "Jedes Design ist eine echte, funktionierende Website. Tippen Sie auf eine und testen Sie Buchung oder Bestellung.",
-      open: "live-demo öffnen",
-      get: "das möchte ich",
-      pick: "Branche",
-      all: "alle 10 designs",
-      feature: { order: "WhatsApp-Bestellung", booking: "Online-Buchung", enquiry: "Anfrageformular" },
-    },
-    services: {
-      eyebrow: "was wir bauen",
-      title: "alles, worauf ihr unternehmen",
-      accent: "läuft.",
-      all: "alle leistungen",
-      web: ["Websites", "Schnelle, mobile Websites mit Ihren Fotos, Preisen und Google Maps."],
-      apps: ["Apps", "Installierbare Apps für Android, iPhone und das Web."],
-      whatsapp: ["WhatsApp-Bestellungen & Buchungen", "Kunden bestellen oder buchen mit einem Tipp, direkt auf Ihr Handy."],
-      crm: ["CRM & Rechnungen", "Kunden, Rechnungen und Lager an einem Ort."],
-      data: ["Dashboards", "Live-Zahlen zu Umsatz, Team und Lager."],
-      google: ["Google & Bewertungen", "Auf Google Maps gefunden werden und mehr 5-Sterne-Bewertungen sammeln."],
-      mock: {
-        chatIn: "Hallo! Einen Tisch für 4 heute um 20 Uhr, bitte.",
-        chatOut: "Gebucht ✅ Wir freuen uns auf Sie!",
-        sales: "Umsatz diese Woche",
-        review: "Tolles Essen und schneller Service!",
-      },
-    },
-    work: { eyebrow: "ausgewählte projekte", title: "live und", accent: "im einsatz.", all: "alle projekte", visit: "website ansehen" },
-    process: {
-      eyebrow: "so läuft es",
-      title: "in 4 einfachen schritten live.",
-      steps: [
-        ["gespräch", "Ein kurzer Anruf oder Chat zu Ihrem Bedarf."],
-        ["vorschau", "Sie sehen Ihre Website mit Ihrem Namen, bevor Sie zahlen."],
-        ["start", "Ihre Fotos, Preise und Domain. In wenigen Tagen live."],
-        ["wachstum", "Updates, Angebote und Support jeden Monat."],
-      ],
-    },
-    pricing: null,
-    global: { eyebrow: "globale umsetzung", title: "ein team,", accent: "drei kontinente." },
-  },
+    "services": {
+      "mock": {
+        "chatIn": "Hallo! Einen Tisch für 4 heute um 20 Uhr, bitte.",
+        "chatOut": "Gebucht ✅ Wir freuen uns auf Sie!",
+        "sales": "Umsatz diese Woche",
+        "review": "Tolles Essen und schneller Service!"
+      }
+    }
+  }
 } satisfies Record<Lang, unknown>;

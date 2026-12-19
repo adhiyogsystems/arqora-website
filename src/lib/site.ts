@@ -41,20 +41,20 @@ export const siteText: Record<Lang, { tagline: string; description: string; loca
   en: {
     tagline: "Software, AI and digital growth for businesses that lead.",
     description:
-      "Arqora Technology Solutions is a full-stack technology company: custom software and apps, AI automation, hospital management software, Google Business Profile and digital management, and tech consulting for businesses worldwide.",
+      "Arqora Technology Solutions is a full-stack technology company: custom websites, software and apps, AI automation and integrations, digital growth and tech consulting for businesses worldwide.",
     location: "India · Germany · USA",
-    seoTitle: "Arqora | Software, AI, Hospital Software & Google Growth",
+    seoTitle: "ArqoraTech | Websites, Software & AI, Architected",
     seoDescription:
-      "Full-stack software company in India, Germany and USA: custom software, mobile apps, AI chatbots and automation, hospital management software (offline and online), Google Business Profile, SEO and tech consulting.",
+      "ArqoraTech builds coded websites, custom software, apps and AI automation from India, Germany and the USA. Websites from ₹4,999. Intelligence, Architected.",
   },
   de: {
     tagline: "Software, KI und digitales Wachstum für Unternehmen mit Anspruch.",
     description:
-      "Arqora Technology Solutions ist ein Full-Stack-Technologieunternehmen: individuelle Software und Apps, KI-Automatisierung, Krankenhaus-Software, Google-Unternehmensprofil und Digitalmanagement sowie IT-Beratung für Unternehmen weltweit.",
+      "Arqora Technology Solutions ist ein Full-Stack-Technologieunternehmen: individuelle Websites, Software und Apps, KI-Automatisierung und Integrationen, digitales Wachstum sowie IT-Beratung für Unternehmen weltweit.",
     location: "Indien · Deutschland · USA",
-    seoTitle: "Arqora | Software, KI, Klinik-Software & Google-Wachstum",
+    seoTitle: "ArqoraTech | Websites, Software & KI, durchdacht gebaut",
     seoDescription:
-      "Full-Stack-Softwareunternehmen in Indien, Deutschland und den USA: individuelle Software, Apps, KI-Chatbots und Automatisierung, Krankenhaus-Software (offline und online), Google-Profil, SEO und IT-Beratung.",
+      "ArqoraTech entwickelt programmierte Websites, individuelle Software, Apps und KI-Automatisierung aus Indien, Deutschland und den USA. Intelligence, Architected.",
   },
 };
 
