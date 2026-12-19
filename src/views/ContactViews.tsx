@@ -278,6 +278,7 @@ export function PricingView() {
             {runningCosts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
           <p className="pc-foot" style={{ textAlign: "left", marginLeft: 0 }}>Typical market ranges as of December 2026, for guidance only. Your price depends on pages, features and content.</p>
+          <Link href="/website-cost-india" className="ap-link">Read the full website cost guide <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
       </section>
 

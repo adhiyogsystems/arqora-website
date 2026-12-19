@@ -28,6 +28,7 @@ export const menuData: Record<Lang, MenuData> = {
         { label: "Our work", href: "/work", hint: "Live projects in use" },
         { label: "Website builder", href: "/website-builder", hint: "Build yours in one minute" },
         { label: "Pricing (India)", href: "/pricing", hint: "Websites from ₹4,999" },
+        { label: "Website cost guide", href: "/website-cost-india", hint: "What a website costs in 2026" },
         { label: "About us", href: "/about", hint: "India, Germany and the USA" },
         { label: "Contact", href: "/contact", hint: "A reply within a day" },
       ],

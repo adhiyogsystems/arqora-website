@@ -18,6 +18,9 @@ export function switchPath(pathname: string): { lang: Lang; href: string } {
     const rest = pathname.slice(3);
     return { lang: "en", href: rest === "" ? "/" : rest };
   }
+  // English-only pages (rupee pricing) have no German version; send German readers to the closest page.
+  const germanFallback: Record<string, string> = { "/pricing": "/de/contact", "/website-cost-india": "/de/website-builder" };
+  if (germanFallback[pathname]) return { lang: "de", href: germanFallback[pathname] };
   return { lang: "de", href: localePath("de", pathname) };
 }
 
