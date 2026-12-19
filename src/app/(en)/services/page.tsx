@@ -1,4 +1,4 @@
-import { ServicesView, servicesMeta } from "@/views/pages";
+import { ServicesView, servicesMeta } from "@/views/ServicesViews";
 
 export const metadata = servicesMeta("en");
 

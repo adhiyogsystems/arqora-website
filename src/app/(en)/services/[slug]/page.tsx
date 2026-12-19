@@ -1,4 +1,4 @@
-import { serviceMeta, serviceParams, ServiceView } from "@/views/pages";
+import { serviceMeta, serviceParams, ServiceView } from "@/views/ServicesViews";
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -291,9 +291,9 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
     websites: {
       seoTitle: "Website Development & SEO Services",
       seoDescription:
-        "Fast, mobile-first business websites with technical SEO, Google Business setup and multilingual content. Fixed-price website development by Arqora.",
+        "Fast, mobile-first business websites with technical SEO, Google Business setup and multilingual content. Hand-coded website development by ArqoraTech, from ₹4,999.",
       faqs: [
-        { q: "How much does a business website cost?", a: "It depends on pages, languages and features. You get a fixed, written quote after a short call, and a simple business website can start small and grow later." },
+        { q: "How much does a business website cost?", a: "In India, a starter business website is ₹4,999 (domain name, hosting and other third-party charges are paid by the customer). A premium motion website is ₹15,000 with the domain name included. Dynamic websites with a backend, admin panel, logins or payments are priced on a call." },
         { q: "Will my website rank on Google?", a: "Every site we build includes technical SEO: fast loading, clean URLs, structured data, a sitemap and Google Search Console setup. Rankings also depend on content and competition, and we can help with both." },
         { q: "Can you build a multilingual website?", a: "Yes. We build websites in any language, with proper language tags so search engines show each visitor the right version, as on our own English and German site." },
       ],
@@ -377,7 +377,7 @@ const seo: Record<Lang, Record<string, ServiceSeo>> = {
       seoDescription:
         "Schnelle, mobile Unternehmenswebsites mit technischer SEO, Google-Unternehmensprofil und mehrsprachigen Inhalten. Webentwicklung zum Festpreis von Arqora.",
       faqs: [
-        { q: "Was kostet eine Unternehmenswebsite?", a: "Das hängt von Seiten, Sprachen und Funktionen ab. Nach einem kurzen Gespräch erhalten Sie ein festes, schriftliches Angebot. Eine einfache Website kann klein starten und später wachsen." },
+        { q: "Was kostet eine Unternehmenswebsite?", a: "In Indien kostet eine Einstiegs-Website ₹4.999 (Domain, Hosting und andere Drittkosten trägt der Kunde). Eine hochwertige Motion-Website kostet ₹15.000 inklusive Domain. Dynamische Websites mit Backend, Admin-Bereich, Logins oder Zahlungen werden im Gespräch kalkuliert." },
         { q: "Wird meine Website bei Google gefunden?", a: "Jede Website enthält technische SEO: schnelle Ladezeiten, saubere URLs, strukturierte Daten, eine Sitemap und die Einrichtung der Google Search Console. Rankings hängen auch von Inhalten und Wettbewerb ab, und wir helfen bei beidem." },
         { q: "Können Sie eine mehrsprachige Website erstellen?", a: "Ja. Wir bauen Websites in jeder Sprache, mit korrekten Sprachangaben, damit Suchmaschinen jedem Besucher die passende Version zeigen, wie auf unserer eigenen deutschen und englischen Website." },
       ],
