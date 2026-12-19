@@ -51,7 +51,6 @@ export function Header({ lang }: { lang: Lang }) {
   const open = openAt === pathname;
   const [active, setActive] = useState<string>("build");
   const [hover, setHover] = useState(0);
-  const [dark, setDark] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
   const leave = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -90,37 +89,19 @@ export function Header({ lang }: { lang: Lang }) {
     };
   }, [open, hide]);
 
-  // The bar reads the theme of the section under it (dark or light) while the tray is closed.
   useEffect(() => {
     let frame = 0;
-    const update = () => {
-      frame = 0;
-      setScrolled(window.scrollY > 8);
-      const points = document.elementsFromPoint(window.innerWidth / 2, 40);
-      for (const el of points) {
-        if (bar.current?.closest("header")?.contains(el)) continue;
-        const section = el.closest("[data-theme]");
-        if (section) {
-          setDark(section.getAttribute("data-theme") === "dark");
-          return;
-        }
-      }
-      setDark(false);
-    };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; setScrolled(window.scrollY > 8); });
     };
-    update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
 
-  const light = open ? true : dark; // text colour on the bar
   const wa = whatsappLink(dict[lang].cta.waMessage);
   const email = primaryEmail(lang);
   const items = aspects[lang];
@@ -128,11 +109,7 @@ export function Header({ lang }: { lang: Lang }) {
   const current = items.find((g) => g.slug === active) ?? items[0];
   const sec = current.sections[Math.min(hover, current.sections.length - 1)];
 
-  const barTone = open
-    ? "text-[#f4ecdc] bg-[#070605]/85 border-[#d9a24a]/25"
-    : dark
-      ? `text-[#f4ecdc] bg-[#070605]/55 border-[#d9a24a]/25 backdrop-blur-xl ${scrolled ? "bg-[#070605]/70" : ""}`
-      : `text-ink bg-white/75 border-ink/10 backdrop-blur-xl ${scrolled ? "shadow-[0_8px_30px_-16px_rgba(14,18,34,0.25)]" : ""}`;
+  const barTone = `text-ink border-[#c9a45c]/45 bg-[#f6eee0]/[0.97] backdrop-blur-xl ${scrolled || open ? "shadow-[0_14px_40px_-18px_rgba(40,24,6,0.45)]" : "shadow-[0_10px_30px_-20px_rgba(40,24,6,0.35)]"}`;
 
   return (
     <>
@@ -154,8 +131,8 @@ export function Header({ lang }: { lang: Lang }) {
         <div ref={bar} className={`relative z-[2] mx-3 mt-3 rounded-full border transition-colors duration-500 sm:mx-auto sm:w-[calc(100%-3rem)] sm:max-w-[66rem] ${barTone}`}>
           <div className="mx-auto flex h-12 items-center justify-between gap-3 px-4 sm:h-[3.25rem] sm:px-6">
             <Link href={localePath(lang, "/")} className="flex items-center gap-2.5">
-              <ArchMark size={36} />
-              <span className="text-[13px] font-medium uppercase tracking-[0.26em] sm:text-[14px]">ARQORA<span className="text-[#d9a24a]">TECH</span></span>
+              <ArchMark size={36} tone="deep" />
+              <span className="text-[13px] font-medium uppercase tracking-[0.26em] sm:text-[14px]">ARQORA<span className="text-[#a8741f]">TECH</span></span>
             </Link>
 
             <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
@@ -167,10 +144,10 @@ export function Header({ lang }: { lang: Lang }) {
                     href={localePath(lang, `/${g.slug}`)}
                     onPointerEnter={(e) => e.pointerType === "mouse" && show(g.slug)}
                     onFocus={() => show(g.slug)}
-                    className={`relative rounded-md px-3.5 py-1.5 text-[14px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && active === g.slug ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
+                    className={`relative rounded-md px-3.5 py-1.5 text-[14px] font-medium transition-colors ${"hover:bg-[#8a5a14]/10"} ${open && active === g.slug ? "bg-[#8a5a14]/10" : ""}`}
                   >
                     {g.label}
-                    {here && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#f6d28b] to-[#c8903a]" />}
+                    {here && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#b9822f] to-[#8a5a14]" />}
                   </Link>
                 );
               })}
@@ -180,7 +157,7 @@ export function Header({ lang }: { lang: Lang }) {
                 aria-controls="site-tray"
                 onPointerEnter={(e) => e.pointerType === "mouse" && show("more")}
                 onClick={() => (open && more ? hide() : show("more"))}
-                className={`rounded-md px-3.5 py-1.5 text-[14px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && more ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
+                className={`rounded-md px-3.5 py-1.5 text-[14px] font-medium transition-colors ${"hover:bg-[#8a5a14]/10"} ${open && more ? "bg-[#8a5a14]/10" : ""}`}
               >
                 {m.more}
               </button>
@@ -188,11 +165,11 @@ export function Header({ lang }: { lang: Lang }) {
 
             <div className="flex items-center gap-1">
               <span className="hidden sm:block">
-                <LangSwitch lang={lang} dark={light} pathname={pathname} />
+                <LangSwitch lang={lang} dark={false} pathname={pathname} />
               </span>
               <Link
                 href={localePath(lang, m.talkHref)}
-                className={`mx-1 hidden items-center gap-1.5 rounded-full border px-4 py-1.5 text-[14px] font-semibold transition-colors lg:flex ${light ? "border-[#d9a24a]/70 text-[#f6d28b] hover:bg-[#d9a24a]/15" : "border-[#b9822f] text-[#8a5a14] hover:bg-[#b9822f]/10"}`}
+                className={`mx-1 hidden items-center gap-1.5 rounded-full border px-4 py-1.5 text-[14px] font-semibold transition-colors lg:flex border-[#a8741f]/70 text-[#7a4a0e] hover:bg-[#a8741f]/10`}
               >
                 {m.talk}
                 <ArrowUpRight size={13} aria-hidden="true" />
@@ -203,7 +180,7 @@ export function Header({ lang }: { lang: Lang }) {
                 aria-controls="site-tray"
                 onPointerEnter={(e) => e.pointerType === "mouse" && window.innerWidth >= 1024 && show(active)}
                 onClick={() => (open ? hide() : show(active))}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-[14px] font-semibold transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"}`}
+                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-[14px] font-semibold transition-colors ${"hover:bg-[#8a5a14]/10"}`}
               >
                 {open ? m.close : m.menu}
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -220,28 +197,28 @@ export function Header({ lang }: { lang: Lang }) {
           data-open={open}
           inert={!open}
           aria-hidden={!open}
-          className="tray absolute inset-x-0 top-0 z-[1] max-h-[100svh] overflow-y-auto overflow-x-hidden bg-[#070605] text-[#f4ecdc] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] lg:rounded-b-[2.25rem]"
+          className="tray absolute inset-x-0 top-0 z-[1] max-h-[100svh] overflow-y-auto overflow-x-hidden bg-[#f6eee0] text-ink shadow-[0_40px_80px_-30px_rgba(40,24,6,0.55)] lg:rounded-b-[2.25rem]"
         >
           <div className="mx-auto flex max-w-6xl flex-col px-6 pb-9 pt-20 sm:px-8 lg:pt-24">
             {/* Phones: the four aspects, each with its offerings as quiet chips */}
             <ul className="space-y-6 lg:hidden">
               {items.map((g) => (
                 <li key={g.slug}>
-                  <Link href={localePath(lang, `/${g.slug}`)} className="font-display text-3xl font-semibold tracking-[-0.03em]">{g.label}</Link>
+                  <Link href={localePath(lang, `/${g.slug}`)} className="font-display text-3xl font-semibold tracking-[-0.03em] text-ink">{g.label}</Link>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {g.sections.map((x) => (
                       <li key={x.id}>
-                        <Link href={`${localePath(lang, `/${g.slug}`)}#${x.id}`} className="block rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/75 transition-colors hover:bg-white/10">{x.nav}</Link>
+                        <Link href={`${localePath(lang, `/${g.slug}`)}#${x.id}`} className="block rounded-full border border-ink/15 px-3.5 py-1.5 text-sm text-ink/75 transition-colors hover:bg-ink/5">{x.nav}</Link>
                       </li>
                     ))}
                   </ul>
                 </li>
               ))}
               <li>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mute">{m.more}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-soft">{m.more}</p>
                 <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                   {m.company.links.map((l) => (
-                    <li key={l.label}><Link href={to(l.href)} className="text-[15px] text-white/75 hover:text-white">{l.label}</Link></li>
+                    <li key={l.label}><Link href={to(l.href)} className="text-[15px] text-ink/75 hover:text-ink">{l.label}</Link></li>
                   ))}
                 </ul>
               </li>
@@ -251,7 +228,7 @@ export function Header({ lang }: { lang: Lang }) {
             {!more && (
               <div key={current.slug} className="fade-swap hidden gap-20 lg:grid lg:grid-cols-[1fr_1.1fr]">
                 <div>
-                  <p className="max-w-xs text-sm leading-relaxed text-mute">{current.tagline}</p>
+                  <p className="max-w-xs text-sm leading-relaxed text-ink-soft">{current.tagline}</p>
                   <ul className="mt-9 space-y-1">
                     {current.sections.map((x, xi) => (
                       <li key={x.id}>
@@ -261,11 +238,11 @@ export function Header({ lang }: { lang: Lang }) {
                           onFocus={() => setHover(xi)}
                           className="block py-3"
                         >
-                          <span className={`flex items-center gap-3 font-display text-[1.65rem] font-medium tracking-[-0.025em] transition-colors duration-300 ${hover === xi ? "text-white" : "text-white/45"}`}>
+                          <span className={`flex items-center gap-3 font-display text-[1.65rem] font-medium tracking-[-0.025em] transition-colors duration-300 ${hover === xi ? "text-ink" : "text-ink/35"}`}>
                             {x.nav}
                             {x.id === "hospital" && <span className="rounded-full bg-saffron px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider text-night">{lang === "de" ? "Early Access" : "Early access"}</span>}
                           </span>
-                          <span className={`mt-1 block text-sm transition-colors duration-300 ${hover === xi ? "text-mute" : "text-transparent"}`}>{x.hook}</span>
+                          <span className={`mt-1 block text-sm transition-colors duration-300 ${hover === xi ? "text-ink-soft" : "text-transparent"}`}>{x.hook}</span>
                         </Link>
                       </li>
                     ))}
@@ -274,7 +251,7 @@ export function Header({ lang }: { lang: Lang }) {
                 <Link key={sec.id} href={`${localePath(lang, `/${current.slug}`)}#${sec.id}`} className="fade-swap group block self-center">
                   <Visual kind={sec.visual} lang={lang} />
                   <p className="mt-6 font-display text-[1.65rem] font-semibold leading-snug tracking-[-0.02em]">{sec.title}</p>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-mute"><span className="mr-2 text-[10px] font-bold uppercase tracking-[0.16em] text-saffron">{aspectUi[lang].forLabel}</span>{sec.persona}</p>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-ink-soft"><span className="mr-2 text-[10px] font-bold uppercase tracking-[0.16em] text-brand">{aspectUi[lang].forLabel}</span>{sec.persona}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
                     {aspectUi[lang].explore} <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
@@ -289,8 +266,8 @@ export function Header({ lang }: { lang: Lang }) {
                   {m.company.links.map((l) => (
                     <li key={l.label}>
                       <Link href={to(l.href)} className="block py-4">
-                        <span className="font-display text-[1.65rem] font-medium tracking-[-0.025em] text-white/55 transition-colors duration-300 hover:text-white">{l.label}</span>
-                        <span className="mt-1 block text-sm text-mute">{l.hint}</span>
+                        <span className="font-display text-[1.65rem] font-medium tracking-[-0.025em] text-ink/70 transition-colors duration-300 hover:text-ink">{l.label}</span>
+                        <span className="mt-1 block text-sm text-ink-soft">{l.hint}</span>
                       </Link>
                     </li>
                   ))}
@@ -299,19 +276,19 @@ export function Header({ lang }: { lang: Lang }) {
             )}
 
             {/* One quiet strip: talk to us, from any page */}
-            <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-10 flex flex-col gap-4 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-3">
-                <Link href={to(m.talkHref)} className="rounded-full bg-white px-6 py-3 text-[15px] font-semibold text-night transition-colors hover:bg-saffron">{t.talk}</Link>
+                <Link href={to(m.talkHref)} className="rounded-full bg-ink px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-brand">{t.talk}</Link>
                 {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-[15px] font-semibold transition-colors hover:bg-white/10">
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-[15px] font-semibold transition-colors hover:bg-ink/5">
                     <MessageCircle size={16} /> WhatsApp
                   </a>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-mute">
-                <a href={`mailto:${email}`} className="hover:text-white">{email}</a>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.phone}</a>
-                <span className="sm:hidden"><LangSwitch lang={lang} dark pathname={pathname} /></span>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-soft">
+                <a href={`mailto:${email}`} className="hover:text-ink">{email}</a>
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-ink">{site.phone}</a>
+                <span className="sm:hidden"><LangSwitch lang={lang} dark={false} pathname={pathname} /></span>
               </div>
             </div>
           </div>
