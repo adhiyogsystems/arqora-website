@@ -23,7 +23,7 @@ export const faqs: Record<Lang, { q: string; a: string }[]> = {
     { q: "Can I see my business as a website before I decide?", a: "Yes. Our in-house studio builds a free personalised website preview for ten business types, from clinics and restaurants to schools and hotels. Try it on our home page." },
     { q: "Will you sign an NDA?", a: "Yes. We are happy to sign a non-disclosure agreement before you share project details." },
     { q: "Do you work with small businesses and startups?", a: "Yes, from a single shop or clinic to startups, institutions and growing companies, at every budget with the same quality standard." },
-    { q: "How do I start a project?", a: "Send an enquiry through the form on our home page, message us on WhatsApp at +91 84214 88114, or email adhiyogsystems@gmail.com. An engineer replies within one working day." },
+    { q: "How do I start a project?", a: "Send an enquiry through the form on our home page, message us on WhatsApp at +91 79720 91210, or email adhiyogsystems@gmail.com. An engineer replies within one working day." },
   ],
   de: [
     { q: "Was macht ArqoraTech?", a: "ArqoraTech (Arqora Technology Solutions) ist ein Unternehmen für individuelle Software, KI und digitales Wachstum. Wir gestalten und entwickeln Websites, Web-Apps, Mobile Apps, CRM, ERP und Unternehmenssoftware, KI-Chatbots und Automatisierung, und betreuen SEO und digitales Marketing, mit Büros in Indien, Deutschland und den USA." },
@@ -43,6 +43,6 @@ export const faqs: Record<Lang, { q: string; a: string }[]> = {
     { q: "Kann ich mein Unternehmen vorab als Website sehen?", a: "Ja. Unser eigenes Studio erstellt eine kostenlose, persönliche Website-Vorschau für zehn Branchen, von Praxen und Restaurants bis zu Schulen und Hotels. Probieren Sie es auf unserer Startseite." },
     { q: "Unterzeichnen Sie eine Geheimhaltungsvereinbarung (NDA)?", a: "Ja. Wir unterzeichnen gern eine NDA, bevor Sie Projektdetails teilen." },
     { q: "Arbeiten Sie mit kleinen Unternehmen und Start-ups?", a: "Ja, vom einzelnen Laden oder der Praxis bis zu Start-ups, Institutionen und wachsenden Unternehmen, bei jedem Budget mit demselben Qualitätsanspruch." },
-    { q: "Wie starte ich ein Projekt?", a: "Senden Sie eine Anfrage über das Formular auf unserer Startseite, schreiben Sie uns auf WhatsApp unter +91 84214 88114 oder per E-Mail an adhiyogsystems@gmail.com. Ein Entwickler antwortet innerhalb eines Werktags." },
+    { q: "Wie starte ich ein Projekt?", a: "Senden Sie eine Anfrage über das Formular auf unserer Startseite, schreiben Sie uns auf WhatsApp unter +91 79720 91210 oder per E-Mail an adhiyogsystems@gmail.com. Ein Entwickler antwortet innerhalb eines Werktags." },
   ],
 };

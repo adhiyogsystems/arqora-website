@@ -20,8 +20,8 @@ export const site = {
   name: "Arqora Technology Solutions",
   shortName: "Arqora",
   // Digits only, with country code, e.g. "919876543210". Empty hides WhatsApp links.
-  whatsapp: "918421488114",
-  phone: "+91 84214 88114",
+  whatsapp: "917972091210",
+  phone: "+91 79720 91210",
   email: "adhiyogsystems@gmail.com",
 } as const;
 
