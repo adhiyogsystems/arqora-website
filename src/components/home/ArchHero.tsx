@@ -195,7 +195,7 @@ export function ArchHero({ lang }: { lang: Lang }) {
             </m.h1>
             <m.p {...rise(1.15)} className="ah-m ah-lead">{c.lead}</m.p>
             <m.div {...rise(1.4)} className="ah-m ah-cta">
-              <Link href={localePath(lang, "/build")} className="ah-btn ah-btn-gold">
+              <Link href="#capabilities" className="ah-btn ah-btn-gold">
                 {c.cta}
                 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </Link>

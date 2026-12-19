@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ArchMark } from "@/components/ArchMark";
 import { aspects, aspectUi } from "@/data/aspects";
+import { aspectCaps, capabilities } from "@/data/capabilities";
 import { menuData } from "@/data/menu";
 import { Visual } from "@/components/home/Visual";
 import type { Lang } from "@/i18n/config";
@@ -127,6 +128,7 @@ export function Header({ lang }: { lang: Lang }) {
   const more = active === "more";
   const current = items.find((g) => g.slug === active) ?? items[0];
   const sec = current.sections[Math.min(hover, current.sections.length - 1)];
+  const caps = capabilities[lang].filter((c) => aspectCaps[current.slug]?.includes(c.key)).flatMap((c) => c.items).slice(0, 9);
 
   const barTone = dark
     ? `text-[#f4ecdc] border-[#d9a24a]/25 bg-[#070605]/60 backdrop-blur-xl ${scrolled || open ? "bg-[#070605]/78" : ""}`
@@ -268,6 +270,18 @@ export function Header({ lang }: { lang: Lang }) {
                       </li>
                     ))}
                   </ul>
+                  {caps.length > 0 && (
+                    <div className="mt-4 border-t border-ink/10 pt-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">{lang === "de" ? "Außerdem" : "Also"}</p>
+                      <ul className="mt-2 flex max-w-md flex-wrap gap-1.5">
+                        {caps.map((c) => (
+                          <li key={c}>
+                            <Link href={`${localePath(lang, "/")}#capabilities`} className="block rounded-full border border-ink/12 px-2.5 py-0.5 text-[12px] text-ink/70 transition-colors hover:border-[#b9822f]/60 hover:text-ink">{c}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
                 <Link key={sec.id} href={`${localePath(lang, `/${current.slug}`)}#${sec.id}`} className="fade-swap group block self-center">
                   <div className="mx-auto w-[82%]"><Visual kind={sec.visual} lang={lang} /></div>
