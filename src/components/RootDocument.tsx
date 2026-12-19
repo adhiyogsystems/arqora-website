@@ -28,7 +28,7 @@ export function rootMetadata(lang: Lang): Metadata {
   };
 }
 
-export const rootViewport: Viewport = { themeColor: "#090c18" };
+export const rootViewport: Viewport = { themeColor: "#0a0806" };
 
 /**
  * Turns on scroll reveals. Runs before paint and needs no framework code, so

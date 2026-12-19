@@ -85,7 +85,7 @@ export function readTarget(q: Query): ReviewTarget {
     name: one(q, "n").slice(0, 80) || "Our business",
     googleUrl: googleReviewUrl(q),
     whatsapp: digits.length === 10 ? `91${digits}` : digits,
-    color: /^[0-9a-fA-F]{6}$/.test(color) ? `#${color}` : "#2f3fb8",
+    color: /^[0-9a-fA-F]{6}$/.test(color) ? `#${color}` : "#8a5a14",
     lang: reviewLangs.includes(lang) ? lang : "en",
   };
 }

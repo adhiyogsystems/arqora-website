@@ -46,10 +46,10 @@ export function PhoneFrame({
   sizes?: string;
 }) {
   return (
-    <div className={`rounded-[2.6rem] bg-[#0b0d16] p-2.5 shadow-[0_50px_90px_-30px_rgba(0,0,0,0.55)] ring-1 ring-white/10 ${className}`}>
+    <div className={`rounded-[2.6rem] bg-[#0a0806] p-2.5 shadow-[0_50px_90px_-30px_rgba(0,0,0,0.55)] ring-1 ring-white/10 ${className}`}>
       <div className="relative aspect-[500/1040] overflow-hidden rounded-[2.1rem] bg-white">
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
-        <span aria-hidden="true" className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0b0d16]" />
+        <span aria-hidden="true" className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0a0806]" />
       </div>
     </div>
   );

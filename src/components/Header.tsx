@@ -24,7 +24,7 @@ function LangSwitch({ lang, dark, pathname }: { lang: Lang; dark: boolean; pathn
       lang={target.lang}
       title={dict[lang].switchTo}
       aria-label={dict[lang].switchTo}
-      className={`flex items-center gap-1.5 rounded-md px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wide transition-colors ${
+      className={`flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[12px] font-semibold uppercase tracking-wide transition-colors ${
         dark ? "hover:bg-white/10" : "hover:bg-ink/5"
       }`}
     >
@@ -151,11 +151,11 @@ export function Header({ lang }: { lang: Lang }) {
         }}
       >
         {/* The bar */}
-        <div ref={bar} className={`relative z-[2] mx-3 mt-3 rounded-full border transition-colors duration-500 sm:mx-6 ${barTone}`}>
-          <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-5 sm:h-[4.5rem] sm:px-8">
+        <div ref={bar} className={`relative z-[2] mx-3 mt-3 rounded-full border transition-colors duration-500 sm:mx-auto sm:w-[calc(100%-3rem)] sm:max-w-[66rem] ${barTone}`}>
+          <div className="mx-auto flex h-12 items-center justify-between gap-3 px-4 sm:h-[3.25rem] sm:px-6">
             <Link href={localePath(lang, "/")} className="flex items-center gap-2.5">
-              <ArchMark size={44} />
-              <span className="text-[15px] font-medium uppercase tracking-[0.28em] sm:text-[17px]">ARQORA<span className="text-[#d9a24a]">TECH</span></span>
+              <ArchMark size={36} />
+              <span className="text-[13px] font-medium uppercase tracking-[0.26em] sm:text-[14px]">ARQORA<span className="text-[#d9a24a]">TECH</span></span>
             </Link>
 
             <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
@@ -167,7 +167,7 @@ export function Header({ lang }: { lang: Lang }) {
                     href={localePath(lang, `/${g.slug}`)}
                     onPointerEnter={(e) => e.pointerType === "mouse" && show(g.slug)}
                     onFocus={() => show(g.slug)}
-                    className={`relative rounded-md px-4 py-2 text-[15px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && active === g.slug ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
+                    className={`relative rounded-md px-3.5 py-1.5 text-[14px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && active === g.slug ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
                   >
                     {g.label}
                     {here && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#f6d28b] to-[#c8903a]" />}
@@ -180,7 +180,7 @@ export function Header({ lang }: { lang: Lang }) {
                 aria-controls="site-tray"
                 onPointerEnter={(e) => e.pointerType === "mouse" && show("more")}
                 onClick={() => (open && more ? hide() : show("more"))}
-                className={`rounded-md px-4 py-2 text-[15px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && more ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
+                className={`rounded-md px-3.5 py-1.5 text-[14px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && more ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
               >
                 {m.more}
               </button>
@@ -192,10 +192,10 @@ export function Header({ lang }: { lang: Lang }) {
               </span>
               <Link
                 href={localePath(lang, m.talkHref)}
-                className={`mx-1 hidden items-center gap-1.5 rounded-full border px-5 py-2 text-[15px] font-semibold transition-colors lg:flex ${light ? "border-[#d9a24a]/70 text-[#f6d28b] hover:bg-[#d9a24a]/15" : "border-[#b9822f] text-[#8a5a14] hover:bg-[#b9822f]/10"}`}
+                className={`mx-1 hidden items-center gap-1.5 rounded-full border px-4 py-1.5 text-[14px] font-semibold transition-colors lg:flex ${light ? "border-[#d9a24a]/70 text-[#f6d28b] hover:bg-[#d9a24a]/15" : "border-[#b9822f] text-[#8a5a14] hover:bg-[#b9822f]/10"}`}
               >
                 {m.talk}
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={13} aria-hidden="true" />
               </Link>
               <button
                 type="button"
@@ -203,7 +203,7 @@ export function Header({ lang }: { lang: Lang }) {
                 aria-controls="site-tray"
                 onPointerEnter={(e) => e.pointerType === "mouse" && window.innerWidth >= 1024 && show(active)}
                 onClick={() => (open ? hide() : show(active))}
-                className={`flex items-center gap-2 rounded-md px-3.5 py-2 text-[15px] font-semibold transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"}`}
+                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-[14px] font-semibold transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"}`}
               >
                 {open ? m.close : m.menu}
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -222,7 +222,7 @@ export function Header({ lang }: { lang: Lang }) {
           aria-hidden={!open}
           className="tray absolute inset-x-0 top-0 z-[1] max-h-[100svh] overflow-y-auto overflow-x-hidden bg-[#070605] text-[#f4ecdc] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] lg:rounded-b-[2.25rem]"
         >
-          <div className="mx-auto flex max-w-6xl flex-col px-6 pb-9 pt-24 sm:px-8 lg:pt-28">
+          <div className="mx-auto flex max-w-6xl flex-col px-6 pb-9 pt-20 sm:px-8 lg:pt-24">
             {/* Phones: the four aspects, each with its offerings as quiet chips */}
             <ul className="space-y-6 lg:hidden">
               {items.map((g) => (

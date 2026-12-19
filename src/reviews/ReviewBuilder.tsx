@@ -29,7 +29,7 @@ export function ReviewBuilder() {
   const [name, setName] = useState("");
   const [google, setGoogle] = useState("");
   const [owner, setOwner] = useState("");
-  const [color, setColor] = useState("#2f3fb8");
+  const [color, setColor] = useState("#8a5a14");
   const [lang, setLang] = useState<ReviewLang>("mr");
   const [customer, setCustomer] = useState("");
   const origin = useSyncExternalStore(

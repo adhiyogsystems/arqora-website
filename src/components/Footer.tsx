@@ -17,7 +17,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div>
           <div className="flex items-center gap-2.5">
             <Logo size={30} />
-            <span className="font-display text-lg font-semibold">arqora</span>
+            <span className="text-[15px] font-medium uppercase tracking-[0.26em]">ARQORA<span className="text-saffron">TECH</span></span>
           </div>
           <p className="mt-4 max-w-xs leading-relaxed text-mute">{siteText[lang].tagline}</p>
           <div className="mt-8 grid gap-5 text-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">

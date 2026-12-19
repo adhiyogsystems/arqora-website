@@ -24,10 +24,10 @@ export async function PayBox({ amount, note, dark = false }: { amount: number | 
           .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
           .join("&")}`
       : null;
-  const qr = upiLink ? await QRCode.toString(upiLink, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#0e1222", light: "#ffffff" } }) : null;
+  const qr = upiLink ? await QRCode.toString(upiLink, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#1c1610", light: "#ffffff" } }) : null;
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Arqora, I'd like to pay${label ? ` ${label}` : ""} for: ${note}`)}`;
 
-  const muted = dark ? "text-[#a6adc4]" : "text-ink-soft";
+  const muted = dark ? "text-[#b9ad98]" : "text-ink-soft";
   const ghost = dark ? "border-white/20 text-white" : "border-ink/15 text-ink";
 
   return (
@@ -40,7 +40,7 @@ export async function PayBox({ amount, note, dark = false }: { amount: number | 
       )}
       <div className="grid gap-2.5">
         {upiLink && (
-          <a href={upiLink} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f0a04b] px-5 py-3 font-semibold text-[#090c18] sm:justify-start">
+          <a href={upiLink} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#d9a24a] px-5 py-3 font-semibold text-[#0a0806] sm:justify-start">
             <Smartphone size={17} /> Pay {label} by UPI
           </a>
         )}

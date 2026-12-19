@@ -26,8 +26,8 @@ const panelIds = ["p-home", "p-build", "p-ai", "p-grow", "p-hospital", "p-advise
 const marketingIcons = [Search, Megaphone, Share2, Globe2, Camera, Star, Palette, MapPin];
 
 const glows = {
-  iris: "bg-[radial-gradient(circle,rgba(140,155,255,0.32),transparent_62%)]",
-  violet: "bg-[radial-gradient(circle,rgba(201,167,255,0.3),transparent_62%)]",
+  iris: "bg-[radial-gradient(circle,rgba(217,162,74,0.32),transparent_62%)]",
+  violet: "bg-[radial-gradient(circle,rgba(230,201,142,0.3),transparent_62%)]",
   saffron: "bg-[radial-gradient(circle,rgba(240,160,75,0.28),transparent_62%)]",
 };
 
@@ -324,7 +324,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           </h2>
           <ol className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {h.trust.steps.map(([title, text], i) => (
-              <li key={title} data-reveal style={stagger(i, 90)} className={`relative overflow-hidden rounded-[1.75rem] p-6 sm:rounded-[2rem] sm:p-7 ${["bg-cream", "bg-[#e9ecff]", "bg-[#e3f7ea]", "bg-[#fdf1e4]"][i]}`}>
+              <li key={title} data-reveal style={stagger(i, 90)} className={`relative overflow-hidden rounded-[1.75rem] p-6 sm:rounded-[2rem] sm:p-7 ${["bg-cream", "bg-[#e9ecff]", "bg-[#e3f7ea]", "bg-[#f3e6cf]"][i]}`}>
                 <span className="font-display text-5xl font-semibold leading-none text-ink/10 sm:text-6xl">0{i + 1}</span>
                 <h3 className="mt-5 font-display text-2xl font-semibold">{title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{text}</p>
@@ -416,7 +416,7 @@ function Panel({
   return (
     <section id={id} data-theme="dark" className="panel relative flex flex-col overflow-hidden bg-night text-white">
       <div aria-hidden="true" className={`orb pointer-events-none absolute -right-40 -top-40 h-[44rem] w-[44rem] rounded-full ${glows[glow]}`} />
-      <div aria-hidden="true" className="orb pointer-events-none absolute -bottom-60 -left-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(140,155,255,0.16),transparent_62%)] [animation-delay:-9s]" />
+      <div aria-hidden="true" className="orb pointer-events-none absolute -bottom-60 -left-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(217,162,74,0.16),transparent_62%)] [animation-delay:-9s]" />
       <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-5 pb-10 pt-28 text-center sm:px-6 sm:pt-32">
         <p className="text-xs font-semibold uppercase tracking-[0.26em] text-mute">{eyebrow}</p>

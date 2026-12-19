@@ -30,7 +30,7 @@ export default async function ReviewPage({ searchParams }: Props) {
     <main
       lang={t.lang}
       style={{ "--accent": t.color, fontFamily: deva ? "var(--font-deva), var(--font-inter), sans-serif" : undefined } as React.CSSProperties}
-      className="flex min-h-svh flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--accent)_22%,white),white_60%)] px-5 py-10 text-[#0e1222]"
+      className="flex min-h-svh flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--accent)_22%,white),white_60%)] px-5 py-10 text-[#1c1610]"
     >
       <div className="w-full max-w-md rounded-[2rem] bg-white p-8 text-center shadow-[0_40px_80px_-40px_rgba(14,18,34,0.45)]">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent)] font-display text-2xl font-semibold text-white">
@@ -39,7 +39,7 @@ export default async function ReviewPage({ searchParams }: Props) {
         <p className="mt-4 font-display text-lg font-semibold">{t.name}</p>
 
         <h1 className="mt-6 text-3xl font-bold leading-tight">{c.title}</h1>
-        <p className="mt-3 text-[#545b70]">{c.sub}</p>
+        <p className="mt-3 text-[#6b5f4e]">{c.sub}</p>
 
         <div aria-hidden="true" className="mt-6 flex justify-center gap-1.5 text-[#f5b301]">
           {[0, 1, 2, 3, 4].map((i) => (
@@ -58,22 +58,22 @@ export default async function ReviewPage({ searchParams }: Props) {
             {c.button}
           </a>
         ) : (
-          <p className="mt-7 rounded-2xl bg-[#fdf1e4] p-4 text-sm">Review link not set up yet. Please ask the staff.</p>
+          <p className="mt-7 rounded-2xl bg-[#f3e6cf] p-4 text-sm">Review link not set up yet. Please ask the staff.</p>
         )}
 
         {feedback && (
-          <a href={feedback} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-[#545b70] underline-offset-4 hover:underline">
+          <a href={feedback} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-[#6b5f4e] underline-offset-4 hover:underline">
             <MessageCircle size={16} /> {c.privately}
           </a>
         )}
 
-        <nav aria-label="Language" className="mt-8 flex justify-center gap-2 border-t border-[#e6e1d7] pt-6 text-sm">
+        <nav aria-label="Language" className="mt-8 flex justify-center gap-2 border-t border-[#e4d8c3] pt-6 text-sm">
           {reviewLangs.map((l) => (
             <a
               key={l}
               href={switchTo(l)}
               lang={l}
-              className={`rounded-full px-3 py-1.5 ${l === t.lang ? "bg-[#0e1222] text-white" : "text-[#545b70] ring-1 ring-[#e6e1d7]"}`}
+              className={`rounded-full px-3 py-1.5 ${l === t.lang ? "bg-[#1c1610] text-white" : "text-[#6b5f4e] ring-1 ring-[#e4d8c3]"}`}
               style={l !== "en" ? { fontFamily: "var(--font-deva), sans-serif" } : undefined}
             >
               {langNames[l]}

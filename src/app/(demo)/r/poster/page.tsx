@@ -21,7 +21,7 @@ export default async function PosterPage({ searchParams }: Props) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(q)) if (typeof v === "string") params.set(k, v);
   const target = new URL(`/r?${params.toString()}`, siteUrl).toString();
-  const qr = await QRCode.toString(target, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0e1222", light: "#0000" } });
+  const qr = await QRCode.toString(target, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#1c1610", light: "#0000" } });
   const deva = t.lang !== "en" ? "var(--font-deva), var(--font-inter), sans-serif" : undefined;
 
   return (
@@ -29,13 +29,13 @@ export default async function PosterPage({ searchParams }: Props) {
       <style>{`@page { size: A5 portrait; margin: 0 } @media print { html, body { background: #fff } }`}</style>
       <div className="flex flex-wrap items-center gap-3 print:hidden">
         <PrintButton />
-        <span className="text-sm text-[#545b70]">A5 size. Print in colour on thick paper, or laminate it.</span>
+        <span className="text-sm text-[#6b5f4e]">A5 size. Print in colour on thick paper, or laminate it.</span>
       </div>
 
       <section
         lang={t.lang}
         style={{ "--accent": t.color, fontFamily: deva } as React.CSSProperties}
-        className="relative flex h-[210mm] w-[148mm] flex-col overflow-hidden bg-white text-[#0e1222] shadow-2xl print:shadow-none"
+        className="relative flex h-[210mm] w-[148mm] flex-col overflow-hidden bg-white text-[#1c1610] shadow-2xl print:shadow-none"
       >
         <div className="bg-[var(--accent)] px-[12mm] pb-[10mm] pt-[12mm] text-white">
           <p className="font-display text-[15pt] font-semibold leading-tight">{t.name}</p>
@@ -62,7 +62,7 @@ export default async function PosterPage({ searchParams }: Props) {
           </ol>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#e6e1d7] px-[12mm] py-[5mm] text-[9pt] text-[#545b70]">
+        <div className="flex items-center justify-between border-t border-[#e4d8c3] px-[12mm] py-[5mm] text-[9pt] text-[#6b5f4e]">
           <span style={{ fontFamily: "var(--font-deva), var(--font-inter), sans-serif" }}>Thank you · धन्यवाद · धन्यवाद!</span>
           <span>Google</span>
         </div>

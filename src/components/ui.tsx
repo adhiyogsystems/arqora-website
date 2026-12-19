@@ -37,7 +37,7 @@ export function PageHero({ eyebrow, title, accent, intro }: { eyebrow: string; t
   return (
     <section data-theme="dark" className="relative overflow-hidden rounded-b-[2.5rem] bg-night pb-20 pt-36 text-white sm:rounded-b-[4rem] sm:pb-24 sm:pt-44">
       <div aria-hidden="true" className="orb pointer-events-none absolute -bottom-52 -left-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(240,160,75,0.18),transparent_65%)] [animation-delay:-9s]" />
-      <div aria-hidden="true" className="orb pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(140,155,255,0.28),transparent_65%)]" />
+      <div aria-hidden="true" className="orb pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(217,162,74,0.28),transparent_65%)]" />
       <Container className="relative">
         <Eyebrow light>{eyebrow}</Eyebrow>
         <h1 className="mt-6 max-w-4xl font-display text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.03em] [hyphens:auto] sm:text-6xl md:text-7xl">
@@ -95,7 +95,7 @@ export function CtaBand({ lang }: { lang: Lang }) {
     <section data-theme="dark" className="bg-white px-3 pb-3 pt-6 sm:px-6 sm:pb-6">
       <div className="relative overflow-hidden rounded-[2.5rem] bg-night py-20 text-white sm:rounded-[3.5rem] sm:py-28">
         <div aria-hidden="true" className="orb pointer-events-none absolute left-1/2 top-1/2 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,160,75,0.22),transparent_60%)]" />
-        <div aria-hidden="true" className="orb pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(140,155,255,0.25),transparent_65%)] [animation-delay:-6s]" />
+        <div aria-hidden="true" className="orb pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(217,162,74,0.25),transparent_65%)] [animation-delay:-6s]" />
         <Container className="relative text-center">
           <div data-reveal aria-hidden="true" className="flex justify-center -space-x-3">
             {ctaFaces.map((id) => (

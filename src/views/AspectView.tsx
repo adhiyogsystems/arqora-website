@@ -15,7 +15,7 @@ export const aspectMeta = (lang: Lang, slug: string) => {
   return a ? pageMetadata(lang, `/${a.slug}`, { absolute: `${a.seoTitle} | Arqora` }, a.seoDescription) : {};
 };
 
-const glows = ["bg-[radial-gradient(circle,rgba(140,155,255,0.3),transparent_62%)]", "bg-[radial-gradient(circle,rgba(240,160,75,0.24),transparent_62%)]", "bg-[radial-gradient(circle,rgba(201,167,255,0.28),transparent_62%)]"];
+const glows = ["bg-[radial-gradient(circle,rgba(217,162,74,0.3),transparent_62%)]", "bg-[radial-gradient(circle,rgba(240,160,75,0.24),transparent_62%)]", "bg-[radial-gradient(circle,rgba(230,201,142,0.28),transparent_62%)]"];
 
 export function AspectView({ lang, slug }: { lang: Lang; slug: string }) {
   const a = getAspect(lang, slug)!;

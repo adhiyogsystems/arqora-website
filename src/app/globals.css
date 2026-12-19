@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-night: #090c18;
-  --color-night-2: #121630;
-  --color-night-line: #23284a;
-  --color-mute: #a6adc4;
-  --color-ink: #0e1222;
-  --color-ink-soft: #545b70;
-  --color-line: #e6e1d7;
-  --color-paper: #ffffff;
-  --color-cream: #f6f0e6;
-  --color-mist: #f5f6fa;
-  --color-brand: #2f3fb8;
-  --color-brand-deep: #1b2563;
-  --color-iris: #8c9bff;
-  --color-saffron: #f0a04b;
-  --color-saffron-soft: #fdf1e4;
+  --color-night: #0a0806;
+  --color-night-2: #15100a;
+  --color-night-line: #2b2218;
+  --color-mute: #b9ad98;
+  --color-ink: #1c1610;
+  --color-ink-soft: #6b5f4e;
+  --color-line: #e0d2b9;
+  --color-white: #fbf5e9;
+  --color-paper: #f6eee0;
+  --color-cream: #f1e6d1;
+  --color-mist: #f4ebd9;
+  --color-brand: #8a5a14;
+  --color-brand-deep: #4a3010;
+  --color-iris: #e6c98e;
+  --color-saffron: #d4983a;
+  --color-saffron-soft: #f3e6cf;
   --font-sans: var(--font-inter);
   --font-display: var(--font-sora);
 }
@@ -36,7 +37,7 @@ body {
 
 /* Signature gradient text: iris to saffron. */
 .text-gradient {
-  background: linear-gradient(95deg, var(--color-iris) 0%, #c9a7ff 45%, var(--color-saffron) 100%);
+  background: linear-gradient(95deg, var(--color-iris) 0%, #d9a24a 45%, var(--color-saffron) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -44,7 +45,7 @@ body {
 
 /* The same idea for light backgrounds: deeper colours so it stays readable. */
 .text-gradient-dark {
-  background: linear-gradient(95deg, var(--color-brand) 0%, #8a4fd8 50%, #e07a1f 100%);
+  background: linear-gradient(95deg, var(--color-brand) 0%, #b9822f 50%, #7a4a0e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -146,8 +147,8 @@ details > summary::-webkit-details-marker {
 /* Moving aurora behind dark sections. */
 .aurora {
   background:
-    radial-gradient(40% 50% at 20% 30%, rgba(140, 155, 255, 0.28), transparent 70%),
-    radial-gradient(35% 45% at 80% 20%, rgba(201, 167, 255, 0.2), transparent 70%),
+    radial-gradient(40% 50% at 20% 30%, rgba(217, 162, 74, 0.28), transparent 70%),
+    radial-gradient(35% 45% at 80% 20%, rgba(230, 201, 142, 0.2), transparent 70%),
     radial-gradient(40% 50% at 60% 90%, rgba(240, 160, 75, 0.18), transparent 70%);
   background-size: 140% 140%;
   animation: aurora 22s ease-in-out infinite alternate;
@@ -203,7 +204,7 @@ details > summary::-webkit-details-marker {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(520px circle at var(--sx) var(--sy), rgba(140, 155, 255, 0.14), transparent 60%);
+  background: radial-gradient(520px circle at var(--sx) var(--sy), rgba(217, 162, 74, 0.14), transparent 60%);
 }
 
 /* Slowly rotating rings of the orbit diagram. Each icon counter-rotates at the same speed, so it stays upright. */
@@ -295,7 +296,7 @@ html:not(.js) .draw,
   }
   8%,
   30% {
-    background-color: rgba(140, 155, 255, 0.18);
+    background-color: rgba(217, 162, 74, 0.18);
   }
 }
 

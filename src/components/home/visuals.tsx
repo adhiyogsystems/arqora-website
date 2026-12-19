@@ -88,7 +88,7 @@ export function HospitalMock({ t }: { t: HospitalMockText }) {
                 ))}
               </div>
               <svg viewBox="0 0 100 20" preserveAspectRatio="none" className="mt-2 h-5 w-full" aria-hidden="true">
-                <path pathLength="1" className="draw" d="M0 16 C 15 14, 20 6, 35 9 S 60 14, 72 6 S 90 2, 100 3" fill="none" stroke="#f0a04b" strokeWidth="1.5" strokeLinecap="round" />
+                <path pathLength="1" className="draw" d="M0 16 C 15 14, 20 6, 35 9 S 60 14, 72 6 S 90 2, 100 3" fill="none" stroke="#d9a24a" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </div>
           </div>
@@ -124,7 +124,7 @@ export function HospitalMock({ t }: { t: HospitalMockText }) {
 export function OrbitDiagram({ labels }: { labels: { build: string; ai: string; grow: string; advise: string } }) {
   const ring1 = [
     { Icon: Code2, label: labels.build, angle: 0, tone: "bg-iris/20 text-iris" },
-    { Icon: Bot, label: labels.ai, angle: 120, tone: "bg-[#c9a7ff]/20 text-[#d9bfff]" },
+    { Icon: Bot, label: labels.ai, angle: 120, tone: "bg-[#d9a24a]/20 text-[#d9bfff]" },
     { Icon: MapPin, label: labels.grow, angle: 240, tone: "bg-saffron/20 text-saffron" },
   ];
   const ring2 = [
@@ -136,7 +136,7 @@ export function OrbitDiagram({ labels }: { labels: { build: string; ai: string; 
     <div className="relative mx-auto aspect-square w-full max-w-[34rem] [container-type:inline-size]" aria-hidden="true">
       <div className="absolute inset-[6%] rounded-full border border-white/10" />
       <div className="absolute inset-[24%] rounded-full border border-white/10" />
-      <div className="absolute inset-[40%] rounded-full bg-[radial-gradient(circle,rgba(140,155,255,0.35),transparent_70%)] blur-xl" />
+      <div className="absolute inset-[40%] rounded-full bg-[radial-gradient(circle,rgba(217,162,74,0.35),transparent_70%)] blur-xl" />
 
       <div className="orbit-b absolute inset-[6%]">
         {ring2.map(({ Icon, angle }) => (
@@ -165,7 +165,7 @@ export function OrbitDiagram({ labels }: { labels: { build: string; ai: string; 
         ))}
       </div>
 
-      <div className="absolute inset-[38%] flex items-center justify-center rounded-full border border-white/20 bg-night/70 shadow-[0_0_80px_rgba(140,155,255,0.45)] backdrop-blur">
+      <div className="absolute inset-[38%] flex items-center justify-center rounded-full border border-white/20 bg-night/70 shadow-[0_0_80px_rgba(217,162,74,0.45)] backdrop-blur">
         <Logo size={56} />
       </div>
       <span className="absolute left-[8%] top-[18%] flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-xl">

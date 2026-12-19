@@ -88,8 +88,8 @@ export function Logo3D({ className = "" }: { className?: string }) {
         const grad = gx.createRadialGradient(128, 128, 0, 128, 128, 128);
         grad.addColorStop(0, "rgba(255,196,120,0.95)");
         grad.addColorStop(0.3, "rgba(240,160,75,0.42)");
-        grad.addColorStop(0.65, "rgba(140,155,255,0.12)");
-        grad.addColorStop(1, "rgba(140,155,255,0)");
+        grad.addColorStop(0.65, "rgba(217,162,74,0.12)");
+        grad.addColorStop(1, "rgba(217,162,74,0)");
         gx.fillStyle = grad;
         gx.fillRect(0, 0, 256, 256);
         const glowTex = new THREE.CanvasTexture(glow);

@@ -127,7 +127,7 @@ export async function PricingView() {
               >
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="font-display text-2xl font-semibold">{p.name}</h2>
-                  {p.featured && <span className="rounded-full bg-[#f0a04b] px-3 py-1 text-xs font-bold uppercase text-night">start here</span>}
+                  {p.featured && <span className="rounded-full bg-[#d9a24a] px-3 py-1 text-xs font-bold uppercase text-night">start here</span>}
                   {p.early && <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-ink-soft">early access</span>}
                 </div>
                 <p className={`mt-2 ${p.featured ? "text-mute" : "text-ink-soft"}`}>{p.pitch}</p>
@@ -138,7 +138,7 @@ export async function PricingView() {
                 <ul className="mt-7 flex-1 space-y-3">
                   {p.items.map((x) => (
                     <li key={x} className="flex gap-3">
-                      <Check size={18} className={`mt-0.5 shrink-0 ${p.featured ? "text-[#f0a04b]" : "text-brand"}`} /> {x}
+                      <Check size={18} className={`mt-0.5 shrink-0 ${p.featured ? "text-[#d9a24a]" : "text-brand"}`} /> {x}
                     </li>
                   ))}
                 </ul>

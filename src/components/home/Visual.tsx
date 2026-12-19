@@ -168,8 +168,8 @@ export function Visual({ kind, lang, className = "" }: { kind: VisualKind; lang:
         </div>
         <div data-reveal className="mt-4 h-[52%] rounded-xl bg-white/[0.04] p-3">
           <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
-            <path pathLength="1" className="draw" d="M0 36 C 12 34, 18 28, 30 26 S 52 22, 62 14 S 86 6, 100 3" fill="none" stroke="#f0a04b" strokeWidth="1.8" strokeLinecap="round" />
-            <path pathLength="1" className="draw" d="M0 38 C 20 37, 40 36, 60 33 S 85 30, 100 28" fill="none" stroke="#8c9bff" strokeWidth="1.2" strokeLinecap="round" opacity=".6" />
+            <path pathLength="1" className="draw" d="M0 36 C 12 34, 18 28, 30 26 S 52 22, 62 14 S 86 6, 100 3" fill="none" stroke="#d9a24a" strokeWidth="1.8" strokeLinecap="round" />
+            <path pathLength="1" className="draw" d="M0 38 C 20 37, 40 36, 60 33 S 85 30, 100 28" fill="none" stroke="#e6c98e" strokeWidth="1.2" strokeLinecap="round" opacity=".6" />
           </svg>
         </div>
       </div>
@@ -226,7 +226,7 @@ export function Visual({ kind, lang, className = "" }: { kind: VisualKind; lang:
           <span className="font-display text-xl font-semibold tracking-tight">arqora</span>
         </div>
         <div className="space-y-3">
-          <div className="flex gap-2">{["#3b4bd8", "#151b4d", "#8c9bff", "#f0a04b"].map((c) => <span key={c} style={{ background: c }} className="h-9 w-9 rounded-full ring-2 ring-white/20" />)}</div>
+          <div className="flex gap-2">{["#3b4bd8", "#151b4d", "#e6c98e", "#d9a24a"].map((c) => <span key={c} style={{ background: c }} className="h-9 w-9 rounded-full ring-2 ring-white/20" />)}</div>
           <p className="font-display text-4xl font-semibold leading-none">Aa</p>
           <span className={`block h-2 w-24 ${bar}`} /><span className={`block h-2 w-16 ${bar}`} />
         </div>

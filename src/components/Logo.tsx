@@ -16,8 +16,8 @@ export function Logo({ size = 30 }: { size?: number }) {
           <stop offset="1" stopColor="#f6cf8a" />
         </linearGradient>
         <radialGradient id="arqora-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#f0a04b" stopOpacity=".42" />
-          <stop offset="1" stopColor="#f0a04b" stopOpacity="0" />
+          <stop offset="0" stopColor="#d9a24a" stopOpacity=".42" />
+          <stop offset="1" stopColor="#d9a24a" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill="url(#arqora-tile)" />
