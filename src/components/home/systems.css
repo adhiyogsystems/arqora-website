@@ -144,3 +144,25 @@
   html.js .sy-stage:not(.sy-in) .sy-copy > *,
   html.js .sy-stage:not(.sy-in) .sy-card { opacity: 1 !important; }
 }
+
+/* Real 3D cube (CSS transforms only) */
+.sy-viz { container-type: inline-size; }
+.sy-cube3d { position: absolute; z-index: 2; left: 50%; top: 49.6%; width: 0; height: 0; pointer-events: none; filter: drop-shadow(0 0 1.6cqw rgba(255, 190, 100, .85)) drop-shadow(0 0 4.5cqw rgba(240, 150, 50, .55)); transition: opacity .5s ease; }
+.sy-cube3d-view { perspective: 70cqw; }
+.sy-cube3d-rot { --s: 11.5cqw; --h: calc(var(--s) / 2); position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s); transform-style: preserve-3d; transform: rotateX(-26deg) rotateY(38deg); }
+.sy-cf { position: absolute; inset: 0; border: max(1.5px, .2cqw) solid rgba(255, 240, 200, .95); background: linear-gradient(145deg, rgba(255, 226, 160, .34), rgba(232, 150, 55, .2)); box-shadow: inset 0 0 3cqw rgba(255, 190, 100, .6); }
+.sy-cf-front { transform: translateZ(var(--h)); }
+.sy-cf-back { transform: rotateY(180deg) translateZ(var(--h)); background: linear-gradient(145deg, rgba(210, 130, 45, .4), rgba(120, 60, 15, .25)); }
+.sy-cf-right { transform: rotateY(90deg) translateZ(var(--h)); background: linear-gradient(145deg, rgba(255, 205, 130, .42), rgba(190, 105, 30, .3)); }
+.sy-cf-left { transform: rotateY(-90deg) translateZ(var(--h)); background: linear-gradient(145deg, rgba(240, 170, 70, .4), rgba(110, 55, 14, .3)); }
+.sy-cf-top { transform: rotateX(90deg) translateZ(var(--h)); background: linear-gradient(145deg, rgba(255, 248, 225, .75), rgba(255, 215, 140, .4)); }
+.sy-cf-bottom { transform: rotateX(-90deg) translateZ(var(--h)); background: rgba(150, 80, 20, .35); }
+.sy-cube3d-core { position: absolute; left: 50%; top: 50%; width: 6.4cqw; height: 6.4cqw; margin: -3.2cqw 0 0 -3.2cqw; border-radius: 50%; background: radial-gradient(circle, #fffaf0 0%, #ffe3a6 38%, rgba(246, 168, 77, .6) 62%, transparent 72%); box-shadow: 0 0 4.5cqw 1.8cqw rgba(255, 200, 120, .9); }
+.sy-stage[data-focus]:not([data-focus="intel"]) .sy-cube3d { opacity: .3; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .sy-stage:not(.sy-in) .sy-cube3d { opacity: 0; }
+  .sy-in .sy-cube3d-rot { animation: sy-cube-spin 16s linear infinite; }
+  .sy-in .sy-cube3d-core { animation: sy-core-glow 3.5s ease-in-out infinite alternate; }
+}
+@keyframes sy-cube-spin { from { transform: rotateX(-26deg) rotateY(0deg); } to { transform: rotateX(-26deg) rotateY(360deg); } }
+@keyframes sy-core-glow { from { opacity: .75; } to { opacity: 1; } }

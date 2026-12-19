@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { SystemVisual } from "@/components/home/SystemArt";
+import { Cube3D, SystemVisual } from "@/components/home/SystemArt";
 import { SystemsStage, type Module } from "@/components/home/SystemsStage";
 import "./systems.css";
 import type { Lang } from "@/i18n/config";
@@ -65,7 +65,7 @@ export function Philosophy({ lang }: { lang: Lang }) {
   return (
     <section id="philosophy" data-theme="dark" aria-labelledby="philosophy-title" className={`panel sy-section`}>
       <div className="sy-wrap">
-        <SystemsStage copy={left} visual={<SystemVisual />} modules={modules} />
+        <SystemsStage copy={left} visual={<><SystemVisual /><Cube3D /></>} modules={modules} />
       </div>
     </section>
   );

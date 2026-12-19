@@ -198,37 +198,6 @@ export function SystemVisual() {
         <circle cx="400" cy="295" r="235" fill="url(#sy-visual-core)" opacity=".55" filter="url(#sy-visual-soft)" />
         <circle cx="400" cy="295" r="165" fill="url(#sy-visual-core)" opacity="1" />
         <circle cx="400" cy="295" r="100" fill="url(#sy-visual-core)" opacity=".6" filter="url(#sy-visual-soft)" />
-        <g className="sy-core-frame" filter="url(#sy-visual-glow)">
-          {/* A true isometric glass cube: top, left and right faces are individually lit. */}
-          {/* back faces seen through the glass give real depth */}
-          <path d="M400 207L474 249L474 335L400 293L326 335L326 249Z" fill="#8a4a14" fillOpacity=".45" />
-          <path d="M326 335L400 293L474 335M400 293V207" fill="none" stroke="#ffe4b2" strokeOpacity=".5" strokeWidth="1.1" strokeDasharray="3 3" />
-          {/* inner glowing cube */}
-          <path d="M400 250L437 271L437 313L400 335L363 313L363 271Z" fill="#fff3d0" fillOpacity=".55" stroke="#fffaf0" strokeWidth="1.4" />
-          <path d="M400 250V292M363 271L400 292L437 271M400 292V335" fill="none" stroke="#fff8e8" strokeOpacity=".9" strokeWidth="1.1" />
-          {/* shaded front faces: top is lit, left mid, right in warm shade */}
-          <path className="sy-cube-top" d="M400 207L474 249L400 292L326 249Z" fill="url(#sy-cube-f-top)" stroke="#fff6e0" strokeWidth="2" />
-          <path className="sy-cube-left" d="M326 249L400 292V378L326 335Z" fill="url(#sy-cube-f-left)" stroke="#f7c77e" strokeWidth="1.8" />
-          <path className="sy-cube-right" d="M474 249L400 292V378L474 335Z" fill="url(#sy-cube-f-right)" stroke="#ffe4b2" strokeWidth="1.8" />
-          <path d="M400 207V292M326 249L400 292L474 249M400 292V378" fill="none" stroke="#fffaf0" strokeOpacity=".95" strokeWidth="1.8" />
-          <path d="M340 257L400 292L460 257M340 326L400 361L460 326" fill="none" stroke="#ffe5b8" strokeOpacity=".4" strokeWidth="1" />
-          {/* specular highlights */}
-          <path d="M404 214L462 247L440 247L400 224Z" fill="#fff" fillOpacity=".5" />
-          <path d="M331 256L331 300L338 304L338 260Z" fill="#fff" fillOpacity=".28" />
-          {/* Internal circuit traces and luminous processor */}
-          <g className="sy-cube-circuit" fill="none" stroke="#fff0cf" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M400 238V257M365 260L383 270M435 260L417 270M365 315L383 305M435 315L417 305M400 324V344" />
-            <path d="M350 274L370 286V309L350 321M450 274L430 286V309L450 321" strokeOpacity=".8" />
-            <path d="M375 281L400 266L425 281V310L400 325L375 310Z" stroke="#fff8e8" strokeWidth="1.5" />
-            <path d="M385 287L400 278L415 287V304L400 313L385 304Z" stroke="#ffd18a" />
-            <circle cx="400" cy="296" r="8" fill="#fff8e8" stroke="none" />
-            <circle cx="400" cy="296" r="21" stroke="#fff0cf" strokeOpacity=".75" />
-            <circle cx="400" cy="238" r="2.5" fill="#fff8e8" stroke="none" />
-            <circle cx="350" cy="274" r="2.5" fill="#fff8e8" stroke="none" />
-            <circle cx="450" cy="274" r="2.5" fill="#fff8e8" stroke="none" />
-          </g>
-          <path d="M400 207L474 249L474 335L400 378L326 335L326 249Z" fill="none" stroke="#fff0cf" strokeOpacity=".8" strokeWidth="1.7" />
-        </g>
         <g className="sy-core-circuit" fill="none" stroke="#ffe2ac" strokeWidth="1.2" strokeOpacity=".8">
           <path d="M326 270H304V286H289M474 270H496V286H511M326 310H304V326H289M474 310H496V326H511" />
           <path d="M378 228V211H366V197M422 228V211H434V197M378 350V367H366V381M422 350V367H434V381" />
@@ -341,5 +310,20 @@ export function ModuleArt({ kind }: { kind: ModuleKind }) {
         </g>
       )}
     </svg>
+  );
+}
+
+/** A real 3D glass cube: six CSS-transformed faces spun on the GPU. No JavaScript and no WebGL. */
+export function Cube3D() {
+  const faces = ["front", "back", "right", "left", "top", "bottom"];
+  return (
+    <div className="sy-cube3d" aria-hidden="true">
+      <div className="sy-cube3d-view">
+        <div className="sy-cube3d-rot">
+          {faces.map((f) => <i key={f} className={`sy-cf sy-cf-${f}`} />)}
+          <b className="sy-cube3d-core" />
+        </div>
+      </div>
+    </div>
   );
 }
