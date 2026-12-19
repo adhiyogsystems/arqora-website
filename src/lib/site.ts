@@ -76,7 +76,7 @@ export const legal = {
   taxId: "",
   /** Shown before the Kiel address, e.g. "c/o Friend's Company GmbH". */
   careOf: "",
-  updated: { en: "November 2026", de: "November 2026" } as Record<Lang, string>,
+  updated: { en: "December 2026", de: "Dezember 2026" } as Record<Lang, string>,
 };
 
 export type Office = {

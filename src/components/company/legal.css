@@ -1,0 +1,34 @@
+/* Legal pages and 404. Builds on aspect.css (ap-); additions use lg-. */
+.lg-hero { min-height: auto; }
+.lg-hero .ap-wrap { padding-top: 9rem; padding-bottom: 3.5rem; }
+.lg-hero .ap-h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+.lg-body { background: #060504; }
+.lg-body .ap-wrap { padding-top: 1rem; }
+.lg-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 1000px) { .lg-grid { grid-template-columns: 15rem 1fr; gap: 4rem; align-items: start; } }
+.lg-toc { position: sticky; top: 7rem; display: none; }
+@media (min-width: 1000px) { .lg-toc { display: block; } }
+.lg-toc p { margin: 0 0 .9rem; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #f0c27a; }
+.lg-toc ol { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.lg-toc a { font-size: 13.5px; color: rgba(246, 239, 226, .65); text-decoration: none; transition: color .25s; }
+.lg-toc a:hover { color: #f3c06e; }
+.lg-article { display: grid; gap: 1rem; max-width: 46rem; }
+.lg-sec { padding: 1.7rem 1.6rem; border-radius: 1.3rem; border: 1px solid rgba(240, 194, 122, .2); background: rgba(255, 240, 210, .025); scroll-margin-top: 7rem; }
+.lg-sec h2 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; color: #fbf4e6; }
+.lg-text { margin-top: .9rem; display: grid; gap: .8rem; font-size: 15px; line-height: 1.75; color: rgba(246, 239, 226, .74); }
+.lg-text p { margin: 0; }
+.lg-text a { color: #f3c06e; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.lg-text strong, .lg-text .text-ink { color: #fbf4e6; }
+.lg-updated { margin: .6rem 0 0; font-size: 13px; color: rgba(246, 239, 226, .5); }
+
+/* 404 */
+.lg-404 { min-height: 100svh; display: flex; align-items: center; text-align: center; }
+.lg-404 .ap-wrap { padding-top: 8rem; padding-bottom: 5rem; }
+.lg-404 .ap-emblem { width: min(16rem, 60vw); margin-bottom: 1.5rem; }
+.lg-404 .ap-emblem text { font-family: var(--font-display); }
+.lg-404 .ap-h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
+.lg-404 .ap-intro { margin-inline: auto; }
+.lg-404 .ap-ctas { justify-content: center; }
+.lg-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 2.2rem 0 0; padding: 0; list-style: none; }
+.lg-links a { display: inline-block; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(240, 194, 122, .25); font-size: 13.5px; color: rgba(251, 244, 230, .82); text-decoration: none; transition: border-color .3s, color .3s; }
+.lg-links a:hover { border-color: #f3c06e; color: #fff; }

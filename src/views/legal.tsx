@@ -1,35 +1,53 @@
-import { Container, PageHero } from "@/components/ui";
+import "@/components/aspect/aspect.css";
+import "@/components/company/legal.css";
+import Link from "next/link";
+
 import type { Lang } from "@/i18n/config";
-import { pageMetadata } from "@/i18n/config";
+import { localePath, pageMetadata } from "@/i18n/config";
 import { germanOffice, legal, site, telHref } from "@/lib/site";
 
 /*
  * Drafts for the Impressum and privacy policy. They describe how this site
  * actually works (Vercel hosting, self-hosted fonts, no cookies or analytics,
- * contact by WhatsApp or email). Have them checked by someone qualified in
+ * enquiry form sent by email through Resend, WhatsApp or email fallback). Have them checked by someone qualified in
  * German law before relying on them, and update them if the site changes.
  */
 
 type Section = { h: string; body: React.ReactNode };
 
-function LegalPage({ eyebrow, title, intro, sections, updated }: { eyebrow: string; title: string; intro: string; sections: Section[]; updated: string }) {
+function LegalPage({ eyebrow, title, intro, sections, updated, lang }: { eyebrow: string; title: string; intro: string; sections: Section[]; updated: string; lang: Lang }) {
+  const id = (h: string) => h.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return (
     <>
-      <PageHero eyebrow={eyebrow} title={title} intro={intro} />
-      <section data-theme="light" className="bg-white py-20 sm:py-28">
-        <Container>
-          <div className="max-w-3xl space-y-12">
+      <section data-theme="dark" className="ap-dark ap-hero lg-hero" aria-labelledby="lg-title">
+        <div className="ap-wrap">
+          <nav aria-label="Breadcrumb">
+            <ol className="ap-crumbs">
+              <li><Link href={localePath(lang, "/")}>{lang === "de" ? "Startseite" : "Home"}</Link></li>
+              <li aria-current="page">{title}</li>
+            </ol>
+          </nav>
+          <p className="ap-eyebrow">{eyebrow}</p>
+          <h1 id="lg-title" className="ap-h1"><span>{title}</span></h1>
+          <p className="ap-intro">{intro}</p>
+          <p className="lg-updated">{updated}</p>
+        </div>
+      </section>
+      <section data-theme="dark" className="ap-dark lg-body">
+        <div className="ap-wrap lg-grid">
+          <nav className="lg-toc" aria-label={lang === "de" ? "Inhalt" : "Contents"}>
+            <p>{lang === "de" ? "Inhalt" : "Contents"}</p>
+            <ol>{sections.map((s) => <li key={s.h}><a href={`#${id(s.h)}`}>{s.h}</a></li>)}</ol>
+          </nav>
+          <div className="lg-article">
             {sections.map((s) => (
-              <div key={s.h}>
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.02em]">{s.h}</h2>
-                <div className="mt-4 space-y-3 leading-relaxed text-ink-soft [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_strong]:text-ink">
-                  {s.body}
-                </div>
-              </div>
+              <section key={s.h} id={id(s.h)} className="lg-sec">
+                <h2>{s.h}</h2>
+                <div className="lg-text">{s.body}</div>
+              </section>
             ))}
-            <p className="border-t border-ink/10 pt-6 text-sm text-ink-soft">{updated}</p>
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );
@@ -156,8 +174,9 @@ export function ImpressumView({ lang }: { lang: Lang }) {
 
   return (
     <LegalPage
-      eyebrow={de ? "rechtliches" : "legal"}
-      title={de ? "impressum" : "legal notice"}
+      lang={lang}
+      eyebrow={de ? "Rechtliches" : "Legal"}
+      title={de ? "Impressum" : "Legal notice"}
       intro={de ? "Angaben zum Anbieter dieser Website." : "Information about the provider of this website (Impressum)."}
       sections={sections}
       updated={`${de ? "Stand" : "Last updated"}: ${legal.updated[lang]}`}
@@ -219,10 +238,16 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 beantworten (Art. 6 Abs. 1 lit. b DSGVO bei Vertragsanbahnung, sonst lit. f).
               </p>
               <p>
-                Unser Kontaktformular speichert keine Daten auf unserem Server. Es öffnet WhatsApp oder Ihr E-Mail-Programm mit Ihrer
-                vorbereiteten Nachricht. Wenn Sie WhatsApp nutzen, gelten zusätzlich die Datenschutzbestimmungen von WhatsApp Ireland
-                Limited (Meta). Wir löschen Ihre Daten, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen
-                Aufbewahrungspflichten bestehen.
+                Wenn Sie unser Kontaktformular absenden, werden Ihre Angaben (Name, Unternehmen, E-Mail-Adresse oder Telefonnummer,
+                Interesse, Budget und Nachricht) per E-Mail an uns übermittelt. Für den Versand nutzen wir den E-Mail-Dienst Resend
+                (Resend, Inc., USA), der die Nachricht in unserem Auftrag zustellt. Die Daten werden nicht in einer Datenbank auf unserem
+                Server gespeichert. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln. Zum Schutz vor
+                Missbrauch wird Ihre IP-Adresse kurzzeitig im Arbeitsspeicher verarbeitet, um zu häufige Anfragen zu begrenzen.
+              </p>
+              <p>
+                Ist der Versand nicht möglich, öffnet das Formular WhatsApp oder Ihr E-Mail-Programm mit Ihrer vorbereiteten Nachricht. Wenn
+                Sie WhatsApp nutzen, gelten zusätzlich die Datenschutzbestimmungen von WhatsApp Ireland Limited (Meta). Wir löschen Ihre
+                Daten, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.
               </p>
             </>
           ),
@@ -289,9 +314,15 @@ export function PrivacyView({ lang }: { lang: Lang }) {
                 enquiry (Art. 6(1)(b) GDPR for pre-contract enquiries, otherwise Art. 6(1)(f)).
               </p>
               <p>
-                Our contact form does not store anything on our server. It opens WhatsApp or your email app with your message ready to
-                send. If you use WhatsApp, the privacy policy of WhatsApp Ireland Limited (Meta) also applies. We delete your data once it
-                is no longer needed and no legal retention period applies.
+                When you send our contact form, your details (name, business, email address or phone number, interest, budget and message)
+                are sent to us by email. We use the email service Resend (Resend, Inc., USA), which delivers the message on our behalf. The
+                data is not stored in a database on our server. Transfers to the USA are based on the EU standard contractual clauses. To
+                prevent misuse, your IP address is briefly held in memory to limit repeated submissions.
+              </p>
+              <p>
+                If sending is not possible, the form opens WhatsApp or your email app with your message ready to send. If you use WhatsApp,
+                the privacy policy of WhatsApp Ireland Limited (Meta) also applies. We delete your data once it is no longer needed and no
+                legal retention period applies.
               </p>
             </>
           ),
@@ -315,8 +346,9 @@ export function PrivacyView({ lang }: { lang: Lang }) {
 
   return (
     <LegalPage
-      eyebrow={de ? "rechtliches" : "legal"}
-      title={de ? "datenschutz" : "privacy policy"}
+      lang={lang}
+      eyebrow={de ? "Rechtliches" : "Legal"}
+      title={de ? "Datenschutz" : "Privacy policy"}
       intro={de ? "Wie wir mit Ihren Daten umgehen: so wenig wie möglich." : "How we handle your data: as little as possible."}
       sections={sections}
       updated={`${de ? "Stand" : "Last updated"}: ${legal.updated[lang]}`}
