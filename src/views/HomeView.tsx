@@ -9,6 +9,7 @@ import { ArchHero } from "@/components/home/ArchHero";
 import { Capabilities, capabilitiesLabel } from "@/components/home/Capabilities";
 import { Journey, journeyLabel } from "@/components/home/Journey";
 import { Why, whyLabel } from "@/components/home/Why";
+import { Process, processLabel } from "@/components/home/Process";
 import { Philosophy, philosophyLabel } from "@/components/home/Philosophy";
 import { PanelNav } from "@/components/home/PanelUI";
 import { HospitalMock } from "@/components/home/visuals";
@@ -26,7 +27,7 @@ import { dict } from "@/i18n/dict";
 import { deLabels } from "@/views/TemplatesView";
 
 /** Order of business types in the demo switcher: the most common first. */
-const panelIds = ["p-home", "philosophy", "capabilities", "journey", "why", "p-build", "p-ai", "p-grow", "p-hospital", "p-advise"];
+const panelIds = ["p-home", "philosophy", "capabilities", "journey", "why", "process", "p-build", "p-ai", "p-grow", "p-hospital", "p-advise"];
 const marketingIcons = [Search, Megaphone, Share2, Globe2, Camera, Star, Palette, MapPin];
 
 const glows = {
@@ -84,7 +85,7 @@ export function HomeView({ lang }: { lang: Lang }) {
     <>
       <ScrollProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <PanelNav ids={panelIds} labels={[pn.nav[0], philosophyLabel[lang], capabilitiesLabel[lang], journeyLabel[lang], whyLabel[lang], ...pn.nav.slice(1)]} scrollLabel={pn.scroll} />
+      <PanelNav ids={panelIds} labels={[pn.nav[0], philosophyLabel[lang], capabilitiesLabel[lang], journeyLabel[lang], whyLabel[lang], processLabel[lang], ...pn.nav.slice(1)]} scrollLabel={pn.scroll} />
 
       {/* 1 · Hero: three golden arches, pure SVG + CSS, copy inside the innermost arch */}
       <ArchHero lang={lang} />
@@ -100,6 +101,9 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       {/* 5 · Why ArqoraTech: diagonal split, trust lattice */}
       <Why lang={lang} />
+
+      {/* 6 · The Arqora method: a blueprint path that prints itself */}
+      <Process lang={lang} />
 
       {/* 2 · Build */}
       <Panel id="p-build" glow="iris" eyebrow={h.pillars.items[0].tag} title={h.pillars.items[0].title} text={h.pillars.items[0].text} cta={pn.build.cta} href={service("crm-software")}>

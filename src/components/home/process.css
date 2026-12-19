@@ -1,0 +1,123 @@
+/* Section 06: The Arqora method. A blueprint path; each stage prints in one after another. All selectors use pr-. */
+.pr-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f6efe2;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 38%, rgba(200, 130, 50, .14), transparent 70%),
+    linear-gradient(rgba(240, 194, 122, .045) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(240, 194, 122, .045) 1px, transparent 1px) 0 0 / 32px 32px,
+    #080605;
+}
+.pr-section::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(240, 194, 122, .55), transparent); }
+.pr-section::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 55%, #080605 100%); pointer-events: none; }
+.pr-wrap { position: relative; z-index: 1; width: 100%; max-width: 86rem; margin: 0 auto; padding: 6rem 1.1rem 3.5rem; }
+@media (min-width: 640px) { .pr-wrap { padding-inline: 2rem; } }
+
+.pr-head { text-align: center; }
+.pr-eyebrow { display: inline-flex; align-items: center; gap: .8em; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .26em; color: #f0c27a; }
+.pr-eyebrow::before, .pr-eyebrow i { content: ""; display: block; width: 2.6em; height: 1px; background: linear-gradient(90deg, transparent, #f0c27a); }
+.pr-eyebrow i { background: linear-gradient(90deg, #f0c27a, transparent); }
+.pr-title { margin: 1rem 0 0; font-family: var(--font-display); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; font-size: clamp(2.3rem, 4.9vw, 4.1rem); color: #fbf4e6; }
+.pr-title span { display: block; }
+.pr-title em { font-style: normal; background: linear-gradient(100deg, #fff0cc 0%, #f2c174 45%, #d48d3a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pr-lead { margin: 1rem auto 0; max-width: 36rem; font-size: clamp(14.5px, 1.2vw, 16.5px); line-height: 1.65; color: rgba(246, 239, 226, .72); }
+
+/* ---------- Stage ---------- */
+.pr-stage { --t: 0s; position: relative; margin-top: 2rem; }
+.pr-path { display: none; width: 100%; height: auto; overflow: visible; }
+.pr-leadin { fill: none; stroke: rgba(240, 194, 122, .25); stroke-width: 1.2; stroke-dasharray: 3 6; }
+.pr-track { fill: none; stroke: rgba(240, 194, 122, .16); stroke-width: 1.4; stroke-dasharray: 4 6; }
+.pr-trace { fill: none; stroke: #f3c06e; stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(255, 200, 120, .8)); }
+.pr-halo { fill: rgba(240, 170, 70, .0); }
+.pr-ring { fill: #0b0805; stroke: rgba(240, 194, 122, .5); stroke-width: 1.4; }
+.pr-core { fill: rgba(240, 194, 122, .5); }
+.pr-nlabel { fill: rgba(240, 194, 122, .7); font-family: var(--font-display); font-size: 15px; font-weight: 500; text-anchor: middle; letter-spacing: .08em; }
+.pr-pen { fill: #fff4dc; filter: drop-shadow(0 0 6px #ffd28a) drop-shadow(0 0 16px rgba(240, 160, 60, .9)); offset-rotate: 0deg; opacity: 0; }
+
+.pr-steps { position: relative; display: grid; gap: 1rem; margin: 0; padding: 0 0 0 1.6rem; list-style: none; }
+.pr-steps::before { content: ""; position: absolute; left: .45rem; top: .6rem; bottom: .6rem; width: 1px; background: linear-gradient(180deg, #f3c06e, rgba(240, 194, 122, .2)); box-shadow: 0 0 8px rgba(240, 180, 90, .5); }
+.pr-step { position: relative; }
+.pr-step::before { content: ""; position: absolute; left: -1.43rem; top: 1.25rem; width: .7rem; height: .7rem; transform: rotate(45deg); border: 1px solid #f3c06e; background: #0b0805; box-shadow: 0 0 10px rgba(240, 180, 90, .6); }
+.pr-card { position: relative; height: 100%; padding: 1.1rem 1.1rem 1.2rem; border-radius: 1.1rem; border: 1px solid rgba(240, 194, 122, .3); background: linear-gradient(170deg, rgba(255, 228, 175, .07), rgba(10, 7, 4, .85) 50%), rgba(10, 7, 4, .7); box-shadow: inset 0 1px 0 rgba(255, 235, 200, .1), 0 20px 40px -26px rgba(0, 0, 0, .8); transition: border-color .4s ease, box-shadow .4s ease, transform .4s cubic-bezier(.22,.8,.2,1); }
+.pr-step:hover .pr-card { border-color: rgba(255, 220, 160, .75); box-shadow: 0 0 30px rgba(240, 170, 70, .2), inset 0 1px 0 rgba(255, 235, 200, .16); transform: translateY(-3px); }
+.pr-top { display: flex; align-items: center; justify-content: space-between; }
+.pr-num { font-family: var(--font-display); font-size: 1rem; font-weight: 500; letter-spacing: .08em; color: rgba(240, 194, 122, .75); }
+.pr-art { width: 2.6rem; height: 2.6rem; color: #f3c06e; filter: drop-shadow(0 0 6px rgba(240, 180, 90, .55)); }
+.pr-name { position: relative; width: fit-content; margin: .55rem 0 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; letter-spacing: -.025em; color: #fbf4e6; }
+.pr-name span { display: inline-block; position: relative; }
+.pr-tag { margin: .2rem 0 0; font-size: 13px; font-weight: 600; color: #f0c27a; }
+.pr-text { margin: .55rem 0 0; font-size: 13.5px; line-height: 1.55; color: rgba(246, 239, 226, .74); }
+.pr-getsLabel { margin: .9rem 0 0; padding-top: .8rem; border-top: 1px solid rgba(240, 194, 122, .18); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(240, 194, 122, .7); }
+.pr-gets { display: grid; gap: .35rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.pr-gets li { position: relative; padding-left: .95rem; font-size: 12.5px; color: rgba(251, 244, 230, .88); }
+.pr-gets li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; transform: rotate(45deg); background: #f0c27a; box-shadow: 0 0 6px rgba(240, 180, 90, .8); }
+
+.pr-replay { display: none; align-items: center; gap: .45em; margin: 1.4rem auto 0; padding: .45em 1em; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: rgba(240, 194, 122, .85); border: 1px solid rgba(240, 194, 122, .35); background: transparent; cursor: pointer; transition: color .3s ease, border-color .3s ease, background .3s ease; }
+.pr-replay:hover { color: #ffe7b5; border-color: rgba(255, 220, 160, .8); background: rgba(240, 180, 90, .08); }
+.pr-replay:focus-visible { outline: 2px solid #ffd896; outline-offset: 3px; }
+
+/* ---------- Desktop: the horizontal path with five stations above five cards ---------- */
+@media (min-width: 900px) {
+  .pr-path { display: block; margin: 0 auto -.6rem; }
+  .pr-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding: 0; }
+  .pr-steps::before, .pr-step::before { display: none; }
+  .pr-step { --t: calc(.5s + var(--k) * .9s); }
+  .pr-replay { display: flex; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .pr-card { padding: 1rem .85rem 1.1rem; }
+  .pr-name { font-size: 1.2rem; }
+  .pr-text { font-size: 12.5px; }
+}
+
+/* ---------- The print ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .pr-section { --play: paused; }
+  html.js .pr-section:not(:has(.pr-on)) .pr-head > * { opacity: 0; }
+  .pr-section:has(.pr-on) .pr-head > * { animation: pr-rise .8s cubic-bezier(.22,.8,.2,1) both; }
+  .pr-section:has(.pr-on) .pr-head > :nth-child(2) { animation-delay: .08s; }
+  .pr-section:has(.pr-on) .pr-head > :nth-child(3) { animation-delay: .16s; }
+
+  /* desktop: the whole stage prints in sequence; phones: each step prints as it arrives */
+  .pr-stage.pr-on { --play: running; }
+  @media (max-width: 899px) { .pr-stage .pr-step.pr-on { --play: running; } .pr-stage.pr-on .pr-step:not(.pr-on) { --play: paused; } }
+
+  html.js .pr-trace { stroke-dasharray: 1; animation: pr-draw 3.6s linear .5s both; animation-play-state: var(--play, paused); }
+  html.js .pr-pen { animation: pr-travel 3.6s linear .5s both; animation-play-state: var(--play, paused); }
+  html.js .pr-node .pr-ring { animation: pr-node-ring .6s ease calc(.5s + var(--k) * .9s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-node .pr-core { animation: pr-node-core .6s ease calc(.5s + var(--k) * .9s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-node .pr-halo { animation: pr-node-halo 1.2s ease calc(.5s + var(--k) * .9s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-node .pr-nlabel { animation: pr-node-label .6s ease calc(.5s + var(--k) * .9s) both; animation-play-state: var(--play, paused); }
+
+  html.js .pr-card { animation: pr-card .6s ease var(--t) both; animation-play-state: var(--play, paused); }
+  html.js .pr-num { animation: pr-fade .4s ease var(--t) both; animation-play-state: var(--play, paused); }
+  html.js .pr-ink > * { stroke-dasharray: 160; animation: pr-ink 1s cubic-bezier(.5,0,.3,1) calc(var(--t) + .1s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-name span { animation: pr-print .7s steps(14, end) calc(var(--t) + .2s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-name::after { content: ""; position: absolute; top: 8%; bottom: 8%; left: 0; width: 2px; border-radius: 2px; background: #ffe7b5; box-shadow: 0 0 10px #ffc56e, 0 0 22px rgba(240, 160, 60, .8); animation: pr-scan .7s steps(14, end) calc(var(--t) + .2s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-tag { animation: pr-print-soft .5s ease calc(var(--t) + .55s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-text { animation: pr-print-soft .5s ease calc(var(--t) + .65s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-getsLabel { animation: pr-fade .4s ease calc(var(--t) + .75s) both; animation-play-state: var(--play, paused); }
+  html.js .pr-gets li { animation: pr-print-soft .4s ease calc(var(--t) + .8s + var(--j) * .1s) both; animation-play-state: var(--play, paused); }
+}
+@keyframes pr-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pr-fade { from { opacity: 0; } }
+@keyframes pr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pr-travel { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes pr-node-ring { from { stroke: rgba(240, 194, 122, .2); } to { stroke: #ffe7b5; } }
+@keyframes pr-node-core { from { fill: rgba(240, 194, 122, .2); r: 1px; } to { fill: #ffe7b5; } }
+@keyframes pr-node-halo { 0% { fill: rgba(240, 170, 70, 0); } 40% { fill: rgba(240, 170, 70, .45); } 100% { fill: rgba(240, 170, 70, .16); } }
+@keyframes pr-node-label { from { opacity: 0; } }
+@keyframes pr-card { from { opacity: 0; transform: translateY(14px); border-color: rgba(240, 194, 122, 0); } }
+@keyframes pr-ink { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+@keyframes pr-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pr-scan { 0% { left: 0; opacity: 1; } 95% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes pr-print-soft { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* Replay sits at the top-right of the path, clear of the page's scroll hint. */
+@media (min-width: 900px) {
+  .pr-replay { position: absolute; top: 0; right: 0; margin: 0; }
+}
