@@ -108,7 +108,7 @@ export function PanelNav({ ids, labels, scrollLabel }: { ids: string[]; labels: 
             aria-current={active === i ? "true" : undefined}
             className="group flex items-center gap-3 rounded-full py-2 pl-3 pr-1 outline-none"
           >
-            <span className={`rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f4ecdc] backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${active === i ? "translate-x-0 opacity-90" : "translate-x-1 opacity-0"}`}>{labels[i]}</span>
+            <span className={`rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f4ecdc] backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${active === i ? "translate-x-0 opacity-0 lg:opacity-90" : "translate-x-1 opacity-0"}`}>{labels[i]}</span>
             <span className={`block rounded-full transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#f0c070] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-black ${active === i ? "h-7 w-1.5 bg-[#f0c070] shadow-[0_0_10px_rgba(240,192,112,0.6)]" : "h-2 w-2 bg-[#f4ecdc]/60 ring-1 ring-black/30 group-hover:scale-125 group-hover:bg-[#f0c070]"}`} />
           </button>
         ))}

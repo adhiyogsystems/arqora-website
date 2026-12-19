@@ -208,7 +208,7 @@ export function ArchHero({ lang }: { lang: Lang }) {
               {c.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </m.ul>
           </div>
-          <m.a {...rise(2.1, 0)} href="#p-build" className="ah-m ah-scroll">
+          <m.a {...rise(2.1, 0)} href="#philosophy" className="ah-m ah-scroll">
             <span aria-hidden="true" className="ah-scroll-line" />
             <span>{c.scroll}</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
