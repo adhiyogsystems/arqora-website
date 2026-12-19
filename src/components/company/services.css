@@ -43,3 +43,25 @@
 .sv-others svg { flex: none; color: #f3c06e; }
 .sv-h1 em { display: block; margin-top: .25em; font-size: .6em; line-height: 1.1; letter-spacing: -.035em; }
 @media (max-width: 639px) { .sv-h1 { font-size: 2.4rem; } }
+
+/* service extras: industry use cases and how pricing works */
+.sv-cases { display: grid; gap: 1rem; margin: 2.4rem 0 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .sv-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .sv-cases { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sv-cases li { display: flex; flex-direction: column; padding: 1.4rem 1.3rem; border-radius: 1.3rem; border: 1px solid rgba(240, 194, 122, .24); background: linear-gradient(175deg, #17110b, #0a0705); }
+.sv-cases h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; letter-spacing: -.02em; color: #fbf4e6; }
+.sv-cases p { margin: .6rem 0 0; font-size: 14px; line-height: 1.6; color: rgba(246, 239, 226, .74); }
+.sv-cases .sv-replaces { margin-top: auto; padding-top: .9rem; font-size: 13px; color: #f3d08f; }
+.sv-replaces b { display: block; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(240, 194, 122, .7); }
+.sv-pricing { display: grid; gap: 1.4rem; margin: 2.4rem 0 0; align-items: start; }
+@media (min-width: 1024px) { .sv-pricing { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+.sv-psteps { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .sv-psteps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sv-psteps li { padding: 1.3rem 1.2rem; border-radius: 1.2rem; border: 1px solid rgba(240, 194, 122, .2); background: rgba(255, 240, 210, .025); }
+.sv-psteps span { font-family: var(--font-display); font-size: 1.3rem; color: #e9bf72; }
+.sv-psteps h3 { margin: .4rem 0 0; font-size: 15.5px; font-weight: 600; color: #fbf4e6; }
+.sv-psteps p { margin: .4rem 0 0; font-size: 14px; line-height: 1.6; color: rgba(246, 239, 226, .72); }
+.sv-factors { padding: 1.5rem 1.4rem; border-radius: 1.3rem; border: 1px solid rgba(255, 214, 150, .5); background: radial-gradient(ellipse 80% 60% at 0% 0%, rgba(255, 228, 175, .1), transparent 70%), #0b0805; }
+.sv-factors h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; color: #fbf4e6; }
+.sv-factors ul { list-style: disc; display: grid; gap: .65rem; margin: 1rem 0 1.4rem; padding: 0 0 0 1.1rem; font-size: 14px; line-height: 1.55; color: rgba(246, 239, 226, .8); }
+.sv-factors li::marker { color: #e9bf72; }

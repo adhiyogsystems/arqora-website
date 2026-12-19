@@ -13,6 +13,7 @@ import { aspectFaqs } from "@/data/aspectExtras";
 import { aspects } from "@/data/aspects";
 import { capabilities, type CapKey } from "@/data/capabilities";
 import { getVentures } from "@/data/journey";
+import { serviceExtras } from "@/data/serviceExtras";
 import { getService, liveServices, serviceSeo } from "@/data/services";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
@@ -228,7 +229,8 @@ export function ServiceView({ lang, slug }: { lang: Lang; slug: string }) {
   const offering = aspect.sections.find((x) => x.id === cfg.section) ?? aspect.sections[0];
   const group = capabilities[lang].find((g) => g.key === cfg.cap)!;
   const ventures = getVentures(lang).filter((v) => cfg.ventures.includes(v.slug)).sort((x, y) => cfg.ventures.indexOf(x.slug) - cfg.ventures.indexOf(y.slug));
-  const ownFaqs = seo?.faqs ?? [];
+  const extra = serviceExtras[s.slug]?.[lang];
+  const ownFaqs = [...(seo?.faqs ?? []), ...(extra?.faqs ?? [])];
   const isPrice = (q: string) => /cost|price|kostet|kosten|preis/i.test(q);
   const hasPrice = ownFaqs.some((o) => isPrice(o.q));
   const faqs = [...ownFaqs, ...aspectFaqs[lang][cfg.aspect].filter((f) => !ownFaqs.some((o) => o.q === f.q) && !(hasPrice && isPrice(f.q)))].slice(0, 8);
@@ -287,6 +289,40 @@ export function ServiceView({ lang, slug }: { lang: Lang; slug: string }) {
           <div className="sv-for"><b>{c.goodFor}</b>{s.goodFor.map((g) => <span key={g}>{g}</span>)}</div>
         </div>
       </section>
+
+      {extra && (
+        <>
+          <section data-theme="dark" className="ap-dark ap-method" aria-labelledby="sv-cases">
+            <span className="ap-line" aria-hidden="true" />
+            <div className="ap-wrap">
+              <p className="ap-eyebrow">{extra.casesEyebrow}</p>
+              <h2 id="sv-cases" className="ap-h2"><span>{extra.casesTitle[0]}</span> <em className="ap-gold">{extra.casesTitle[1]}</em></h2>
+              <p className="ap-lead">{extra.casesLead}</p>
+              <ul className="sv-cases">
+                {extra.cases.map(([who, what, replaces]) => (
+                  <li key={who} className="ap-rise"><h3>{who}</h3><p>{what}</p><p className="sv-replaces"><b>{extra.replacesLabel}</b>{replaces}</p></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+          <section data-theme="dark" className="ap-dark ap-offers" aria-labelledby="sv-pricing">
+            <span className="ap-line" aria-hidden="true" />
+            <div className="ap-wrap">
+              <p className="ap-eyebrow">{extra.priceEyebrow}</p>
+              <h2 id="sv-pricing" className="ap-h2"><span>{extra.priceTitle[0]}</span> <em className="ap-gold">{extra.priceTitle[1]}</em></h2>
+              <p className="ap-lead">{extra.priceLead}</p>
+              <div className="sv-pricing">
+                <ol className="sv-psteps">{extra.priceSteps.map(([a, b], i) => <li key={a}><span>0{i + 1}</span><h3>{a}</h3><p>{b}</p></li>)}</ol>
+                <div className="sv-factors">
+                  <h3>{extra.priceFactorsTitle}</h3>
+                  <ul>{extra.priceFactors.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <a href="#enquiry" className="ap-btn ap-btn-gold">{c.start} <ArrowUpRight size={16} /></a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       <section data-theme="light" className="ap-caps" aria-labelledby="sv-rel">
         <div className="ap-wrap">
