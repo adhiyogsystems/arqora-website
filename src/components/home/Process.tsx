@@ -9,7 +9,7 @@ const copy: Record<Lang, { eyebrow: string; line1: string; accent: string; lead:
     eyebrow: "06 — THE ARQORA METHOD",
     line1: "From first conversation",
     accent: "to living system.",
-    lead: "Five clear stages, the same for a starter website and a hospital platform. You always know what happens next, and what you will get.",
+    lead: "Five clear stages, the same for a starter website and an enterprise platform. You always know what happens next, and what you will get.",
     getsLabel: "What you get",
     replay: "Replay",
     steps: [
@@ -24,7 +24,7 @@ const copy: Record<Lang, { eyebrow: string; line1: string; accent: string; lead:
     eyebrow: "06 — DIE ARQORA-METHODE",
     line1: "Vom ersten Gespräch",
     accent: "zum lebenden System.",
-    lead: "Fünf klare Phasen, gleich für eine Einstiegs-Website wie für eine Klinik-Plattform. Sie wissen immer, was als Nächstes kommt und was Sie bekommen.",
+    lead: "Fünf klare Phasen, gleich für eine Einstiegs-Website wie für eine Unternehmensplattform. Sie wissen immer, was als Nächstes kommt und was Sie bekommen.",
     getsLabel: "Das bekommen Sie",
     replay: "Erneut abspielen",
     steps: [

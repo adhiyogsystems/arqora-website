@@ -85,7 +85,8 @@ export function PanelNav({ ids, labels, scrollLabel }: { ids: string[]; labels: 
           if (e.isIntersecting) setActive(els.indexOf(e.target as HTMLElement));
         }
       },
-      { threshold: 0.55 },
+      // Whichever section crosses the middle of the screen is active, however tall it is.
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
     );
     els.forEach((el) => io.observe(el));
     return () => {
