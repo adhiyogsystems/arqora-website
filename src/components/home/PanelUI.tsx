@@ -113,7 +113,7 @@ export function PanelNav({ ids, labels, scrollLabel }: { ids: string[]; labels: 
           </button>
         ))}
       </nav>
-      {active > 0 && active < ids.length - 1 && (
+      {active > 1 && active < ids.length - 1 && (
         <button
           type="button"
           onClick={() => go(Math.min(active + 1, ids.length - 1))}

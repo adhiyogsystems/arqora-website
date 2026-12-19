@@ -1,0 +1,103 @@
+/* Section 02: "We think in systems." Every class is prefixed sy- so nothing leaks into the rest of the site. */
+.sy-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #f4ecdc;
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(160, 96, 28, 0.2), transparent 72%),
+    radial-gradient(46% 52% at 74% 40%, rgba(150, 90, 25, 0.16), transparent 72%),
+    #060504;
+}
+.sy-section::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(217, 162, 74, 0.5), transparent); }
+.sy-wrap { position: relative; z-index: 1; width: 100%; max-width: 88rem; margin: 0 auto; padding: 6.5rem 1.25rem 3.5rem; }
+@media (min-width: 640px) { .sy-wrap { padding-inline: 2rem; } }
+
+.sy-stage { display: block; }
+.sy-top { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 1024px) { .sy-top { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 0; } }
+.sy-copy { position: relative; z-index: 2; }
+.sy-eyebrow { display: flex; align-items: center; gap: 0.8em; font-size: 12.5px; font-weight: 500; letter-spacing: 0.26em; color: #d9a24a; }
+.sy-eyebrow i { display: block; width: 3.2em; height: 1px; background: linear-gradient(90deg, rgba(217, 162, 74, 0.8), transparent); }
+.sy-title { margin-top: 1.1rem; font-family: var(--font-display); font-weight: 500; line-height: 1.07; letter-spacing: -0.025em; color: #f6efe0; font-size: clamp(2.2rem, 7.4vw, 3.1rem); }
+.sy-title span { display: block; }
+.sy-title em { font-style: normal; background: linear-gradient(100deg, #f6d28b, #d9a24a 60%, #efc272); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sy-rule { display: block; width: 7.5rem; height: 1px; margin-top: 1.6rem; background: linear-gradient(90deg, #d9a24a, transparent); }
+.sy-lead { margin-top: 1.4rem; max-width: 24rem; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; color: rgba(244, 236, 220, 0.78); }
+.sy-cta { display: inline-flex; align-items: center; gap: 0.7em; margin-top: 2rem; padding: 0.85em 1.6em; border-radius: 999px; font-size: 15px; font-weight: 500; color: #f4ecdc; border: 1px solid rgba(217, 162, 74, 0.7); background: rgba(217, 162, 74, 0.06); transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+.sy-cta:hover { background: rgba(217, 162, 74, 0.16); border-color: #f0c070; box-shadow: 0 0 28px rgba(240, 170, 70, 0.22); }
+.sy-cta:focus-visible, .sy-card:focus-visible { outline: 2px solid #f0c070; outline-offset: 4px; }
+
+.sy-viz { position: relative; margin-inline: -0.5rem; }
+@media (min-width: 1024px) { .sy-viz { margin-left: -2rem; margin-right: -1rem; } }
+.sy-visual { display: block; width: 100%; height: auto; overflow: visible; }
+
+.sy-modules { display: grid; gap: 0.9rem; margin-top: 1.5rem; padding: 0; list-style: none; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .sy-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .sy-modules { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin-top: 0.5rem; } }
+.sy-card { position: relative; display: flex; justify-content: space-between; gap: 0.5rem; height: 100%; min-height: 9.5rem; padding: 1.2rem 1.2rem 1.1rem; border-radius: 1.1rem; cursor: pointer; border: 1px solid rgba(217, 162, 74, 0.38); background: linear-gradient(160deg, rgba(240, 180, 90, 0.1), rgba(20, 14, 6, 0.6) 60%); box-shadow: inset 0 0 30px rgba(240, 170, 70, 0.05); transition: border-color 0.4s ease, box-shadow 0.5s ease, opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1); }
+.sy-cardText { min-width: 0; flex: 1; }
+.sy-num { display: block; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; color: #f0b865; }
+.sy-cardTitle { margin-top: 0.55rem; font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: #f6efe0; }
+.sy-cardP { margin-top: 0.55rem; font-size: 13.5px; line-height: 1.5; color: rgba(244, 236, 220, 0.72); transition: color 0.4s ease; }
+.sy-cardArt { flex: none; width: 5.6rem; align-self: flex-end; }
+@media (min-width: 1024px) and (max-width: 1279px) { .sy-cardArt { width: 4.4rem; } .sy-cardP { font-size: 13px; } }
+.sy-art { display: block; width: 100%; height: auto; overflow: visible; }
+.sy-card[data-active="true"] { border-color: #f0c070; box-shadow: 0 0 34px rgba(240, 170, 70, 0.3), inset 0 0 40px rgba(240, 170, 70, 0.1); transform: translateY(-3px); }
+.sy-card[data-active="true"] .sy-cardP { color: rgba(244, 236, 220, 0.95); }
+.sy-stage[data-focus] .sy-card[data-active="false"] { opacity: 0.6; }
+
+/* focus: the module lights its own part of the big picture and quiets the rest */
+.sy-visual [data-g] { transition: opacity 0.6s ease; }
+.sy-stage[data-focus="arch"] .sy-visual [data-g]:not([data-g="arch"]),
+.sy-stage[data-focus="intel"] .sy-visual [data-g]:not([data-g="intel"]),
+.sy-stage[data-focus="integ"] .sy-visual [data-g]:not([data-g="integ"]),
+.sy-stage[data-focus="evol"] .sy-visual [data-g]:not([data-g="evol"]) { opacity: 0.28; }
+
+.sy-rings, .sy-paths { stroke-width: 1.2; }
+.sy-paths path { stroke-opacity: 0.6; stroke-width: 1.4; }
+.sy-dot { offset-rotate: 0deg; }
+
+/* motion: hidden states exist only while JS runs and before the section is seen; reduced motion gets the finished picture */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .sy-stage:not(.sy-in) .sy-visual [data-g],
+  html.js .sy-stage:not(.sy-in) .sy-beam,
+  html.js .sy-stage:not(.sy-in) .sy-core { opacity: 0; }
+  html.js .sy-stage:not(.sy-in) .sy-copy > *, html.js .sy-stage:not(.sy-in) .sy-card { opacity: 0; }
+  .sy-in .sy-copy > * { animation: sy-rise 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+  .sy-in .sy-copy > *:nth-child(2) { animation-delay: 0.1s; }
+  .sy-in .sy-copy > *:nth-child(3) { animation-delay: 0.18s; }
+  .sy-in .sy-copy > *:nth-child(4) { animation-delay: 0.26s; }
+  .sy-in .sy-copy > *:nth-child(5) { animation-delay: 0.34s; }
+  .sy-in .sy-card { animation: sy-rise 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+  .sy-in li:nth-child(1) .sy-card { animation-delay: 0.9s; }
+  .sy-in li:nth-child(2) .sy-card { animation-delay: 1.05s; }
+  .sy-in li:nth-child(3) .sy-card { animation-delay: 1.2s; }
+  .sy-in li:nth-child(4) .sy-card { animation-delay: 1.35s; }
+  .sy-in .sy-core { animation: sy-fadeIn 1.6s ease 0.2s both, sy-breathe 7s ease-in-out 2s infinite; }
+  .sy-in .sy-beam { animation: sy-fadeIn 1.4s ease 0.4s both; }
+  .sy-in .sy-slabs { animation: sy-fadeIn 0.6s ease both; }
+  .sy-in .sy-slabs > g { animation: sy-rise 1s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+  .sy-in .sy-s1 { animation-delay: 0.1s; } .sy-in .sy-s2 { animation-delay: 0.25s; } .sy-in .sy-s3 { animation-delay: 0.4s; }
+  .sy-in .sy-s4 { animation-delay: 0.7s; } .sy-in .sy-s5 { animation-delay: 0.82s; } .sy-in .sy-s6 { animation-delay: 0.94s; }
+  .sy-in .sy-cube { animation: sy-fadeIn 1.2s ease 0.3s both; }
+  .sy-in .sy-panel { animation: sy-rise 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) calc(0.8s + var(--i) * 0.16s) both; }
+  .sy-in .sy-paths path { stroke-dasharray: 1; animation: sy-draw 1.2s cubic-bezier(0.5, 0, 0.25, 1) 1.3s both; }
+  .sy-in .sy-rings { animation: sy-fadeIn 1.4s ease 1.2s both; }
+  .sy-in .sy-dot { animation: sy-orbit 16s linear 2.4s infinite; }
+  .sy-in .sy-dot2 { animation-duration: 22s; animation-direction: reverse; }
+  .sy-card[data-active="true"] .sy-a1 { animation: sy-lift 1.6s ease-in-out infinite alternate; }
+  .sy-card[data-active="true"] .sy-a3 { animation: sy-lift 1.6s ease-in-out infinite alternate-reverse; }
+  .sy-card[data-active="true"] .sy-nodes circle { animation: sy-pulse 1.2s ease-in-out infinite alternate; }
+  .sy-card[data-active="true"] .sy-flow { animation: sy-flow 0.9s linear infinite; }
+  .sy-card[data-active="true"] .sy-spin { animation: sy-flow 2.4s linear infinite; }
+}
+@keyframes sy-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes sy-fadeIn { from { opacity: 0; } }
+@keyframes sy-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+@keyframes sy-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sy-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes sy-lift { to { transform: translateY(-3px); } }
+@keyframes sy-pulse { to { opacity: 0.35; } }
+@keyframes sy-flow { to { stroke-dashoffset: -14; } }
