@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -72,6 +73,7 @@ export function CapabilitiesStage({ groups, exploreLabel, countLabel }: { groups
           >
             <button type="button" className="cx-head" aria-expanded={on} aria-controls={`cx-body-${x.key}`} onClick={() => setActive(i)} onFocus={() => setActive(i)}>
               <span className="cx-num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="cx-img"><Image src={`/capabilities/${x.key}.webp`} alt={x.title} fill sizes="(min-width: 1100px) 520px, 80px" /></span>
               <Pyramid k={x.key} />
               <span className="cx-title">{x.title}</span>
               {x.badge && <span className="cx-badge">{x.badge}</span>}
