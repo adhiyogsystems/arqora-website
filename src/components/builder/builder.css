@@ -47,9 +47,9 @@
 .wb-step > .wb-field { margin-top: 1.1rem; }
 .wb-field input, .wb-field textarea { width: 100%; min-width: 0; padding: .8rem .95rem; border-radius: .8rem; border: 1px solid rgba(240, 194, 122, .2); background: rgba(0, 0, 0, .4); font: inherit; font-size: 15px; font-weight: 400; letter-spacing: 0; color: #fbf4e6; outline: none; transition: border-color .2s, box-shadow .2s; }
 .wb-field textarea { resize: vertical; }
-.wb-field input::placeholder, .wb-field textarea::placeholder { color: rgba(246, 239, 226, .32); }
+.wb-field input::placeholder, .wb-field textarea::placeholder { color: rgba(246, 239, 226, .5); }
 .wb-field input:focus, .wb-field textarea:focus { border-color: #e9bf72; box-shadow: 0 0 0 4px rgba(233, 191, 114, .14); }
-.wb-field small { font-size: 12px; font-weight: 400; line-height: 1.5; color: rgba(246, 239, 226, .48); }
+.wb-field small { font-size: 12px; font-weight: 400; line-height: 1.5; color: rgba(246, 239, 226, .6); }
 .wb-field small.wb-bad { color: #f2a582; }
 .wb-logoRow { display: flex; gap: .6rem; align-items: center; }
 .wb-logoPrev { display: grid; place-items: center; flex-shrink: 0; width: 3.1rem; height: 3.1rem; padding: .3rem; border-radius: .8rem; background: #f6efe2; }
@@ -126,7 +126,7 @@
 .wb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .wb-fail { margin: 0; font-size: 13.5px; color: #f2c2a6; }
 .wb-fail a { color: #f3c06e; font-weight: 600; }
-.wb-privacy { margin: 0; font-size: 12px; color: rgba(246, 239, 226, .45); }
+.wb-privacy { margin: 0; font-size: 12px; color: rgba(246, 239, 226, .6); }
 .wb-done { justify-items: start; align-content: center; min-height: 16rem; }
 .wb-done h3 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; color: #fbf4e6; }
 .wb-done p { margin: 0; color: rgba(246, 239, 226, .7); line-height: 1.6; }

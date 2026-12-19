@@ -71,7 +71,7 @@
 .ap-row { display: grid; gap: 2.2rem; align-items: center; scroll-margin-top: 7rem; }
 @media (min-width: 1024px) { .ap-row { grid-template-columns: 1fr 1fr; gap: 4.5rem; } .ap-row:nth-child(even) .ap-rowText { order: 2; } }
 .ap-num { display: flex; align-items: center; gap: .8rem; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(240, 194, 122, .85); }
-.ap-num b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; letter-spacing: 0; color: rgba(251, 244, 230, .3); }
+.ap-num b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; letter-spacing: 0; color: rgba(251, 244, 230, .5); }
 .ap-num i { width: 2rem; height: 1px; background: linear-gradient(90deg, #f0c27a, transparent); }
 .ap-rowTitle { margin: 1rem 0 0; font-family: var(--font-display); font-weight: 500; letter-spacing: -.04em; line-height: 1.06; font-size: clamp(1.9rem, 3.4vw, 3rem); color: #fbf4e6; }
 .ap-hook { margin: .8rem 0 0; font-size: clamp(15px, 1.3vw, 18px); color: rgba(246, 239, 226, .8); }

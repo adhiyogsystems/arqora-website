@@ -40,7 +40,7 @@
 .st-row { display: grid; gap: 1rem; }
 @media (min-width: 640px) { .st-row { grid-template-columns: 1.3fr 1fr; } }
 .st-input { width: 100%; padding: .8em 1em; border-radius: .8rem; font: inherit; font-size: 15px; color: #fbf4e6; border: 1px solid rgba(240, 194, 122, .35); background: rgba(255, 230, 180, .05); outline: none; transition: border-color .3s ease, box-shadow .3s ease; }
-.st-input::placeholder { color: rgba(246, 239, 226, .38); }
+.st-input::placeholder { color: rgba(246, 239, 226, .5); }
 .st-input:focus { border-color: #f0c27a; box-shadow: 0 0 0 3px rgba(240, 180, 90, .18); }
 .st-open { display: inline-flex; align-items: center; justify-content: center; gap: .55em; width: 100%; padding: .95em 1.4em; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; color: #1d1206; background: linear-gradient(100deg, #fff0cc 0%, #f2c174 45%, #d48d3a 100%); box-shadow: 0 0 26px rgba(240, 170, 70, .4), inset 0 1px 0 rgba(255, 255, 255, .6); cursor: pointer; transition: transform .3s ease, box-shadow .3s ease; }
 @media (min-width: 640px) { .st-open { width: auto; justify-self: start; } }

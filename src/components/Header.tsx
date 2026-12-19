@@ -153,7 +153,7 @@ export function Header({ lang }: { lang: Lang }) {
         {/* The bar */}
         <div ref={bar} className={`relative z-[2] mx-3 mt-3 rounded-full border transition-colors duration-500 sm:mx-auto sm:w-[calc(100%-3rem)] sm:max-w-[66rem] ${barTone}`}>
           <div className="mx-auto flex h-12 items-center justify-between gap-3 px-4 sm:h-[3.25rem] sm:px-6">
-            <Link href={localePath(lang, "/")} className="flex items-center gap-2.5">
+            <Link href={localePath(lang, "/")} className="flex min-h-[28px] items-center gap-2.5">
               <ArchMark size={36} />
               <span className="text-[13px] font-medium uppercase tracking-[0.26em] sm:text-[14px]">ARQORA<span className="text-[#d9a24a]">TECH</span></span>
             </Link>
