@@ -13,6 +13,7 @@ import { getNiche, niches, type Niche } from "@/demo/niches";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
 import { site, siteUrl, orgRef } from "@/lib/site";
+import { nicheText, priceRows } from "@/data/nicheSeo";
 
 const order = ["clinic", "restaurant", "salon", "gym", "hotel", "school", "coaching", "bakery", "supermarket", "bookshop"];
 const ordered = order.map((s) => getNiche(s)).filter((n): n is Niche => Boolean(n));
@@ -180,6 +181,13 @@ const page = {
     ] as [string, string][],
     other: "Other industries",
     includesEyebrow: "Included",
+    priceEyebrow: "Price",
+    priceTitle: (x: string) => [`How much does a ${x}`, "website cost?"] as [string, string],
+    priceHead: ["Design level", "Price", "What you get"],
+    running: "Yearly running costs: domain ₹500 – ₹1,500, hosting ₹0 – ₹6,000 (fast static sites cost almost nothing), SSL free. Prices as of December 2026; 18% GST applies where required.",
+    addOnsTitle: (x: string) => `Often added to ${x} websites`,
+    addOnsNote: "Quoted on a call, so you only pay for what you use.",
+    priceCta: "See full pricing",
   },
   de: {
     crumb: "Website-Baukasten",
@@ -223,6 +231,13 @@ const page = {
     ] as [string, string][],
     other: "Weitere Branchen",
     includesEyebrow: "Enthalten",
+    priceEyebrow: "Preis",
+    priceTitle: (x: string) => ["Was kostet eine", `${x}-Website?`] as [string, string],
+    priceHead: ["Design-Stufe", "Preis", "Was Sie bekommen"],
+    running: "Preise für Indien, Stand Dezember 2026. Laufende Kosten: Domain ca. ₹500 – ₹1,500 pro Jahr, Hosting ₹0 – ₹6,000, SSL kostenlos. Für Deutschland erstellen wir ein Angebot.",
+    addOnsTitle: (x: string) => `Häufige Erweiterungen der ${x}-Website`,
+    addOnsNote: "Angebot nach einem kurzen Gespräch, Sie zahlen nur, was Sie nutzen.",
+    priceCta: "Alle Preise ansehen",
   },
 };
 
@@ -273,8 +288,10 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
   const abs = (p: string) => new URL(to(p), siteUrl).toString();
 
   const list: BuilderNiche[] = ordered.map((x) => ({ slug: x.slug, label: label(x, lang), icon: x.icon, sample: x.defaultName, bg: x.colors.bg, accent: x.colors.accent }));
-  const faqs: [string, string][] = n && lang === "en"
-    ? [[`How much does a ${label(n, lang).toLowerCase()} website cost?`, `A Simple ${label(n, lang).toLowerCase()} website starts at ₹4,999 (domain and hosting paid by you). Motion websites are ₹15,000 with the domain included; Signature and Custom designs are quoted on a short call.`], ...t.faqs.slice(2)]
+  const nt = n ? nicheText[n.slug]?.[lang] : undefined;
+  const lower = nt?.noun ?? "";
+  const faqs: [string, string][] = n && nt
+    ? [[t.priceTitle(lower).join(" "), nt.cost], ...nt.faqs, ...t.faqs.slice(2)]
     : t.faqs;
 
   const ld = [
@@ -367,6 +384,33 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
                   ]
               ).map((x) => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Niche: price */}
+      {n && nt && (
+        <section data-theme="dark" className="ap-dark ap-offers" aria-labelledby="wb-price">
+          <span className="ap-line" aria-hidden="true" />
+          <div className="ap-wrap">
+            <p className="ap-eyebrow">{t.priceEyebrow}</p>
+            <h2 id="wb-price" className="ap-h2"><span>{t.priceTitle(lower)[0]}</span> <em className="ap-gold">{t.priceTitle(lower)[1]}</em></h2>
+            <p className="ap-lead">{nt.cost}</p>
+            <div className="wb-price">
+              <div className="wb-tableWrap">
+                <table className="wb-table">
+                  <thead><tr>{t.priceHead.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                  <tbody>{priceRows[lang].map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+                </table>
+              </div>
+              <div className="wb-addons">
+                <h3>{t.addOnsTitle(lower)}</h3>
+                <ul>{nt.addOns.map((x) => <li key={x}><Check size={14} aria-hidden="true" />{x}</li>)}</ul>
+                <p>{t.addOnsNote}</p>
+                <Link href={to("/pricing")} className="ap-link">{t.priceCta} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              </div>
+            </div>
+            <p className="wb-running">{t.running}</p>
           </div>
         </section>
       )}
