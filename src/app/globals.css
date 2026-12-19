@@ -461,8 +461,9 @@ html.snap-home {
 .ah-btn:focus-visible, .ah-scroll:focus-visible { outline: 2px solid #f0c070; outline-offset: 3px; }
 .ah-tags { margin-top: 6cqw; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 0.9em; font-size: clamp(9px, 2.3cqw, 12px); letter-spacing: 0.2em; font-weight: 600; color: #d9a24a; }
 .ah-tags li + li::before { content: "•"; margin-right: 0.9em; opacity: 0.8; }
-.ah-scroll { position: relative; z-index: 2; margin: 7cqw auto 0; padding-bottom: 7cqw; width: max-content; display: flex; flex-direction: column; align-items: center; gap: 0.6em; font-size: clamp(10px, 2.4cqw, 12px); letter-spacing: 0.3em; color: rgba(244, 236, 220, 0.75); }
-.ah-scroll-line { display: block; width: 1px; height: 22px; background: linear-gradient(#d9a24a, transparent); }
+.ah-scroll { position: relative; z-index: 2; margin: 7cqw auto 0; padding-bottom: 7cqw; width: max-content; display: flex; flex-direction: column; align-items: center; gap: 0.6em; font-size: clamp(10px, 2.4cqw, 12px); letter-spacing: 0.3em; color: rgba(244, 236, 220, 0.92); }
+.ah-scroll-line { display: block; width: 1px; height: 26px; background: linear-gradient(#f0c070, transparent); }
+.ah-scroll svg { color: #f0c070; }
 .ah-art-wide { display: none; }
 .ah-art-tall { position: relative; aspect-ratio: 400 / 345; margin-top: clamp(64px, 9svh, 100px); }
 .ah-stage { width: min(100%, 640px); }
@@ -474,16 +475,16 @@ html.snap-home {
   .ah-stage { width: min(100%, calc(100svh * 1.7778)); aspect-ratio: 16 / 9; }
   .ah-art-wide { display: block; position: absolute; inset: 0; }
   .ah-art-tall { display: none; }
-  .ah-copy { position: absolute; inset: 0; margin-top: 0; padding-top: 23.2cqw; }
+  .ah-copy { position: absolute; inset: 0; margin-top: 0; padding-top: 24cqw; }
   .ah-eyebrow { font-size: max(11px, 0.95cqw); }
-  .ah-title { margin-top: 0.9cqw; font-size: max(28px, 3.7cqw); }
+  .ah-title { margin-top: 1cqw; font-size: clamp(44px, 3.55cqw, 64px); line-height: 1.1; letter-spacing: -0.02em; }
   .ah-title span { display: inline; }
-  .ah-lead { margin-top: 1.3cqw; max-width: 40cqw; font-size: max(14px, 1.6cqw); }
+  .ah-lead { margin-top: 1.4cqw; max-width: 38cqw; font-size: clamp(17px, 1.15cqw, 20px); line-height: 1.5; }
   .ah-cta { margin-top: 2.2cqw; flex-direction: row; width: auto; gap: 1.4cqw; }
-  .ah-btn { font-size: max(13px, 1.1cqw); padding: 0.95em 1.9em; }
+  .ah-btn { font-size: clamp(14px, 0.95cqw, 17px); padding: 1em 2em; }
   .ah-tags { margin-top: 2.5cqw; flex-wrap: nowrap; gap: 1.6cqw; font-size: max(10px, 0.85cqw); letter-spacing: 0.3em; }
   .ah-tags li + li::before { margin-right: 1.6cqw; }
-  .ah-scroll { position: absolute; left: 0; right: 0; bottom: 2.4cqw; margin: 0 auto; padding: 0; font-size: max(10px, 0.78cqw); }
+  .ah-scroll { position: absolute; left: 0; right: 0; bottom: max(18px, 2.2cqw); margin: 0 auto; padding: 0; font-size: max(11px, 0.78cqw); }
   .ah-scroll-line { height: max(18px, 2.2cqw); }
 }
 
@@ -508,3 +509,20 @@ html.snap-home {
 .ah-paused *, .ah-paused { animation-play-state: paused !important; }
 .ah-head { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) { .ah-head { opacity: 1; } }
+
+/* Atmosphere: soft light behind the arches, darker perimeter */
+.ah-atmo { position: absolute; left: -30%; right: -30%; top: -30%; bottom: -5%; --hz: 83%; pointer-events: none;
+  background:
+    radial-gradient(36% 38% at 50% var(--hz), rgba(226, 162, 70, 0.30), rgba(190, 120, 40, 0.10) 55%, transparent 75%),
+    radial-gradient(14% 62% at 50% var(--hz), rgba(255, 214, 150, 0.10), transparent 80%),
+    radial-gradient(60% 55% at 50% var(--hz), rgba(150, 90, 25, 0.16), transparent 75%); }
+.ah-art-tall .ah-atmo { top: -50%; bottom: -10%; --hz: 87%; }
+.ah::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 62%, transparent 55%, rgba(0, 0, 0, 0.78) 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .ah-aura { animation: ah-fade 2.2s ease 2s forwards, ah-breathe 10s ease-in-out 4.2s infinite; }
+  .ah-water { animation: ah-fade 2.2s ease 2.3s forwards; }
+  .ah-atmo { opacity: 0; animation: ah-fade 2.4s ease 1.6s forwards; }
+}
+.ah-atmo { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 var(--hz), rgba(0, 0, 0, 0.3) calc(var(--hz) + 3%), rgba(0, 0, 0, 0.08) 100%); mask-image: linear-gradient(to bottom, #000 0, #000 var(--hz), rgba(0, 0, 0, 0.3) calc(var(--hz) + 3%), rgba(0, 0, 0, 0.08) 100%); }
+.ah-lead { text-wrap: balance; }
+.ah-svg { overflow: visible; }

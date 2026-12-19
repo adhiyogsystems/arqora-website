@@ -71,12 +71,17 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
           <stop offset=".5" stopColor="#ffe0a8" stopOpacity=".9" />
           <stop offset="1" stopColor="#ffcf86" stopOpacity="0" />
         </linearGradient>
+        <radialGradient id={`${id}-spread`} cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#ffd9a0" stopOpacity=".5" />
+          <stop offset=".5" stopColor="#e0a14a" stopOpacity=".14" />
+          <stop offset="1" stopColor="#e0a14a" stopOpacity="0" />
+        </radialGradient>
         <linearGradient id={`${id}-beam`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={h}>
           <stop offset="0" stopColor="#ffd9a0" stopOpacity=".85" />
           <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${id}-fade`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={h}>
-          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
+          <stop offset="0" stopColor="#fff" stopOpacity=".8" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x="0" y={hy} width={w} height={h - hy}>
@@ -104,6 +109,9 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
         <g key={rad} fill="none" strokeLinecap="round" className={`ah-arch ah-arch-${i}`}>
           {halo[i].map(([wd, op]) => <path key={wd} d={arc(rad)} pathLength="1" className="ah-trace" stroke="#f0b865" strokeOpacity={op} strokeWidth={wd * k} />)}
           <path d={arc(rad)} pathLength="1" className="ah-trace" stroke={`url(#${id}-s)`} strokeOpacity={i === 2 ? 0.7 : 1} strokeWidth={widths[i]} />
+          {i === 0 && <path d={arc(rad - 9 * k)} pathLength="1" className="ah-trace" stroke="#ffdca0" strokeOpacity=".22" strokeWidth={1 * k} />}
+          {i === 2 && <path d={arc(rad - 10 * k)} pathLength="1" className="ah-trace" stroke="#ffdca0" strokeOpacity=".28" strokeWidth={0.8 * k} />}
+          {i === 2 && <path d={arc(rad - 22 * k)} pathLength="1" className="ah-trace" stroke="#d9a24a" strokeOpacity=".12" strokeWidth={0.7 * k} />}
           {i < 2 && <path d={arc(rad)} pathLength="1" className="ah-head" stroke="#fff1cf" strokeWidth={widths[i] * 1.8} />}
           {i === 0 && <path d={arc(rad)} pathLength="1" className="ah-glint" stroke="#fff1cf" strokeWidth={widths[0] * 1.5} />}
         </g>
@@ -111,7 +119,10 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
 
       {/* horizon and its reflection */}
       <g className="ah-water">
-        <rect x={cx - r[0] * 1.45} y={hy - k * 0.8} width={r[0] * 2.9} height={k * 1.6} fill={`url(#${id}-hz)`} />
+        <ellipse cx={cx} cy={hy} rx={r[0] * 0.9} ry={r[0] * 0.07} fill={`url(#${id}-spread)`} />
+        <ellipse cx={cx} cy={hy + r[0] * 0.18} rx={r[0] * 0.6} ry={r[0] * 0.2} fill={`url(#${id}-spread)`} opacity=".5" />
+        <rect x={cx - r[0] * 1.45} y={hy - k * 0.9} width={r[0] * 2.9} height={k * 1.8} fill={`url(#${id}-hz)`} />
+        <ellipse cx={cx} cy={hy} rx={r[2] * 0.42} ry={4 * k} fill="#fff0cc" opacity=".55" />
         <g mask={`url(#${id}-m)`}>
           <g transform={`translate(0 ${hy * 2}) scale(1 -1)`} fill="none" strokeLinecap="round">
             <path d={arc(r[0])} stroke={`url(#${id}-s)`} strokeOpacity=".8" strokeWidth={widths[0] * 1.3} />
@@ -136,7 +147,7 @@ function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
   );
 }
 
-const desktop: Geo = { id: "ahd", w: 1600, h: 900, cx: 800, hy: 700, r: [579, 478, 411], k: 1, ripples: 14 };
+const desktop: Geo = { id: "ahd", w: 1600, h: 900, cx: 800, hy: 735, r: [640, 530, 450], k: 1, ripples: 12 };
 const mobile: Geo = { id: "ahm", w: 400, h: 345, cx: 200, hy: 310, r: [196, 165, 135], k: 0.55, ripples: 6 };
 
 export function ArchHero({ lang }: { lang: Lang }) {
@@ -166,8 +177,8 @@ export function ArchHero({ lang }: { lang: Lang }) {
         <style>{".ah-m{opacity:1!important;transform:none!important}"}</style>
       </noscript>
       <div className="ah-stage">
-        <div className="ah-art ah-art-wide"><Arches {...desktop} /></div>
-        <div className="ah-art ah-art-tall"><Arches {...mobile} /></div>
+        <div className="ah-art ah-art-wide"><div aria-hidden="true" className="ah-atmo" /><Arches {...desktop} /></div>
+        <div className="ah-art ah-art-tall"><div aria-hidden="true" className="ah-atmo" /><Arches {...mobile} /></div>
 
         <LazyMotion features={domAnimation} strict>
           <div className="ah-copy">

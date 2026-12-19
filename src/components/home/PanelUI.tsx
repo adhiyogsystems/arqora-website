@@ -98,11 +98,18 @@ export function PanelNav({ ids, labels, scrollLabel }: { ids: string[]; labels: 
 
   return (
     <>
-      <nav aria-label="Sections" className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 md:flex">
+      <nav aria-label="Sections" className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-1 md:flex">
         {ids.map((id, i) => (
-          <button key={id} type="button" onClick={() => go(i)} aria-label={labels[i]} aria-current={active === i} className="group flex items-center gap-3">
-            <span className={`text-xs font-semibold uppercase tracking-[0.16em] text-white transition-opacity ${active === i ? "opacity-90" : "opacity-0 group-hover:opacity-70"}`}>{labels[i]}</span>
-            <span className={`block rounded-full bg-white transition-all duration-300 ${active === i ? "h-7 w-1.5 opacity-100" : "h-1.5 w-1.5 opacity-40 group-hover:opacity-80"}`} />
+          <button
+            key={id}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={labels[i]}
+            aria-current={active === i ? "true" : undefined}
+            className="group flex items-center gap-3 rounded-full py-2 pl-3 pr-1 outline-none"
+          >
+            <span className={`rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f4ecdc] backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${active === i ? "translate-x-0 opacity-90" : "translate-x-1 opacity-0"}`}>{labels[i]}</span>
+            <span className={`block rounded-full transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#f0c070] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-black ${active === i ? "h-7 w-1.5 bg-[#f0c070] shadow-[0_0_10px_rgba(240,192,112,0.6)]" : "h-2 w-2 bg-[#f4ecdc]/60 ring-1 ring-black/30 group-hover:scale-125 group-hover:bg-[#f0c070]"}`} />
           </button>
         ))}
       </nav>
