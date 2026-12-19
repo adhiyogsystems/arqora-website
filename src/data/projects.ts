@@ -31,6 +31,8 @@ const base: Base[] = [
     image: "/work/sukharogyam-app.jpg",
     stack: ["Next.js", "TypeScript", "Supabase", "PWA", "Zustand", "Recharts", "Monorepo"],
   },
+  { slug: "guru-educircle", name: "Guru EduCircle", url: "https://gurueducircle.in", image: "/work/gurueducircle.jpg", stack: ["Next.js", "AI assistant", "Vercel"] },
+  { slug: "agnihotra-homa", name: "Agnihotra Homa", url: "https://agnihotrahoma.com", image: "/work/agnihotrahoma.jpg", stack: ["Next.js", "E-commerce", "Vercel"] },
 ];
 
 const text: Record<Lang, Record<string, Text>> = {
@@ -69,6 +71,16 @@ const text: Record<Lang, Record<string, Text>> = {
         "Monorepo with shared UI, design tokens and types",
       ],
     },
+    "guru-educircle": {
+      category: "Education & careers",
+      summary: "An exam and career guidance platform covering more than 52 exams, with free preparation guides and an AI assistant that answers students’ questions.",
+      built: ["Guidance pages for 52+ exams", "Free guides and learning resources", "AI assistant for student questions", "Fast, SEO-ready pages"],
+    },
+    "agnihotra-homa": {
+      category: "Wellness & e-commerce",
+      summary: "The practice of Agnihotra explained simply, with exact sunrise and sunset timings for your location and a shop for authentic materials.",
+      built: ["Clear guides to the Agnihotra practice", "Exact sun timings for the ritual", "Online shop for materials", "Fast, SEO-ready pages"],
+    },
   },
   de: {
     "akkalkot-yatra": {
@@ -104,6 +116,16 @@ const text: Record<Lang, Record<string, Text>> = {
         "Installierbar wie eine native App (PWA)",
         "Monorepo mit gemeinsamer UI, Design-Tokens und Typen",
       ],
+    },
+    "guru-educircle": {
+      category: "Bildung & Karriere",
+      summary: "Eine Plattform für Prüfungs- und Karriereberatung zu über 52 Prüfungen, mit kostenlosen Vorbereitungsleitfäden und einem KI-Assistenten für Fragen von Schülern und Studierenden.",
+      built: ["Beratungsseiten für über 52 Prüfungen", "Kostenlose Leitfäden und Lernmaterial", "KI-Assistent für Fragen", "Schnelle, SEO-fertige Seiten"],
+    },
+    "agnihotra-homa": {
+      category: "Wellness & E-Commerce",
+      summary: "Die Agnihotra-Praxis einfach erklärt, mit exakten Sonnenauf- und -untergangszeiten für Ihren Ort und einem Shop für authentische Materialien.",
+      built: ["Verständliche Leitfäden zur Agnihotra-Praxis", "Exakte Sonnenzeiten für das Ritual", "Online-Shop für Materialien", "Schnelle, SEO-fertige Seiten"],
     },
   },
 };

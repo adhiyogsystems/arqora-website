@@ -1,4 +1,4 @@
-import { aboutMeta, AboutView } from "@/views/pages";
+import { aboutMeta, AboutView } from "@/views/CompanyViews";
 
 export const metadata = aboutMeta("en");
 

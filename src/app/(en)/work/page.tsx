@@ -1,4 +1,4 @@
-import { workMeta, WorkView } from "@/views/pages";
+import { workMeta, WorkView } from "@/views/CompanyViews";
 
 export const metadata = workMeta("en");
 

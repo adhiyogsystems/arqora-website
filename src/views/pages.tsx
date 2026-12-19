@@ -2,10 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ContactForm } from "@/components/ContactForm";
-import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ServiceRows } from "@/components/ServiceRows";
 import { ButtonLink, Container, CtaBand, Eyebrow, PageHero } from "@/components/ui";
-import { getProjects } from "@/data/projects";
 import { hospital } from "@/data/products";
 import { getService, liveServices, serviceSeo } from "@/data/services";
 import type { Lang } from "@/i18n/config";
@@ -182,74 +180,6 @@ export function ServiceView({ lang, slug }: { lang: Lang; slug: string }) {
                 <span className="font-display text-lg font-semibold">{s.title.toLowerCase()}</span>
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <CtaBand lang={lang} />
-    </>
-  );
-}
-
-/* ---------- Work ---------- */
-
-export const workMeta = (lang: Lang) =>
-  pageMetadata(lang, "/work", lang === "de" ? "Projekte" : "Our work", dict[lang].workPage.metaDescription);
-
-export function WorkView({ lang }: { lang: Lang }) {
-  const t = dict[lang].workPage;
-  return (
-    <>
-      <PageHero eyebrow={t.eyebrow} title={t.title} accent={t.accent} intro={t.intro} />
-      <section data-theme="light" className="bg-cream py-24 sm:py-32">
-        <Container className="grid gap-28">
-          {getProjects(lang).map((p, i) => (
-            <ProjectShowcase key={p.slug} project={p} lang={lang} headingLevel="h2" reverse={i % 2 === 1} />
-          ))}
-          <p data-reveal className="text-center font-display text-xl text-ink-soft">{t.more}</p>
-        </Container>
-      </section>
-      <CtaBand lang={lang} />
-    </>
-  );
-}
-
-/* ---------- About ---------- */
-
-export const aboutMeta = (lang: Lang) =>
-  pageMetadata(lang, "/about", lang === "de" ? "Über uns" : "About", dict[lang].aboutPage.metaDescription);
-
-export function AboutView({ lang }: { lang: Lang }) {
-  const t = dict[lang].aboutPage;
-  return (
-    <>
-      <PageHero eyebrow={t.eyebrow} title={t.title} accent={t.accent} intro={t.intro} />
-
-      <section data-theme="light" className="bg-cream py-24 sm:py-32">
-        <Container className="grid gap-16 md:grid-cols-[1fr_1.3fr] md:gap-24">
-          <div>
-            <Eyebrow>{t.nameEyebrow}</Eyebrow>
-            <p data-reveal className="mt-8 font-display text-6xl font-semibold tracking-[-0.04em] sm:text-7xl">arqora</p>
-            <p data-reveal className="mt-3 text-ink-soft">{t.pronounce}</p>
-          </div>
-          <div className="space-y-6 text-lg leading-relaxed text-ink-soft">
-            <p data-reveal>{t.story}</p>
-            <p data-reveal>{t.work}</p>
-          </div>
-        </Container>
-      </section>
-
-      <section data-theme="light" className="bg-white py-24 sm:py-32">
-        <Container>
-          <Eyebrow>{t.valuesEyebrow}</Eyebrow>
-          <div className="mt-12 grid gap-10 sm:grid-cols-3">
-            {t.values.map((v, i) => (
-              <div key={v.title} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties} className="border-t border-ink/15 pt-6">
-                <span className="font-display text-sm text-saffron">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em]">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink-soft">{v.text}</p>
-              </div>
             ))}
           </div>
         </Container>
