@@ -1,0 +1,202 @@
+"use client";
+
+import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+
+import type { Lang } from "@/i18n/config";
+import { localePath } from "@/i18n/config";
+
+const copy = {
+  en: {
+    eyebrow: "ARQORATECH",
+    title: "Intelligence,",
+    accent: "Architected.",
+    lead: "We engineer intelligent digital systems that turn ambitious ideas into reality.",
+    cta: "Explore Our Capabilities",
+    cta2: "See Our Work",
+    tags: ["ARCHITECTURE", "INTELLIGENCE", "ENGINEERING"],
+    scroll: "SCROLL TO EXPLORE",
+  },
+  de: {
+    eyebrow: "ARQORATECH",
+    title: "Intelligenz,",
+    accent: "architektiert.",
+    lead: "Wir entwickeln intelligente digitale Systeme, die ehrgeizige Ideen Wirklichkeit werden lassen.",
+    cta: "Unsere Leistungen entdecken",
+    cta2: "Unsere Projekte",
+    tags: ["ARCHITEKTUR", "INTELLIGENZ", "ENGINEERING"],
+    scroll: "ZUM ENTDECKEN SCROLLEN",
+  },
+};
+
+type Geo = { id: string; w: number; h: number; cx: number; hy: number; r: [number, number, number]; k: number; ripples: number };
+
+/** One composition of the three arches, their glow and their reflection. Pure SVG. */
+function Arches({ id, w, h, cx, hy, r, k, ripples }: Geo) {
+  const top = hy - r[0];
+  const arc = (rad: number) => `M${cx - rad} ${hy}A${rad} ${rad} 0 0 1 ${cx + rad} ${hy}`;
+  const widths = [3.2 * k, 2.4 * k, 1.4 * k];
+  const halo = [[[34, 0.06], [14, 0.14], [6, 0.26]], [[22, 0.05], [9, 0.11], [4.5, 0.2]], [[10, 0.04], [4, 0.1]]];
+  const lines = Array.from({ length: ripples }, (_, i) => {
+    const y = hy + 10 + i * ((h - hy - 14) / ripples);
+    const col = [cx - r[0], cx - r[1], cx + r[1], cx + r[0]][(i * 3) % 4];
+    const len = (20 + ((i * 53) % 60)) * (k > 0.8 ? 1 : 0.5);
+    return { y, x: col - len / 2 + ((i * 29) % 14) - 7, len, o: 0.5 - (i / ripples) * 0.4 };
+  });
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="ah-svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${id}-s`} gradientUnits="userSpaceOnUse" x1="0" y1={top} x2="0" y2={hy}>
+          <stop offset="0" stopColor="#ffe6b3" />
+          <stop offset=".5" stopColor="#b98a46" />
+          <stop offset="1" stopColor="#ffdba3" />
+        </linearGradient>
+        <radialGradient id={`${id}-in`} gradientUnits="userSpaceOnUse" cx={cx} cy={hy} r={r[1]}>
+          <stop offset="0" stopColor="#e0a14a" stopOpacity=".34" />
+          <stop offset=".6" stopColor="#c8873a" stopOpacity=".07" />
+          <stop offset="1" stopColor="#c8873a" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-top`} gradientUnits="userSpaceOnUse" cx={cx} cy={top} r={r[0] * 0.2}>
+          <stop offset="0" stopColor="#ffc46e" stopOpacity=".24" />
+          <stop offset="1" stopColor="#ffc46e" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-foot`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={r[0] * 0.3}>
+          <stop offset="0" stopColor="#ffd392" stopOpacity=".9" />
+          <stop offset=".4" stopColor="#f0a04b" stopOpacity=".22" />
+          <stop offset="1" stopColor="#f0a04b" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-hz`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#ffcf86" stopOpacity="0" />
+          <stop offset=".5" stopColor="#ffe0a8" stopOpacity=".9" />
+          <stop offset="1" stopColor="#ffcf86" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-beam`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={h}>
+          <stop offset="0" stopColor="#ffd9a0" stopOpacity=".85" />
+          <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={`${id}-fade`} gradientUnits="userSpaceOnUse" x1="0" y1={hy} x2="0" y2={h}>
+          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x="0" y={hy} width={w} height={h - hy}>
+          <rect x="0" y={hy} width={w} height={h - hy} fill={`url(#${id}-fade)`} />
+        </mask>
+      </defs>
+
+      {/* aura: grows after the arches are lit */}
+      <g className="ah-aura">
+        <ellipse cx={cx} cy={hy} rx={r[1]} ry={r[1] * 0.95} fill={`url(#${id}-in)`} />
+        <circle cx={cx} cy={top} r={r[0] * 0.2} fill={`url(#${id}-top)`} />
+        <circle cx={cx - r[0]} cy={hy} r={r[0] * 0.3} fill={`url(#${id}-foot)`} />
+        <circle cx={cx + r[0]} cy={hy} r={r[0] * 0.3} fill={`url(#${id}-foot)`} />
+        <circle cx={cx - r[1]} cy={hy} r={r[0] * 0.13} fill={`url(#${id}-foot)`} opacity=".7" />
+        <circle cx={cx + r[1]} cy={hy} r={r[0] * 0.13} fill={`url(#${id}-foot)`} opacity=".7" />
+      </g>
+
+      {/* faint structure, always there */}
+      <g fill="none" stroke="#d9a24a" strokeOpacity=".1" strokeWidth={k}>
+        {r.map((rad) => <path key={rad} d={arc(rad)} />)}
+      </g>
+
+      {/* the arches: traced by light, outer first */}
+      {r.map((rad, i) => (
+        <g key={rad} fill="none" strokeLinecap="round" className={`ah-arch ah-arch-${i}`}>
+          {halo[i].map(([wd, op]) => <path key={wd} d={arc(rad)} pathLength="1" className="ah-trace" stroke="#f0b865" strokeOpacity={op} strokeWidth={wd * k} />)}
+          <path d={arc(rad)} pathLength="1" className="ah-trace" stroke={`url(#${id}-s)`} strokeOpacity={i === 2 ? 0.7 : 1} strokeWidth={widths[i]} />
+          {i < 2 && <path d={arc(rad)} pathLength="1" className="ah-head" stroke="#fff1cf" strokeWidth={widths[i] * 1.8} />}
+          {i === 0 && <path d={arc(rad)} pathLength="1" className="ah-glint" stroke="#fff1cf" strokeWidth={widths[0] * 1.5} />}
+        </g>
+      ))}
+
+      {/* horizon and its reflection */}
+      <g className="ah-water">
+        <rect x={cx - r[0] * 1.45} y={hy - k * 0.8} width={r[0] * 2.9} height={k * 1.6} fill={`url(#${id}-hz)`} />
+        <g mask={`url(#${id}-m)`}>
+          <g transform={`translate(0 ${hy * 2}) scale(1 -1)`} fill="none" strokeLinecap="round">
+            <path d={arc(r[0])} stroke={`url(#${id}-s)`} strokeOpacity=".8" strokeWidth={widths[0] * 1.3} />
+            <path d={arc(r[0])} stroke="#f0b865" strokeOpacity=".16" strokeWidth={9 * k} />
+            <path d={arc(r[1])} stroke={`url(#${id}-s)`} strokeOpacity=".6" strokeWidth={widths[1] * 1.3} />
+            <path d={arc(r[2])} stroke={`url(#${id}-s)`} strokeOpacity=".35" strokeWidth={widths[2]} />
+          </g>
+          {[-r[0], -r[1], r[1], r[0]].map((dx, i) => (
+            <g key={dx} opacity={i === 0 || i === 3 ? 1 : 0.6}>
+              <rect x={cx + dx - 9 * k} y={hy} width={18 * k} height={h - hy} fill={`url(#${id}-beam)`} opacity=".45" />
+              <rect x={cx + dx - 2 * k + (i - 1.5) * 6 * k} y={hy} width={3.5 * k} height={(h - hy) * 0.8} fill={`url(#${id}-beam)`} opacity=".8" />
+            </g>
+          ))}
+          <circle cx={cx - r[0]} cy={hy + 20 * k} r={r[0] * 0.14} fill={`url(#${id}-foot)`} opacity=".55" />
+          <circle cx={cx + r[0]} cy={hy + 20 * k} r={r[0] * 0.14} fill={`url(#${id}-foot)`} opacity=".55" />
+        </g>
+        <g fill="#ffd9a0">
+          {lines.map((l, i) => <rect key={i} x={l.x} y={l.y} width={l.len} height={1.3 * (k > 0.8 ? 1 : 0.8)} rx=".6" opacity={l.o * 0.3} />)}
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+const desktop: Geo = { id: "ahd", w: 1600, h: 900, cx: 800, hy: 700, r: [579, 478, 411], k: 1, ripples: 14 };
+const mobile: Geo = { id: "ahm", w: 400, h: 345, cx: 200, hy: 310, r: [196, 165, 135], k: 0.55, ripples: 6 };
+
+export function ArchHero({ lang }: { lang: Lang }) {
+  const c = copy[lang];
+  const reduce = useReducedMotion();
+  const root = useRef<HTMLElement>(null);
+
+  // Ambient loops stop while the tab is hidden.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const sync = () => el.classList.toggle("ah-paused", document.hidden);
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  const rise = (delay: number, y = 14) => ({
+    initial: reduce ? false : { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease: [0.22, 0.8, 0.2, 1] as [number, number, number, number] },
+    className: "ah-m",
+  });
+
+  return (
+    <section ref={root} id="p-home" data-theme="dark" className="panel ah relative overflow-hidden text-[#f4ecdc]">
+      <noscript>
+        <style>{".ah-m{opacity:1!important;transform:none!important}"}</style>
+      </noscript>
+      <div className="ah-stage">
+        <div className="ah-art ah-art-wide"><Arches {...desktop} /></div>
+        <div className="ah-art ah-art-tall"><Arches {...mobile} /></div>
+
+        <LazyMotion features={domAnimation} strict>
+          <div className="ah-copy">
+            <m.p {...rise(0.7, 8)} className="ah-m ah-eyebrow"><span aria-hidden="true" />{c.eyebrow}<span aria-hidden="true" /></m.p>
+            <m.h1 {...rise(0.85, 18)} className="ah-m ah-title">
+              <span>{c.title}</span> <span className="ah-gold">{c.accent}</span>
+            </m.h1>
+            <m.p {...rise(1.15)} className="ah-m ah-lead">{c.lead}</m.p>
+            <m.div {...rise(1.4)} className="ah-m ah-cta">
+              <Link href={localePath(lang, "/build")} className="ah-btn ah-btn-gold">
+                {c.cta}
+                <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
+              <Link href={localePath(lang, "/work")} className="ah-btn ah-btn-line">
+                {c.cta2}
+                <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </Link>
+            </m.div>
+            <m.ul {...rise(1.6, 6)} className="ah-m ah-tags" aria-label="ArqoraTech">
+              {c.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            </m.ul>
+          </div>
+          <m.a {...rise(2.1, 0)} href="#p-build" className="ah-m ah-scroll">
+            <span aria-hidden="true" className="ah-scroll-line" />
+            <span>{c.scroll}</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </m.a>
+        </LazyMotion>
+      </div>
+    </section>
+  );
+}

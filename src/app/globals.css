@@ -428,3 +428,83 @@ html.snap-home {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ───────── ArqoraTech hero: three golden arches over a dark horizon ───────── */
+.ah {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(62% 48% at 50% 88%, rgba(160, 96, 28, 0.13), transparent 70%),
+    #060504;
+}
+.ah-stage {
+  position: relative;
+  container-type: inline-size;
+  margin: auto auto 0;
+  width: 100%;
+}
+.ah-svg { display: block; width: 100%; height: 100%; }
+.ah-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ah-eyebrow { display: flex; align-items: center; gap: 1.2em; font-size: max(10px, 2.8cqw); letter-spacing: 0.34em; font-weight: 600; color: #d9a24a; }
+.ah-eyebrow span { display: block; width: 3em; height: 1px; background: linear-gradient(90deg, transparent, rgba(217, 162, 74, 0.7)); }
+.ah-eyebrow span:last-child { transform: scaleX(-1); }
+.ah-title { margin-top: 1.6cqw; font-family: var(--font-display); font-weight: 500; line-height: 1.08; letter-spacing: -0.025em; color: #f6efe0; font-size: 7.4cqw; }
+.ah-title span { display: block; white-space: nowrap; }
+.ah-gold { background: linear-gradient(100deg, #f6d28b, #d9a24a 55%, #efc272); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ah-lead { margin-top: 12cqw; max-width: 86cqw; font-size: clamp(15px, 4cqw, 20px); line-height: 1.4; color: rgba(244, 236, 220, 0.8); }
+.ah-cta { margin-top: 6cqw; display: flex; flex-direction: column; gap: 3cqw; width: min(86cqw, 320px); }
+.ah-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; padding: 0.95em 1.7em; border-radius: 999px; font-weight: 600; font-size: clamp(15px, 3.9cqw, 18px); white-space: nowrap; transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease; }
+.ah-btn-gold { color: #1b1207; background: linear-gradient(180deg, #f8d58c, #d6a049); box-shadow: 0 0 28px rgba(240, 170, 70, 0.25); }
+.ah-btn-gold:hover { transform: translateY(-1px); box-shadow: 0 0 38px rgba(240, 170, 70, 0.42); }
+.ah-btn-line { color: #f4ecdc; border: 1px solid rgba(244, 236, 220, 0.5); background: rgba(0, 0, 0, 0.25); }
+.ah-btn-line:hover { background: rgba(244, 236, 220, 0.1); border-color: rgba(244, 236, 220, 0.8); }
+.ah-btn:focus-visible, .ah-scroll:focus-visible { outline: 2px solid #f0c070; outline-offset: 3px; }
+.ah-tags { margin-top: 6cqw; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 0.9em; font-size: clamp(9px, 2.3cqw, 12px); letter-spacing: 0.2em; font-weight: 600; color: #d9a24a; }
+.ah-tags li + li::before { content: "•"; margin-right: 0.9em; opacity: 0.8; }
+.ah-scroll { position: relative; z-index: 2; margin: 7cqw auto 0; padding-bottom: 7cqw; width: max-content; display: flex; flex-direction: column; align-items: center; gap: 0.6em; font-size: clamp(10px, 2.4cqw, 12px); letter-spacing: 0.3em; color: rgba(244, 236, 220, 0.75); }
+.ah-scroll-line { display: block; width: 1px; height: 22px; background: linear-gradient(#d9a24a, transparent); }
+.ah-art-wide { display: none; }
+.ah-art-tall { position: relative; aspect-ratio: 400 / 345; margin-top: clamp(64px, 9svh, 100px); }
+.ah-stage { width: min(100%, 640px); }
+.ah-copy { margin-top: -37cqw; }
+.ah-art-tall .ah-glint { display: none; }
+
+/* Wide screens: the full 16:9 composition, copy inside the innermost arch */
+@media (min-width: 768px) and (min-aspect-ratio: 23/20) {
+  .ah-stage { width: min(100%, calc(100svh * 1.7778)); aspect-ratio: 16 / 9; }
+  .ah-art-wide { display: block; position: absolute; inset: 0; }
+  .ah-art-tall { display: none; }
+  .ah-copy { position: absolute; inset: 0; margin-top: 0; padding-top: 23.2cqw; }
+  .ah-eyebrow { font-size: max(11px, 0.95cqw); }
+  .ah-title { margin-top: 0.9cqw; font-size: max(28px, 3.7cqw); }
+  .ah-title span { display: inline; }
+  .ah-lead { margin-top: 1.3cqw; max-width: 40cqw; font-size: max(14px, 1.6cqw); }
+  .ah-cta { margin-top: 2.2cqw; flex-direction: row; width: auto; gap: 1.4cqw; }
+  .ah-btn { font-size: max(13px, 1.1cqw); padding: 0.95em 1.9em; }
+  .ah-tags { margin-top: 2.5cqw; flex-wrap: nowrap; gap: 1.6cqw; font-size: max(10px, 0.85cqw); letter-spacing: 0.3em; }
+  .ah-tags li + li::before { margin-right: 1.6cqw; }
+  .ah-scroll { position: absolute; left: 0; right: 0; bottom: 2.4cqw; margin: 0 auto; padding: 0; font-size: max(10px, 0.78cqw); }
+  .ah-scroll-line { height: max(18px, 2.2cqw); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ah-trace, .ah-head { stroke-dasharray: 1; }
+  .ah-trace { animation: ah-draw 1.8s cubic-bezier(0.55, 0, 0.25, 1) both; }
+  .ah-head { stroke-dasharray: 0.07 3; animation: ah-head 1.8s cubic-bezier(0.55, 0, 0.25, 1) both; }
+  .ah-arch-0 .ah-trace, .ah-arch-0 .ah-head { animation-delay: 0.2s; }
+  .ah-arch-1 .ah-trace, .ah-arch-1 .ah-head { animation-delay: 0.85s; animation-duration: 1.6s; }
+  .ah-arch-2 .ah-trace { animation-delay: 1.35s; animation-duration: 1.4s; }
+  .ah-aura { opacity: 0; animation: ah-fade 2.2s ease 1.5s forwards, ah-breathe 10s ease-in-out 3.7s infinite; }
+  .ah-water { opacity: 0; animation: ah-fade 2s ease 1.8s forwards; }
+  .ah-glint { stroke-dasharray: 0.05 3; opacity: 0; animation: ah-glint 12s ease-in-out 5s infinite; }
+  .ah-scroll-line { animation: ah-pulse 3.2s ease-in-out 3s infinite; }
+}
+@keyframes ah-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ah-head { from { stroke-dashoffset: 0.07; opacity: 1; } to { stroke-dashoffset: -0.93; opacity: 0.1; } }
+@keyframes ah-fade { to { opacity: 1; } }
+@keyframes ah-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+@keyframes ah-glint { 0% { stroke-dashoffset: 0.05; opacity: 0; } 4% { opacity: 0.8; } 26% { opacity: 0.45; } 32%, 100% { stroke-dashoffset: -0.95; opacity: 0; } }
+@keyframes ah-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.ah-paused *, .ah-paused { animation-play-state: paused !important; }
+.ah-head { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .ah-head { opacity: 1; } }

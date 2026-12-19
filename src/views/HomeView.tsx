@@ -5,10 +5,10 @@ import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { DemoSwitcher, type DemoItem } from "@/components/home/DemoSwitcher";
 import { BrowserFrame, PhoneFrame } from "@/components/home/frames";
-import { Logo3DClient } from "@/components/home/Logo3DClient";
-import { IdeaBox, PanelNav } from "@/components/home/PanelUI";
+import { ArchHero } from "@/components/home/ArchHero";
+import { PanelNav } from "@/components/home/PanelUI";
 import { HospitalMock } from "@/components/home/visuals";
-import { Magnetic, Parallax, RotatingWords, ScrollProgress, Tilt } from "@/components/motion";
+import { Parallax, ScrollProgress, Tilt } from "@/components/motion";
 import { ButtonLink, Container, CtaBand, Eyebrow } from "@/components/ui";
 import { faqs } from "@/data/faq";
 import { homeText } from "@/data/home";
@@ -82,38 +82,8 @@ export function HomeView({ lang }: { lang: Lang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <PanelNav ids={panelIds} labels={pn.nav} scrollLabel={pn.scroll} />
 
-      {/* 1 · Hero: the 3D logo fills the screen, everything is visible without scrolling */}
-      <section id="p-home" data-theme="dark" className="panel relative flex flex-col overflow-hidden bg-night text-white">
-        <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0" />
-        <div className="absolute inset-0 z-0">
-          <Logo3DClient className="h-full w-full" />
-        </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(9,12,24,0.75)_100%)]" />
-
-        <div className="pointer-events-none relative z-10 flex flex-1 flex-col items-center px-5 pb-10 pt-28 text-center sm:pt-32">
-          <p className="fade-in shine pointer-events-auto hidden items-center gap-2 sm:inline-flex rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/90 backdrop-blur sm:text-sm">
-            <span className="pulse-ring h-2 w-2 rounded-full bg-[#25d366]" />
-            {h.hero.badge}
-          </p>
-          <h1 lang={lang} className="word mt-5 max-w-5xl font-display text-[2.2rem] font-semibold leading-[1.02] tracking-[-0.045em] [hyphens:auto] sm:text-6xl lg:text-7xl [@media(max-height:820px)]:lg:text-6xl" style={{ "--i": 2 } as React.CSSProperties}>
-            {h.hero.title} <span className="text-gradient">{h.hero.accent}</span>
-          </h1>
-          <p className="word mt-4 font-display text-lg font-medium text-white/90 sm:text-2xl" style={{ "--i": 4 } as React.CSSProperties}>
-            {h.hero.lead} <RotatingWords words={h.hero.words} className="text-gradient" />
-          </p>
-
-          <div className="flex-1" />
-
-          <div className="fade-in pointer-events-auto flex w-full flex-col items-center gap-6 [animation-delay:0.5s]">
-            <IdeaBox contactPath={contact} label={pn.ask.label} placeholder={pn.ask.placeholder} go={pn.ask.go} chips={pn.ask.chips} />
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Magnetic><ButtonLink href={contact} variant="light">{h.hero.cta}</ButtonLink></Magnetic>
-              <Magnetic><ButtonLink href={product} variant="ghost-light">{h.hero.cta2}</ButtonLink></Magnetic>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1 · Hero: three golden arches, pure SVG + CSS, copy inside the innermost arch */}
+      <ArchHero lang={lang} />
 
       {/* 2 · Build */}
       <Panel id="p-build" glow="iris" eyebrow={h.pillars.items[0].tag} title={h.pillars.items[0].title} text={h.pillars.items[0].text} cta={pn.build.cta} href={service("crm-software")}>

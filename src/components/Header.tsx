@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Logo } from "@/components/Logo";
+import { ArchMark } from "@/components/ArchMark";
 import { aspects, aspectUi } from "@/data/aspects";
 import { menuData } from "@/data/menu";
 import { Visual } from "@/components/home/Visual";
@@ -129,9 +129,9 @@ export function Header({ lang }: { lang: Lang }) {
   const sec = current.sections[Math.min(hover, current.sections.length - 1)];
 
   const barTone = open
-    ? "text-white"
+    ? "text-[#f4ecdc]"
     : dark
-      ? `text-white ${scrolled ? "bg-night/55 backdrop-blur-xl" : ""}`
+      ? `text-[#f4ecdc] ${scrolled ? "bg-[#070605]/65 backdrop-blur-xl" : ""}`
       : `text-ink ${scrolled ? "bg-white/75 backdrop-blur-xl shadow-[0_8px_30px_-16px_rgba(14,18,34,0.25)]" : ""}`;
 
   return (
@@ -153,9 +153,9 @@ export function Header({ lang }: { lang: Lang }) {
         {/* The bar */}
         <div ref={bar} className={`relative z-[2] transition-colors duration-500 ${barTone}`}>
           <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-7">
-            <Link href={localePath(lang, "/")} className="flex items-center gap-2.5" aria-label={site.name}>
-              <Logo size={32} />
-              <span className="font-display text-[19px] font-semibold tracking-tight">arqora</span>
+            <Link href={localePath(lang, "/")} className="flex items-center gap-2.5">
+              <ArchMark size={44} />
+              <span className="text-[15px] font-medium uppercase tracking-[0.28em] sm:text-[17px]">ARQORA<span className="text-[#d9a24a]">TECH</span></span>
             </Link>
 
             <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
@@ -167,10 +167,10 @@ export function Header({ lang }: { lang: Lang }) {
                     href={localePath(lang, `/${g.slug}`)}
                     onPointerEnter={(e) => e.pointerType === "mouse" && show(g.slug)}
                     onFocus={() => show(g.slug)}
-                    className={`relative rounded-md px-4 py-2 text-[15px] font-medium transition-colors ${light ? "hover:bg-white/10" : "hover:bg-ink/5"} ${open && active === g.slug ? (light ? "bg-white/10" : "bg-ink/5") : ""}`}
+                    className={`relative rounded-md px-4 py-2 text-[15px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && active === g.slug ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
                   >
                     {g.label}
-                    {here && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-iris to-saffron" />}
+                    {here && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#f6d28b] to-[#c8903a]" />}
                   </Link>
                 );
               })}
@@ -180,7 +180,7 @@ export function Header({ lang }: { lang: Lang }) {
                 aria-controls="site-tray"
                 onPointerEnter={(e) => e.pointerType === "mouse" && show("more")}
                 onClick={() => (open && more ? hide() : show("more"))}
-                className={`rounded-md px-4 py-2 text-[15px] font-medium transition-colors ${light ? "hover:bg-white/10" : "hover:bg-ink/5"} ${open && more ? (light ? "bg-white/10" : "bg-ink/5") : ""}`}
+                className={`rounded-md px-4 py-2 text-[15px] font-medium transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"} ${open && more ? (light ? "bg-[#d9a24a]/15" : "bg-ink/5") : ""}`}
               >
                 {m.more}
               </button>
@@ -192,9 +192,10 @@ export function Header({ lang }: { lang: Lang }) {
               </span>
               <Link
                 href={localePath(lang, m.talkHref)}
-                className={`hidden rounded-md px-4 py-2 text-[15px] font-medium transition-colors lg:block ${light ? "hover:bg-white/10" : "hover:bg-ink/5"}`}
+                className={`mx-1 hidden items-center gap-1.5 rounded-full border px-5 py-2 text-[15px] font-semibold transition-colors lg:flex ${light ? "border-[#d9a24a]/70 text-[#f6d28b] hover:bg-[#d9a24a]/15" : "border-[#b9822f] text-[#8a5a14] hover:bg-[#b9822f]/10"}`}
               >
                 {m.talk}
+                <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
               <button
                 type="button"
@@ -202,7 +203,7 @@ export function Header({ lang }: { lang: Lang }) {
                 aria-controls="site-tray"
                 onPointerEnter={(e) => e.pointerType === "mouse" && window.innerWidth >= 1024 && show(active)}
                 onClick={() => (open ? hide() : show(active))}
-                className={`flex items-center gap-2 rounded-md px-3.5 py-2 text-[15px] font-semibold transition-colors ${light ? "hover:bg-white/10" : "hover:bg-ink/5"}`}
+                className={`flex items-center gap-2 rounded-md px-3.5 py-2 text-[15px] font-semibold transition-colors ${light ? "hover:bg-[#d9a24a]/15" : "hover:bg-ink/5"}`}
               >
                 {open ? m.close : m.menu}
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -211,6 +212,7 @@ export function Header({ lang }: { lang: Lang }) {
               </button>
             </div>
           </div>
+          {light && <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#d9a24a]/35 to-transparent" />}
         </div>
 
         {/* The tray: holds the whole site. Quiet on purpose: two zones, one fade. */}
@@ -219,7 +221,7 @@ export function Header({ lang }: { lang: Lang }) {
           data-open={open}
           inert={!open}
           aria-hidden={!open}
-          className="tray absolute inset-x-0 top-0 z-[1] max-h-[100svh] overflow-y-auto overflow-x-hidden bg-[#0a0d1c] text-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] lg:rounded-b-[2.25rem]"
+          className="tray absolute inset-x-0 top-0 z-[1] max-h-[100svh] overflow-y-auto overflow-x-hidden bg-[#070605] text-[#f4ecdc] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] lg:rounded-b-[2.25rem]"
         >
           <div className="mx-auto flex max-w-6xl flex-col px-6 pb-9 pt-24 sm:px-8 lg:pt-28">
             {/* Phones: the four aspects, each with its offerings as quiet chips */}
