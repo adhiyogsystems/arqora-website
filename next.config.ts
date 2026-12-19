@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     // The old Vercel address keeps working, but sends people (and Google) to the real domain.
     return [
+      // The template gallery became the website builder.
+      { source: "/templates", destination: "/website-builder", permanent: true },
+      { source: "/de/templates", destination: "/de/website-builder", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "arqoratech.vercel.app" }],
@@ -36,7 +39,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The website builder shows demo sites in a live preview frame on our own pages.
+      { source: "/demo/:path*", headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }] },
+    ];
   },
 };
 

@@ -5,7 +5,7 @@ import "./studio.css";
 import { niches } from "@/demo/niches";
 import type { Lang } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
-import { deLabels } from "@/views/TemplatesView";
+import { deLabels } from "@/demo/design";
 
 const order = ["clinic", "restaurant", "salon", "gym", "hotel", "school", "coaching", "bakery", "supermarket", "bookshop"];
 
@@ -28,7 +28,7 @@ const copy = {
     },
     toolsTitle: "Also built by us, for our clients",
     tools: [
-      { k: "10", t: "Industry designs", d: "Ready, premium website designs for ten business types, shaped to your brand.", href: "/templates", cta: "Browse designs" },
+      { k: "10", t: "Website builder", d: "Ten industries, four design levels, your logo and colours. Build and preview your website in a minute.", href: "/website-builder", cta: "Open the builder" },
       { k: "★", t: "Review engine", d: "Counter QR poster, review page and WhatsApp requests that turn happy customers into 5-star reviews.", href: "/grow#reputation", cta: "Grow reviews" },
       { k: "AI", t: "AI-search ready", d: "Structured data, llms.txt and clean code so Google and AI assistants understand and recommend you.", href: "/ai", cta: "Explore AI" },
     ],
@@ -51,7 +51,7 @@ const copy = {
     },
     toolsTitle: "Ebenfalls von uns gebaut, für unsere Kunden",
     tools: [
-      { k: "10", t: "Branchen-Designs", d: "Fertige, hochwertige Website-Designs für zehn Branchen, angepasst an Ihre Marke.", href: "/templates", cta: "Designs ansehen" },
+      { k: "10", t: "Website-Baukasten", d: "Zehn Branchen, vier Design-Stufen, Ihr Logo und Ihre Farben. Website in einer Minute erstellen.", href: "/website-builder", cta: "Baukasten öffnen" },
       { k: "★", t: "Bewertungs-Engine", d: "QR-Poster, Bewertungsseite und WhatsApp-Anfragen, die zufriedene Kunden zu 5-Sterne-Bewertungen machen.", href: "/grow#reputation", cta: "Bewertungen steigern" },
       { k: "KI", t: "Bereit für KI-Suche", d: "Strukturierte Daten, llms.txt und sauberer Code, damit Google und KI-Assistenten Sie verstehen und empfehlen.", href: "/ai", cta: "KI entdecken" },
     ],

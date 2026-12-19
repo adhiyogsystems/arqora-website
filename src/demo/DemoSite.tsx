@@ -20,14 +20,17 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { Fragment } from "react";
 import QRCode from "qrcode";
 
 import { PayBox, rupees } from "@/components/PayBox";
-import { OrderCart, RequestForm } from "@/demo/interactive";
+import "@/demo/demo.css";
+import { resolveDesign, tiers, type Design } from "@/demo/design";
+import { DemoMotion, OrderCart, RequestForm } from "@/demo/interactive";
 import { defaultMonthly, defaultPrice, intlPhone, type Lead } from "@/demo/lead";
 import { img, kits, looks, sampleReviews } from "@/demo/looks";
 import type { IconName, Niche } from "@/demo/niches";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 
 const icons: Record<IconName, LucideIcon> = {
   Scissors,
@@ -57,18 +60,29 @@ export type Prospect = {
   url?: string;
   /** Name and address come live from Google Maps (attribution shown). */
   googleData?: boolean;
+  /** Design tier, colours and logo chosen in the website builder. */
+  design?: Design;
+  /** The builder choices as a query string, so "Get this website" reopens the builder with them. */
+  query?: string;
 };
 
-/** Turns "?n=&c=&p=&a=" into a clean prospect, falling back to the niche's sample business. */
+const builderKeys = ["n", "c", "p", "s", "b", "t", "bg", "ac", "f", "l"];
+
+/** Turns "?n=&c=&p=&a=" (plus the builder's design choices) into a clean prospect, falling back to the niche's sample business. */
 export function readProspect(niche: Niche, q: Record<string, string | string[] | undefined>): Prospect {
-  const get = (k: string) => (Array.isArray(q[k]) ? q[k]![0] : (q[k] as string | undefined))?.trim().slice(0, 80) ?? "";
+  const raw = (k: string) => (Array.isArray(q[k]) ? q[k]![0] : (q[k] as string | undefined))?.trim() ?? "";
+  const get = (k: string) => raw(k).slice(0, 80);
   const digits = get("p").replace(/\D/g, "");
+  const query = new URLSearchParams();
+  for (const k of builderKeys) if (raw(k)) query.set(k, raw(k).slice(0, 400));
   return {
     name: get("n") || niche.defaultName,
     city: get("c") || "your city",
     phone: intlPhone(digits),
     area: get("a"),
     personalised: Boolean(get("n")),
+    design: resolveDesign(niche, (k) => (k === "l" ? raw(k).slice(0, 400) : get(k))),
+    query: query.toString(),
   };
 }
 
@@ -96,9 +110,35 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
   const look = looks[niche.slug];
   const kit = kits[niche.slug];
   const Icon = icons[niche.icon];
-  const c = niche.colors;
+  const d = prospect.design ?? resolveDesign(niche, () => "");
+  const c = d.colors;
   const sendTo = prospect.phone.length >= 11 ? prospect.phone : site.whatsapp;
-  const serif = niche.serif ? "font-[family-name:var(--font-fraunces)]" : "font-display";
+  const serif = d.serif ? "font-[family-name:var(--font-fraunces)]" : "font-display";
+  const tier = tiers.find((t) => t.key === d.key)!;
+  const builderHref = `/website-builder/${niche.slug}${prospect.query ? `?${prospect.query}` : ""}#get`;
+  const initials = prospect.name.split(/\s+/).filter((w) => /^[\p{L}\p{N}]/u.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+  /** Splits a headline into words that rise in one after another (Motion and Signature). */
+  const words = (s: string) =>
+    d.motion
+      ? s.split(" ").map((w, i) => (
+          <Fragment key={i}>
+            <span className="dm-w" style={{ "--i": i } as React.CSSProperties}>{w}</span>{" "}
+          </Fragment>
+        ))
+      : s;
+  /** Logos sit on an ivory plate over photos and dark palettes, so dark logos stay visible. */
+  const mark = (light?: boolean, size = "h-11 w-11", text = "text-base") =>
+    d.logo ? (
+      <span className={`flex shrink-0 items-center ${light || d.dark ? "rounded-xl bg-[#fbf7ef] px-2 py-1.5 shadow-lg" : ""}`}>
+        <img src={d.logo} alt={`${prospect.name} logo`} referrerPolicy="no-referrer" className={`${light || d.dark ? "h-8" : "h-11"} w-auto max-w-[9rem] object-contain`} />
+      </span>
+    ) : d.signature ? (
+      <span className={`dm-mono flex ${size} shrink-0 items-center justify-center rounded-full border border-[var(--accent)] ${text} font-semibold text-[var(--accent)]`}>{initials || "★"}</span>
+    ) : (
+      <span className={`flex ${size} shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--on-accent)]`}>
+        <Icon size={22} />
+      </span>
+    );
   const display = (s: string) => `${serif} ${s}`;
   const upper = look.heroStyle === "bold" ? "uppercase tracking-[-0.02em]" : "";
   const price = prospect.price ?? niche.price;
@@ -107,7 +147,7 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
   const wa = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
   const makeItYours = prospect.personalised
     ? wa(`Hi Arqora, I want to claim the website you made for ${prospect.name}${prospect.url ? `: ${prospect.url}` : ""}`)
-    : wa(`Hi Arqora, I saw the ${niche.label.toLowerCase()} website template. I'd like one for my business.`);
+    : wa(`Hi Arqora, I like the ${tier.name.en} ${niche.label.toLowerCase()} website design${prospect.personalised ? ` for ${prospect.name}` : ""}. I'd like one for my business: ${new URL(`/demo/${niche.slug}${prospect.query ? `?${prospect.query}` : ""}`, siteUrl).toString()}`);
   const customise = wa(`Hi Arqora, I like the website for ${prospect.name}${prospect.url ? ` (${prospect.url})` : ""}. I'd like some changes:`);
   const reviews = sampleReviews[niche.slug] ?? [];
   const stars = (n: number, size = 16) => (
@@ -118,11 +158,13 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
     </span>
   );
   const optIn = `https://wa.me/${sendTo}?text=${encodeURIComponent(`Hi ${prospect.name}, please send me your offers on WhatsApp.`)}`;
-  const qr = await QRCode.toString(optIn, { type: "svg", margin: 0, color: { dark: c.ink, light: "#0000" } });
+  const qr = await QRCode.toString(optIn, { type: "svg", margin: 0, color: { dark: d.dark ? "#14110c" : c.ink, light: "#0000" } });
   const mapQuery = encodeURIComponent([prospect.name, prospect.area, prospect.city === "your city" ? "" : prospect.city].filter(Boolean).join(", "));
   const options = niche.offerings.map((o) => o.name);
   const cta = niche.feature.type === "order" ? "Order now" : niche.feature.type === "enquiry" ? "Enquire" : "Book now";
-  const onPhoto = look.heroStyle === "photo";
+  const onPhoto = look.heroStyle === "photo" || d.signature;
+  /** Lead links (/p/…) carry a claim offer; builder previews send people back to the builder instead. */
+  const lead = Boolean(prospect.url);
 
   const style = {
     "--bg": c.bg,
@@ -138,9 +180,7 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
   const header = (light?: boolean) => (
     <header className={`relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6 ${light ? "text-white" : ""}`}>
       <a href="#top" className="flex min-w-0 items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--on-accent)]">
-          <Icon size={22} />
-        </span>
+        {mark(light)}
         <span className={display(`truncate text-lg font-semibold leading-tight sm:text-xl ${upper}`)}>{prospect.name}</span>
       </a>
       <nav className={`hidden items-center gap-7 text-[15px] md:flex ${light ? "text-white/80" : "text-[var(--muted)]"}`}>
@@ -186,15 +226,48 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
   /* ---------- hero variants ---------- */
 
   let hero: React.ReactNode;
-  if (look.heroStyle === "photo") {
+  if (d.signature) {
+    hero = (
+      <section id="top" className="dm-sig relative flex min-h-[100svh] flex-col overflow-hidden text-white">
+        <img src={img(look.hero, 2000)} alt="" className="dm-ken absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(0,0,0,0.35),rgba(0,0,0,0.82))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,var(--bg))]" />
+        {header(true)}
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-6 text-center sm:px-6">
+          <div className="dm-crest" aria-hidden={!d.logo}>
+            {d.logo ? (
+              <span className="flex items-center justify-center rounded-[1.4rem] bg-[#fbf7ef] px-4 py-3 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
+                <img src={d.logo} alt={`${prospect.name} logo`} referrerPolicy="no-referrer" className="h-16 w-auto max-w-[11rem] object-contain sm:h-20" />
+              </span>
+            ) : (
+              <span className={display("text-4xl font-semibold text-[var(--accent)]")}>{initials || "★"}</span>
+            )}
+          </div>
+          <p className="dm-kick mt-8 text-xs font-semibold uppercase tracking-[0.34em] text-white/80">{fill(niche.kicker, prospect)}</p>
+          <h1 className={display("mt-6 text-[2.8rem] font-medium leading-[1.02] tracking-[-0.02em] sm:text-7xl lg:text-8xl")}>{words(fill(niche.headline, prospect))}</h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80">{fill(niche.sub, prospect)}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="#action" className="dm-shine flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-8 py-4 font-semibold text-[var(--on-accent)]">
+              <MessageCircle size={18} /> {niche.feature.button}
+            </a>
+            <a href="#offer" className="flex items-center justify-center gap-2 rounded-full border border-white/35 px-8 py-4 font-semibold text-white backdrop-blur">
+              {niche.offeringsTitle}
+            </a>
+          </div>
+          <div className="flex justify-center">{meta(true)}</div>
+        </div>
+        <span className="dm-cue" aria-hidden="true" />
+      </section>
+    );
+  } else if (look.heroStyle === "photo") {
     hero = (
       <section id="top" className="relative overflow-hidden">
-        <img src={img(look.hero, 2000)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={img(look.hero, 2000)} alt="" className="dm-ken absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.78),rgba(0,0,0,0.45)_55%,rgba(0,0,0,0.15))]" />
         {header(true)}
         <div className="relative z-10 mx-auto max-w-6xl px-4 pb-28 pt-16 text-white sm:px-6 sm:pt-24">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/80">{fill(niche.kicker, prospect)}</p>
-          <h1 className={display("mt-5 max-w-2xl text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.02em] sm:text-7xl")}>{fill(niche.headline, prospect)}</h1>
+          <h1 className={display("mt-5 max-w-2xl text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.02em] sm:text-7xl")}>{words(fill(niche.headline, prospect))}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{fill(niche.sub, prospect)}</p>
           {buttons(true)}
           {meta(true)}
@@ -233,11 +306,11 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
         {header()}
         <div className="mx-auto max-w-6xl px-4 pb-10 pt-2 sm:px-6">
           <div className="relative overflow-hidden rounded-[2rem]">
-            <img src={img(look.hero, 2000)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={img(look.hero, 2000)} alt="" className="dm-ken absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.75),rgba(0,0,0,0.25))]" />
             <div className="relative px-6 py-14 text-white sm:px-12 sm:py-20">
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">{fill(niche.kicker, prospect)}</p>
-              <h1 className={display("mt-4 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl")}>{fill(niche.headline, prospect)}</h1>
+              <h1 className={display("mt-4 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl")}>{words(fill(niche.headline, prospect))}</h1>
               <p className="mt-5 max-w-lg text-lg text-white/85">{fill(niche.sub, prospect)}</p>
               <a href="#action" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-7 py-4 font-semibold text-[var(--on-accent)]">
                 <ShoppingCart size={18} /> Start shopping
@@ -263,7 +336,7 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-6 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-12">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">{fill(niche.kicker, prospect)}</p>
-            <h1 className={display("mt-5 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl")}>{fill(niche.headline, prospect)}</h1>
+            <h1 className={display("mt-5 text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl")}>{words(fill(niche.headline, prospect))}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{fill(niche.sub, prospect)}</p>
             {buttons()}
             {meta()}
@@ -272,9 +345,9 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
             <img
               src={img(look.hero, 1400)}
               alt=""
-              className={`aspect-[4/4.4] w-full object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)] ${niche.slug === "school" || niche.slug === "bakery" ? "rounded-t-full rounded-b-[2rem]" : "rounded-[2rem]"}`}
+              className={`dm-ken2 aspect-[4/4.4] w-full object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)] ${niche.slug === "school" || niche.slug === "bakery" ? "rounded-t-full rounded-b-[2rem]" : "rounded-[2rem]"}`}
             />
-            <div className="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl bg-[var(--surface)] p-4 shadow-xl sm:-left-6">
+            <div className="dm-bob absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl bg-[var(--surface)] p-4 shadow-xl sm:-left-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25d366] text-white">
                 <MessageCircle size={20} />
               </span>
@@ -292,7 +365,8 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
   /* ---------- offerings variants ---------- */
 
   const heading = (t: string, sub?: string) => (
-    <div className="max-w-2xl">
+    <div className="max-w-2xl" data-rv>
+      {d.signature && <span className="dm-orn" aria-hidden="true" />}
       <h2 className={display(`text-3xl font-semibold tracking-[-0.01em] sm:text-5xl ${upper}`)}>{t}</h2>
       {sub && <p className="mt-3 text-[var(--muted)]">{sub}</p>}
     </div>
@@ -424,39 +498,44 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
   }
 
   return (
-    <div style={style} className="min-h-screen bg-[var(--bg)] font-sans text-[var(--ink)]">
-      {/* Arqora demo banner */}
-      <div className="sticky top-0 z-50 bg-[#090c18] text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 text-[13px] sm:px-6">
-          <p className="flex min-w-0 items-center gap-2">
-            <Sparkles size={15} className="shrink-0 text-[#f0a04b]" />
-            <span className="truncate">
-              {prospect.personalised ? (
-                <>Free preview made for <strong>{prospect.name}</strong> by Arqora. Not their official site yet.</>
-              ) : (
-                <>Template preview by Arqora. This design can be yours.</>
-              )}
-            </span>
-          </p>
-          {prospect.personalised ? (
-            <a href="#claim" className="shrink-0 rounded-lg bg-[#f0a04b] px-3 py-1.5 font-semibold text-[#090c18]">
-              Claim · {price}
-            </a>
-          ) : (
-            <a href={makeItYours} target="_blank" rel="noopener noreferrer" className="shrink-0 rounded-lg bg-white px-3 py-1.5 font-semibold text-[#090c18]">
-              Make it yours
-            </a>
-          )}
+    <div style={style} data-design={d.layout} data-dark={d.dark || undefined} className="dm-root min-h-screen bg-[var(--bg)] font-sans text-[var(--ink)]">
+      {/* Arqora demo banner (hidden inside the builder preview) */}
+      {!d.embed && (
+        <div className="sticky top-0 z-50 border-b border-[#d6b16a]/20 bg-[#0a0806]/95 text-[#f6efe2] backdrop-blur">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 text-[13px] sm:px-6">
+            <p className="flex min-w-0 items-center gap-2">
+              <Sparkles size={15} className="shrink-0 text-[#e9bf72]" />
+              <span className="truncate">
+                {lead ? (
+                  <>Free preview made for <strong>{prospect.name}</strong> by Arqora. Not their official site yet.</>
+                ) : (
+                  <><strong className="text-[#f3d08f]">{tier.name.en} design</strong> · {tier.price.en} · Preview by ArqoraTech</>
+                )}
+              </span>
+            </p>
+            {lead ? (
+              <a href="#claim" className="shrink-0 rounded-full bg-[#e9bf72] px-3.5 py-1.5 font-semibold text-[#1a1208]">
+                Claim · {price}
+              </a>
+            ) : (
+              <Link href={builderHref} className="shrink-0 rounded-full bg-gradient-to-r from-[#fff0cc] to-[#e9a94f] px-3.5 py-1.5 font-semibold text-[#1a1208]">
+                Get this website
+              </Link>
+            )}
+          </div>
         </div>
-      </div>
+      )}
+
+      {d.motion && <DemoMotion />}
 
       {hero}
+
 
       {/* Facts band */}
       {look.facts && (
         <section className={onPhoto ? "relative z-10 -mt-12" : ""}>
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid grid-cols-3 divide-x divide-[color-mix(in_srgb,var(--ink)_10%,transparent)] rounded-3xl bg-[var(--surface)] py-6 shadow-[0_30px_60px_-35px_rgba(0,0,0,0.35)]">
+            <div data-rv className="grid grid-cols-3 divide-x divide-[color-mix(in_srgb,var(--ink)_10%,transparent)] rounded-3xl bg-[var(--surface)] py-6 shadow-[0_30px_60px_-35px_rgba(0,0,0,0.35)]">
               {look.facts.map(([big, small]) => (
                 <div key={big} className="px-3 text-center">
                   <p className={display(`text-2xl font-semibold text-[var(--accent)] sm:text-3xl ${upper}`)}>{big}</p>
@@ -466,6 +545,21 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
             </div>
           </div>
         </section>
+      )}
+
+      {/* Moving ticker (Motion and Signature) */}
+      {d.motion && (
+        <div className={`dm-ticker ${look.facts ? "mt-10" : ""}`} aria-hidden="true">
+          <div className="dm-track">
+            {[0, 1].map((k) => (
+              <span key={k} className="dm-row">
+                {[...niche.highlights.map(([t]) => t), ...options.slice(0, 5)].map((x, i) => (
+                  <span key={i} className={display("dm-item")}>{x}<i>✦</i></span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
       )}
 
       {/* School quick links */}
@@ -484,11 +578,11 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
       {/* Highlights */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-3">
-          {niche.highlights.map(([t, d], i) => (
-            <div key={t}>
+          {niche.highlights.map(([t, dsc], i) => (
+            <div key={t} data-rv style={{ "--i": i } as React.CSSProperties}>
               <span className={display(`text-sm font-semibold text-[var(--accent)]`)}>0{i + 1}</span>
               <h2 className={display(`mt-2 text-xl font-semibold ${upper}`)}>{t}</h2>
-              <p className="mt-2 leading-relaxed text-[var(--muted)]">{d}</p>
+              <p className="mt-2 leading-relaxed text-[var(--muted)]">{dsc}</p>
             </div>
           ))}
         </div>
@@ -502,7 +596,7 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
       {/* Special offer (non-shop) */}
       {look.special && look.heroStyle !== "shop" && (
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <div className="relative overflow-hidden rounded-[2rem] bg-[var(--accent)] p-8 text-[var(--on-accent)] sm:p-12">
+          <div data-rv className="relative overflow-hidden rounded-[2rem] bg-[var(--accent)] p-8 text-[var(--on-accent)] sm:p-12">
             <Icon aria-hidden="true" className="absolute -right-6 -top-6 opacity-15" size={180} />
             <p className="text-sm font-semibold uppercase tracking-[0.2em] opacity-80">Special</p>
             <p className={display("mt-3 text-3xl font-semibold sm:text-4xl")}>{look.special.title}</p>
@@ -590,7 +684,7 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
         {heading("Gallery")}
         <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
           {look.gallery.map((g, i) => (
-            <figure key={g} className={`relative overflow-hidden rounded-2xl ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+            <figure key={g} data-rv style={{ "--i": i } as React.CSSProperties} className={`relative overflow-hidden rounded-2xl ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
               <img src={img(g, i === 0 ? 1200 : 700)} alt={niche.gallery[i] ?? ""} className="h-full min-h-40 w-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur">
                 {niche.gallery[i]}
@@ -614,8 +708,8 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
             )}
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {reviews.map(([text, who]) => (
-              <figure key={who} className="flex flex-col rounded-3xl bg-[var(--surface)] p-6">
+            {reviews.map(([text, who], i) => (
+              <figure key={who} data-rv style={{ "--i": i } as React.CSSProperties} className="flex flex-col rounded-3xl bg-[var(--surface)] p-6">
                 {stars(5)}
                 <blockquote className="mt-4 flex-1 leading-relaxed">“{text}”</blockquote>
                 <figcaption className="mt-5 text-sm font-semibold text-[var(--muted)]">{who}</figcaption>
@@ -628,7 +722,7 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
 
       {/* WhatsApp offers opt-in */}
       <section id="offers" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
-        <div className="grid items-center gap-8 rounded-[2rem] bg-[var(--surface)] p-6 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.4)] sm:p-10 md:grid-cols-[1fr_auto]">
+        <div data-rv className="grid items-center gap-8 rounded-[2rem] bg-[var(--surface)] p-6 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.4)] sm:p-10 md:grid-cols-[1fr_auto]">
           <div>
             <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#1da851]">
               <MessageCircle size={16} /> WhatsApp offers
@@ -687,17 +781,17 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
       </footer>
 
       {/* Claim offer (personalised previews) */}
-      {prospect.personalised && (
-        <section id="claim" className="scroll-mt-12 bg-[#090c18] px-4 py-16 text-white sm:px-6 sm:py-20">
+      {lead && (
+        <section id="claim" className="scroll-mt-12 bg-[#0a0806] px-4 py-16 text-white sm:px-6 sm:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#f0a04b]">Made for {prospect.name}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#e9bf72]">Made for {prospect.name}</p>
               <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-5xl">This website is ready. It can be yours in 48 hours.</h2>
-              <p className="mt-5 max-w-xl text-[#a6adc4]">
+              <p className="mt-5 max-w-xl text-[#b9ab92]">
                 We put in your real services, prices, photos and timings, connect it to your WhatsApp and Google Maps, and make it live. Want a different look? We customise it for you.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={makeItYours} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#f0a04b] px-7 py-4 font-semibold text-[#090c18]">
+                <a href={makeItYours} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-[#e9bf72] px-7 py-4 font-semibold text-[#1a1208]">
                   <MessageCircle size={18} /> Claim this website
                 </a>
                 <a href={customise} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl border border-white/25 px-7 py-4 font-semibold">
@@ -705,14 +799,14 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
                 </a>
               </div>
               <div className="mt-10 border-t border-white/10 pt-8">
-                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#a6adc4]">Happy with it? Pay and we go live</p>
+                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#b9ab92]">Happy with it? Pay and we go live</p>
                 <PayBox amount={rupees(price)} note={`Website for ${prospect.name}`.slice(0, 50)} dark />
               </div>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7">
               <p className="font-display">
                 <span className="text-5xl font-semibold">{price}</span>
-                <span className="ml-2 text-[#a6adc4]">one-time</span>
+                <span className="ml-2 text-[#b9ab92]">one-time</span>
               </p>
               <ul className="mt-6 space-y-3">
                 {[
@@ -723,43 +817,50 @@ export async function DemoSite({ niche, prospect }: { niche: Niche; prospect: Pr
                   "Live in 48 hours",
                 ].map((x) => (
                   <li key={x} className="flex gap-3">
-                    <Check size={18} className="mt-0.5 shrink-0 text-[#f0a04b]" /> {x}
+                    <Check size={18} className="mt-0.5 shrink-0 text-[#e9bf72]" /> {x}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 border-t border-white/10 pt-5 text-sm text-[#a6adc4]">
+              <p className="mt-6 border-t border-white/10 pt-5 text-sm text-[#b9ab92]">
                 Then <strong className="text-white">{monthly}/month</strong> for hosting, updates and the Google review kit.
               </p>
-              <p className="mt-4 text-sm text-[#a6adc4]">Up to 8 pages, no per-page charges. Optional: your own .com domain (at cost) · {kit.name}</p>
+              <p className="mt-4 text-sm text-[#b9ab92]">Up to 8 pages, no per-page charges. Optional: your own .com domain (at cost) · {kit.name}</p>
             </div>
           </div>
         </section>
       )}
 
       {/* Arqora offer */}
-      <section className="border-t border-white/10 bg-[#090c18] px-4 py-16 pb-28 text-white sm:px-6 lg:pb-16">
+      <section className="border-t border-white/10 bg-[#0a0806] px-4 py-16 pb-28 text-white sm:px-6 lg:pb-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#a6adc4]">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#b9ab92]">
               {kit.name} · {prospect.personalised ? `for ${prospect.name}` : "by Arqora"}
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-5xl">{kit.promise}</h2>
-            <p className="mt-5 text-[#a6adc4]">
+            <p className="mt-5 text-[#b9ab92]">
               This website is just the start. The kit brings customers back, brings new ones in, and takes busywork off your hands.
             </p>
-            <a href={makeItYours} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-semibold text-[#090c18]">
-              <MessageCircle size={18} /> Talk to Arqora on WhatsApp
-            </a>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {!lead && (
+                <Link href={builderHref} className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#fff0cc] to-[#e9a94f] px-7 py-4 font-semibold text-[#1a1208]">
+                  <Sparkles size={18} /> Get this website
+                </Link>
+              )}
+              <a href={makeItYours} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 font-semibold text-[#1a1208]">
+                <MessageCircle size={18} /> Talk to Arqora on WhatsApp
+              </a>
+            </div>
           </div>
           <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-7">
             <ul className="space-y-3">
               {kit.items.map((x) => (
                 <li key={x} className="flex gap-3">
-                  <Check size={18} className="mt-0.5 shrink-0 text-[#f0a04b]" /> {x}
+                  <Check size={18} className="mt-0.5 shrink-0 text-[#e9bf72]" /> {x}
                 </li>
               ))}
             </ul>
-            <p className="mt-7 border-t border-white/10 pt-5 text-[#a6adc4]">
+            <p className="mt-7 border-t border-white/10 pt-5 text-[#b9ab92]">
               <strong className="text-2xl text-white">{kit.monthly}</strong> / month · setup {kit.setup}
               <span className="mt-1 block text-sm">Includes this website, hosting and support.</span>
             </p>

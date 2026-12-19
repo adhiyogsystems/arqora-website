@@ -26,7 +26,7 @@ export const menuData: Record<Lang, MenuData> = {
       title: "Explore",
       links: [
         { label: "Our work", href: "/work", hint: "Live projects in use" },
-        { label: "Website templates", href: "/templates", hint: "Ten ready designs to try" },
+        { label: "Website builder", href: "/website-builder", hint: "Build yours in one minute" },
         { label: "Pricing (India)", href: "/pricing", hint: "Websites from ₹4,999" },
         { label: "About us", href: "/about", hint: "India, Germany and the USA" },
         { label: "Contact", href: "/contact", hint: "A reply within a day" },
@@ -43,7 +43,7 @@ export const menuData: Record<Lang, MenuData> = {
       title: "Entdecken",
       links: [
         { label: "Projekte", href: "/work", hint: "Live im Einsatz" },
-        { label: "Website-Vorlagen", href: "/templates", hint: "Zehn fertige Designs zum Testen" },
+        { label: "Website-Baukasten", href: "/website-builder", hint: "Ihre Website in einer Minute" },
         { label: "Über uns", href: "/about", hint: "Indien, Deutschland und USA" },
         { label: "Kontakt", href: "/contact", hint: "Antwort innerhalb eines Tages" },
       ],

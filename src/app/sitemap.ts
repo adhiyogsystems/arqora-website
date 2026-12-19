@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { liveServices } from "@/data/services";
+import { niches } from "@/demo/niches";
 import { langs, localePath } from "@/i18n/config";
 import { siteUrl } from "@/lib/site";
 
@@ -14,7 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/grow",
     "/advise",
     "/products/hospital-management",
-    "/templates",
+    "/website-builder",
+    ...niches.map((n) => `/website-builder/${n.slug}`),
     "/work",
     "/about",
     "/contact",

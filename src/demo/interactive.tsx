@@ -1,7 +1,7 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import type { Feature, Item } from "@/demo/niches";
 
@@ -229,4 +229,34 @@ export function RequestForm({ feature, options, business, phone }: { feature: Ex
       {sent && <p className="text-sm text-[var(--muted)] sm:col-span-2">WhatsApp opened with your details. Just press send.</p>}
     </form>
   );
+}
+
+/**
+ * Motion and Signature designs: reveals sections as they scroll into view.
+ * Adds .dm-js to <html> first, so without JavaScript everything simply stays visible.
+ */
+export function DemoMotion() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("dm-js");
+    const els = document.querySelectorAll<HTMLElement>("[data-rv], #offer .grid > *, #visit .grid > *, #action .grid > *");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            (e.target as HTMLElement).dataset.in = "";
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    els.forEach((el, i) => {
+      el.dataset.rv ??= "";
+      if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i % 4));
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  return null;
 }

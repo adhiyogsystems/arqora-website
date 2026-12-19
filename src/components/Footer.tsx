@@ -11,8 +11,8 @@ import { dict } from "@/i18n/dict";
 import { legal, offices, primaryEmail, site, siteText, telHref, whatsappLink } from "@/lib/site";
 
 const copy = {
-  en: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, software, AI and growth, engineered by one team across three continents.", start: "Start a project", disciplines: "Disciplines", company: "Company", templates: "Website templates", contact: "Contact", offices: "Offices", india: "Headquarters for engineering and delivery. Meetings online or in person." },
-  de: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, Software, KI und Wachstum, entwickelt von einem Team auf drei Kontinenten.", start: "Projekt starten", disciplines: "Disziplinen", company: "Unternehmen", templates: "Website-Vorlagen", contact: "Kontakt", offices: "Büros", india: "Hauptsitz für Entwicklung und Umsetzung. Termine online oder vor Ort." },
+  en: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, software, AI and growth, engineered by one team across three continents.", start: "Start a project", disciplines: "Disciplines", company: "Company", templates: "Website builder", contact: "Contact", offices: "Offices", india: "Headquarters for engineering and delivery. Meetings online or in person." },
+  de: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, Software, KI und Wachstum, entwickelt von einem Team auf drei Kontinenten.", start: "Projekt starten", disciplines: "Disziplinen", company: "Unternehmen", templates: "Website-Baukasten", contact: "Kontakt", offices: "Büros", india: "Hauptsitz für Entwicklung und Umsetzung. Termine online oder vor Ort." },
 };
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -71,7 +71,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <ul>
             <li><Link href={to("/work")}>{t.work}</Link></li>
             <li><Link href={to("/about")}>{t.about}</Link></li>
-            <li><Link href={to("/templates")}>{c.templates}</Link></li>
+            <li><Link href={to("/website-builder")}>{c.templates}</Link></li>
             <li><Link href={to("/contact")}>{c.contact}</Link></li>
           </ul>
         </nav>
