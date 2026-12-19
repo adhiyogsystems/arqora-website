@@ -91,7 +91,7 @@ export const togetherLabel = { en: "Let's talk", de: "Kontakt" };
 
 /** Section 08. Ways to work together, a contact form that emails the team, three live office clocks, and the final call to action. */
 /** interest: index into the interest list, or an offer key ("starter", "motion", "dynamic"). */
-export function Together({ lang, eyebrow, interest }: { lang: Lang; eyebrow?: string; interest?: number | string }) {
+export function Together({ lang, eyebrow, interest, message, hideOffers, title }: { lang: Lang; eyebrow?: string; interest?: number | string; message?: string; hideOffers?: boolean; title?: [string, string] }) {
   const c = copy[lang];
   const wa = whatsappLink(dict[lang].cta.waMessage);
   return (
@@ -99,10 +99,10 @@ export function Together({ lang, eyebrow, interest }: { lang: Lang; eyebrow?: st
       <div className="tg-wrap">
         <header className="tg-head">
           <p className="tg-eyebrow">{eyebrow ?? c.eyebrow}</p>
-          <h2 id="together-title" className="tg-title"><span>{c.line1}</span> <em>{c.accent}</em></h2>
+          <h2 id="together-title" className="tg-title"><span>{title?.[0] ?? c.line1}</span> <em>{title?.[1] ?? c.accent}</em></h2>
           <p className="tg-lead">{c.lead}</p>
         </header>
-        <TogetherForm offers={c.offers} offices={c.offices} copy={c.ui} lang={lang} whatsapp={wa} phone={site.phone} email={site.email} initialInterest={typeof interest === "number" ? c.ui.interests[interest] : (c.offers.find((o) => o.key === interest)?.name ?? "")} />
+        <TogetherForm offers={c.offers} offices={c.offices} copy={c.ui} lang={lang} whatsapp={wa} phone={site.phone} email={site.email} hideOffers={hideOffers} initialMessage={message} initialInterest={typeof interest === "number" ? c.ui.interests[interest] : (c.offers.find((o) => o.key === interest)?.name ?? "")} />
       </div>
 
       <div className="tg-final">

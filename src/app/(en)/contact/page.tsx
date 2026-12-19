@@ -1,4 +1,4 @@
-import { contactMeta, ContactView } from "@/views/pages";
+import { contactMeta, ContactView } from "@/views/ContactViews";
 
 export const metadata = contactMeta("en");
 

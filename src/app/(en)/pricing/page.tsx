@@ -1,4 +1,4 @@
-import { pricingMeta, PricingView } from "@/views/PricingView";
+import { pricingMeta, PricingView } from "@/views/ContactViews";
 
 export const metadata = pricingMeta();
 

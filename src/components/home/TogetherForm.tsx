@@ -52,7 +52,7 @@ function OfficeRow({ o, copy }: { o: Office; copy: TogetherCopy }) {
   );
 }
 
-export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, email, initialInterest = "" }: { offers: Offer[]; offices: Office[]; copy: TogetherCopy; lang: string; whatsapp: string | null; phone: string; email: string; initialInterest?: string }) {
+export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, email, initialInterest = "", initialMessage = "", hideOffers = false }: { offers: Offer[]; offices: Office[]; copy: TogetherCopy; lang: string; whatsapp: string | null; phone: string; email: string; initialInterest?: string; initialMessage?: string; hideOffers?: boolean }) {
   const [interest, setInterest] = useState(initialInterest);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "fallback" | "error">("idle");
   const formRef = useRef<HTMLFormElement>(null);
@@ -90,6 +90,7 @@ export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, ema
 
   return (
     <>
+      {!hideOffers && <>
       <ol className="tg-offers">
         {offers.map((o, i) => (
           <li key={o.key} className="tg-offer" data-badge={Boolean(o.badge)} style={{ "--i": i } as React.CSSProperties}>
@@ -106,6 +107,7 @@ export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, ema
         ))}
       </ol>
       <p className="tg-offersFoot">{copy.offersFoot}</p>
+      </>}
 
       <div className="tg-connect">
         <form ref={formRef} id="enquiry" className="tg-form" onSubmit={onSubmit}>
@@ -137,7 +139,7 @@ export function TogetherForm({ offers, offices, copy, lang, whatsapp, phone, ema
                     {copy.budgets.map((x) => <option key={x} value={x}>{x}</option>)}
                   </select>
                 </label>
-                <label className="tg-field tg-wide"><span>{copy.f.message} *</span><textarea name="message" required minLength={5} maxLength={3000} rows={4} placeholder={copy.f.messagePh} /></label>
+                <label className="tg-field tg-wide"><span>{copy.f.message} *</span><textarea name="message" defaultValue={initialMessage} required minLength={5} maxLength={3000} rows={4} placeholder={copy.f.messagePh} /></label>
                 <label className="tg-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               </div>
               <button type="submit" className="tg-send" disabled={state === "sending"}>
