@@ -12,7 +12,7 @@ import { img, kits, looks } from "@/demo/looks";
 import { getNiche, niches, type Niche } from "@/demo/niches";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { site, siteUrl, orgRef } from "@/lib/site";
+import { site, siteUrl, orgRef, siteUpdated, siteUpdatedLabel, webPageLd } from "@/lib/site";
 import { nicheText, priceRows } from "@/data/nicheSeo";
 
 const order = ["clinic", "restaurant", "salon", "gym", "hotel", "school", "coaching", "bakery", "supermarket", "bookshop"];
@@ -319,6 +319,7 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
         ...(n ? [{ name: label(n, lang), path }] : []),
       ].map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(it.path) })),
     },
+    webPageLd(lang, abs(path), (seo?.title ?? t.title).absolute.replace(" | ArqoraTech", "")),
   ];
 
   const h1 = seo?.h1 ?? t.h1;
@@ -483,6 +484,7 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
           <div className="ap-qs">
             {faqs.map(([q, a], i) => <details key={q} className="ap-q" open={i === 0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
           </div>
+          <p className="updated-note"><time dateTime={siteUpdated}>{siteUpdatedLabel[lang]}</time></p>
         </div>
       </section>
     </>

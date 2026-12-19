@@ -4,7 +4,9 @@ import { aspects } from "@/data/aspects";
 import { hospital } from "@/data/products";
 import { liveServices, serviceSeo } from "@/data/services";
 import { localePath } from "@/i18n/config";
-import { legal, offices, site, siteText, siteUrl } from "@/lib/site";
+import { nicheText } from "@/data/nicheSeo";
+import { niches } from "@/demo/niches";
+import { legal, offices, site, siteText, siteUpdated, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -15,6 +17,8 @@ export function GET() {
     `# ${site.name}`,
     "",
     `> ${siteText.en.seoDescription}`,
+    "",
+    `Last updated: ${siteUpdated}`,
     "",
     `${site.name} (${site.shortName}) is a brand of ${legal.operator}, ${legal.operatorCountry.en}. Engineering in India, with an office in Kiel, Germany. Works with clients worldwide in English and German.`,
     "",
@@ -32,6 +36,9 @@ export function GET() {
     "- Motion website: ₹15,000 with the domain name included.",
     "- Dynamic websites, custom software, AI and customisation: quoted after a call.",
     `- [Pricing](${u("/pricing")}) · [Website cost in India 2026 guide](${u("/website-cost-india")}) · [Free website builder](${u("/website-builder")})`,
+    "",
+    "## Website builder (free preview) by industry",
+    ...niches.map((n) => `- [${n.label} website](${u(`/website-builder/${n.slug}`)}): ${nicheText[n.slug]?.en.cost ?? "from ₹4,999"}`),
     "",
     "## Engagement models",
     "- Fixed-price project: defined scope, fixed price and delivery date.",
@@ -53,6 +60,9 @@ export function GET() {
     "## Pages",
     `- [Home](${u("/")}) · [German version](${u(localePath("de", "/"))})`,
     `- [Services](${u("/services")})`,
+    `- [Pricing (India)](${u("/pricing")})`,
+    `- [Website cost in India 2026: price guide](${u("/website-cost-india")})`,
+    `- [Website builder](${u("/website-builder")})`,
     `- [Our work](${u("/work")})`,
     `- [About](${u("/about")})`,
     `- [Contact](${u("/contact")})`,

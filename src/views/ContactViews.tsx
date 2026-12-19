@@ -11,7 +11,7 @@ import { liveServices } from "@/data/services";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
 import { dict } from "@/i18n/dict";
-import { legal, offices, primaryEmail, site, siteUrl, telHref, whatsappLink, orgRef } from "@/lib/site";
+import { legal, offices, primaryEmail, site, siteUrl, telHref, whatsappLink, orgRef, siteUpdated, siteUpdatedLabel, webPageLd } from "@/lib/site";
 
 const Ld = ({ data }: { data: object[] }) => <>{data.map((d, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />)}</>;
 const crumbLd = (lang: Lang, label: string, path: string) => ({
@@ -212,6 +212,7 @@ export function PricingView() {
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     crumbLd("en", "Pricing", "/pricing"),
+    webPageLd("en", new URL("/pricing", siteUrl).toString(), "Website Design Price in India"),
   ];
 
   return (
@@ -299,6 +300,7 @@ export function PricingView() {
           <div className="ap-qs">
             {faqs.map((f, i) => <details key={f.q} className="ap-q" open={i === 0}><summary><h3>{f.q}</h3></summary><p>{f.a}</p></details>)}
           </div>
+          <p className="updated-note"><time dateTime={siteUpdated}>{siteUpdatedLabel["en"]}</time></p>
         </div>
       </section>
 

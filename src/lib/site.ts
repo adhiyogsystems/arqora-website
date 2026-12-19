@@ -30,6 +30,23 @@ export const site = {
 /** One Organization record for the whole site; every other block points to it by @id. */
 export const orgId = new URL("/#organization", resolveSiteUrl()).toString();
 export const orgRef = { "@id": orgId } as const;
+
+/** When page content last changed. Used for the sitemap lastmod, page dates and visible "Updated" notes; bump it when content changes. */
+export const siteUpdated = "2026-12-19";
+export const siteUpdatedLabel = { en: "Updated 19 December 2026", de: "Aktualisiert am 19. Dezember 2026" } as const;
+
+/** WebPage record with its last-modified date, linked to the site and the organisation. */
+export const webPageLd = (lang: "en" | "de", url: string, name: string) => ({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${url}#webpage`,
+  url,
+  name,
+  inLanguage: lang,
+  dateModified: siteUpdated,
+  isPartOf: { "@id": new URL(lang === "de" ? "/de#website" : "/#website", resolveSiteUrl()).toString() },
+  publisher: orgRef,
+});
 /** Phone in international format (+917972091210) for structured data and tel: links. */
 export const phoneE164 = `+${site.whatsapp}`;
 

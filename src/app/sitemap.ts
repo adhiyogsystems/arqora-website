@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 import { liveServices } from "@/data/services";
 import { niches } from "@/demo/niches";
 import { langs, localePath } from "@/i18n/config";
-import { siteUrl } from "@/lib/site";
+import { siteUpdated as updated, siteUrl } from "@/lib/site";
 
-const siteUpdated = new Date("2026-12-19");
+const siteUpdated = new Date(updated);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

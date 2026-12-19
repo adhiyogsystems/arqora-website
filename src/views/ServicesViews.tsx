@@ -17,7 +17,7 @@ import { serviceExtras } from "@/data/serviceExtras";
 import { getService, liveServices, serviceSeo } from "@/data/services";
 import type { Lang } from "@/i18n/config";
 import { localePath, pageMetadata } from "@/i18n/config";
-import { site, siteUrl, orgRef } from "@/lib/site";
+import { site, siteUrl, orgRef, siteUpdated, siteUpdatedLabel, webPageLd } from "@/lib/site";
 
 type Aspect = "build" | "ai" | "grow" | "advise";
 /** How each service ties into the rest of the site: its discipline, the offering it mirrors, capabilities, proof and form preset. */
@@ -255,6 +255,7 @@ export function ServiceView({ lang, slug }: { lang: Lang; slug: string }) {
     },
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     crumbLd(lang, [{ name: c.home, path: "/" }, { name: c.label, path: "/services" }, { name: s.title, path }]),
+    webPageLd(lang, url, seo?.seoTitle ?? s.title),
   ];
 
   return (
@@ -378,6 +379,7 @@ export function ServiceView({ lang, slug }: { lang: Lang; slug: string }) {
               </details>
             ))}
           </div>
+          <p className="updated-note"><time dateTime={siteUpdated}>{siteUpdatedLabel[lang]}</time></p>
         </div>
       </section>
 

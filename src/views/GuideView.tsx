@@ -9,10 +9,10 @@ import { ScrollProgress } from "@/components/motion";
 import { niches } from "@/demo/niches";
 import { nicheText } from "@/data/nicheSeo";
 import { pageMetadata } from "@/i18n/config";
-import { orgRef, siteUrl } from "@/lib/site";
+import { orgRef, siteUpdated, siteUrl } from "@/lib/site";
 
 const path = "/website-cost-india";
-const updated = "2026-12-19";
+const updated = siteUpdated;
 const updatedLabel = "19 December 2026";
 const title = "Website Cost in India 2026: Full Price Guide | ArqoraTech";
 const description = "How much a website costs in India in 2026: prices by type, by who builds it and by industry, plus domain, hosting, GST and hidden costs to watch.";
