@@ -6,7 +6,7 @@ import { liveServices, serviceSeo } from "@/data/services";
 import { localePath } from "@/i18n/config";
 import { nicheText } from "@/data/nicheSeo";
 import { niches } from "@/demo/niches";
-import { legal, offices, site, siteText, siteUpdated, siteUrl } from "@/lib/site";
+import { legal, offices, site, siteText, siteUpdated, siteUrl, socials } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -57,6 +57,7 @@ export function GET() {
     `- Email: ${site.email}`,
     ...offices.filter((o) => o.email).map((o) => `- Email (${o.country.en}): ${o.email}`),
     `- Phone / WhatsApp: ${site.phone}`,
+    ...socials.map((x) => `- ${x.label}: ${x.url}`),
     ...offices.filter((o) => o.lines.en.length).map((o) => `- ${o.country.en} office: ${o.lines.en.slice(1).join(", ")}`),
     "",
     "## Pages",

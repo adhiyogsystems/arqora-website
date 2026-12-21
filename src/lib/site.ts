@@ -16,6 +16,17 @@ function resolveSiteUrl(): string {
 
 export const siteUrl = new URL(resolveSiteUrl());
 
+/** Official social profiles, shown as icons in the footer. Order is the display order. */
+export const socials = [
+  { key: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/arqoratech" },
+  { key: "instagram", label: "Instagram", url: "https://instagram.com/arqoratech" },
+  { key: "facebook", label: "Facebook", url: "https://www.facebook.com/profile.php?id=61597565113952" },
+  { key: "x", label: "X (Twitter)", url: "https://x.com/arqoratech" },
+  { key: "youtube", label: "YouTube", url: "https://www.youtube.com/@ArqoraTech" },
+  { key: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/arqoratech" },
+  { key: "medium", label: "Medium", url: "https://medium.com/@adhiyogsystems" },
+] as const;
+
 export const site = {
   name: "Arqora Technology Solutions",
   shortName: "Arqora",
@@ -23,9 +34,10 @@ export const site = {
   whatsapp: "917972091210",
   phone: "+91 79720 91210",
   email: "adhiyogsystems@gmail.com",
-  /** Official profiles (LinkedIn, Google Business Profile, Clutch…). Added to the Organization data for Google once filled in. */
-  sameAs: [] as string[],
+  /** Official profiles, also listed as sameAs in the Organization data for Google. */
+  sameAs: socials.map((s) => s.url) as string[],
 };
+
 
 /** One Organization record for the whole site; every other block points to it by @id. */
 export const orgId = new URL("/#organization", resolveSiteUrl()).toString();
