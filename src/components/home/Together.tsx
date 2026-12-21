@@ -111,6 +111,9 @@ export function Together({ lang, eyebrow, interest, message, hideOffers, title }
             <em>Claim it →</em>
           </Link>
         )}
+        {lang === "en" && !hideOffers && (
+          <p className="tg-life"><Link href="/lifetime-hosting"><span className="tg-freeTag">First 100 bookings</span> Lifetime hosting: pay once ₹6,999, no monthly bills <span aria-hidden="true">→</span></Link></p>
+        )}
         <TogetherForm offers={c.offers} offices={c.offices} copy={c.ui} lang={lang} whatsapp={wa} phone={site.phone} email={site.email} hideOffers={hideOffers} initialMessage={message} initialInterest={typeof interest === "number" ? c.ui.interests[interest] : (c.offers.find((o) => o.key === interest)?.name ?? "")} />
       </div>
 

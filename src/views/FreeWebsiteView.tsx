@@ -34,7 +34,7 @@ const hooks: { icon: React.ReactNode; t: string; d: string }[] = [
 const cost: [string, string, string][] = [
   ["Your website", "₹0", "Design and build free, for life"],
   ["Domain name", "Yours", "Bought by you, in your name"],
-  ["Hosting", "Small charge", "Basic infrastructure, nothing more"],
+  ["Hosting", "Small charge", "Or pay once ₹6,999 for life"],
 ];
 
 const included = [
@@ -56,7 +56,7 @@ const order = ["clinic", "restaurant", "salon", "gym", "hotel", "school", "coach
 
 const faqs: [string, string][] = [
   ["Is the website really free?", "Yes. The whole website is free to build. Only a small hosting charge applies, which is the basic infrastructure every website needs to stay online."],
-  ["What do I have to pay?", "Nothing for the website. Hosting is necessary for any website, so a small hosting charge applies. Nothing more."],
+  ["What do I have to pay?", "Nothing for the website. Hosting is necessary for any website, so a small hosting charge applies. Nothing more. Or pay once ₹6,999 for lifetime hosting and never pay hosting again."],
   ["Is the domain name included?", "No. A domain name is normally bought by the business owner, and you can use it with anyone you like. We can suggest cheaper options, but buying it yourself, in your own name, is best."],
   ["What is included in the free website?", "Building a website takes a team, design and code. You get all of it free: your own digital place for your brand, with your logo, services, photos, WhatsApp, call button, Google Maps and Google search setup."],
   ["Is there a catch?", "No catch. Plain and simple: we want Digital India to grow, and every business deserves a website."],
@@ -161,16 +161,23 @@ export function FreeWebsiteView() {
         </ul>
       </Sec>
 
-      <Sec id="fw-included" eyebrow="What you get" h={["Your own digital place", "for your brand."]} alt>
+      <Sec id="fw-lifetime" eyebrow="Early offer · First 100 bookings" h={["Skip the hosting bills.", "Pay once ₹6,999."]} alt>
+        <p className="ap-lead">Free website, plus lifetime hosting for one small payment. Your recurring hosting cost becomes a one-time cost, with no monthly bills again.</p>
+        <div className="ap-ctas" style={{ marginTop: "1.6rem" }}>
+          <Link href="/lifetime-hosting" className="ap-btn ap-btn-gold">See lifetime hosting <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+      </Sec>
+
+      <Sec id="fw-included" eyebrow="What you get" h={["Your own digital place", "for your brand."]}>
         <p className="ap-lead">Building a website takes a team, design and code. You get all of it, free.</p>
         <ul className="gd-list fw-two">{included.map((x) => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
       </Sec>
 
-      <Sec id="fw-how" eyebrow="Fast delivery" h={["Live in", "three steps."]}>
+      <Sec id="fw-how" eyebrow="Fast delivery" h={["Live in", "three steps."]} alt>
         <ol className="pc-steps">{steps.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
       </Sec>
 
-      <Sec id="fw-industry" eyebrow="Every business needs a website" h={["Free website for", "every local business."]} alt>
+      <Sec id="fw-industry" eyebrow="Every business needs a website" h={["Free website for", "every local business."]}>
         <ul className="gd-inds">
           {order.map((slug) => {
             const n = niches.find((x) => x.slug === slug);

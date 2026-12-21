@@ -19,7 +19,7 @@ export function switchPath(pathname: string): { lang: Lang; href: string } {
     return { lang: "en", href: rest === "" ? "/" : rest };
   }
   // English-only pages (rupee pricing) have no German version; send German readers to the closest page.
-  const germanFallback: Record<string, string> = { "/pricing": "/de/contact", "/website-cost-india": "/de/website-builder", "/free-website": "/de/website-builder" };
+  const germanFallback: Record<string, string> = { "/pricing": "/de/contact", "/website-cost-india": "/de/website-builder", "/free-website": "/de/website-builder", "/lifetime-hosting": "/de/website-builder" };
   if (germanFallback[pathname]) return { lang: "de", href: germanFallback[pathname] };
   return { lang: "de", href: localePath("de", pathname) };
 }

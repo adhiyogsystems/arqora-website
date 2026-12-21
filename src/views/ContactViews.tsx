@@ -240,7 +240,7 @@ export function PricingView() {
               </li>
             ))}
           </ul>
-          <p className="pc-foot">Just need one page? <Link href="/free-website">Get a free one-page website</Link>: ₹0 to design and build, hosting charges apply.</p>
+          <p className="pc-foot">Just need one page? <Link href="/free-website">Get a free one-page website</Link>: ₹0 to design and build, hosting charges apply. Or <Link href="/lifetime-hosting">pay once ₹6,999 for lifetime hosting</Link> (first 100 bookings).</p>
           <p className="pc-foot">Prices for India. Custom software, AI, mobile apps, integrations and software customisation are charged separately and quoted on a call.</p>
         </div>
       </section>

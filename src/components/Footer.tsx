@@ -73,6 +73,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <li><Link href={to("/about")}>{t.about}</Link></li>
             <li><Link href={to("/website-builder")}>{c.templates}</Link></li>
             {lang === "en" && <li><Link href="/free-website">Free website</Link></li>}
+            {lang === "en" && <li><Link href="/lifetime-hosting">Lifetime hosting</Link></li>}
             <li><Link href={to("/contact")}>{c.contact}</Link></li>
           </ul>
         </nav>
