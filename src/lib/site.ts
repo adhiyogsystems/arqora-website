@@ -32,8 +32,8 @@ export const orgId = new URL("/#organization", resolveSiteUrl()).toString();
 export const orgRef = { "@id": orgId } as const;
 
 /** When page content last changed. Used for the sitemap lastmod, page dates and visible "Updated" notes; bump it when content changes. */
-export const siteUpdated = "2026-12-19";
-export const siteUpdatedLabel = { en: "Updated 19 December 2026", de: "Aktualisiert am 19. Dezember 2026" } as const;
+export const siteUpdated = "2026-12-21";
+export const siteUpdatedLabel = { en: "Updated 21 December 2026", de: "Aktualisiert am 21. Dezember 2026" } as const;
 
 /** WebPage record with its last-modified date, linked to the site and the organisation. */
 export const webPageLd = (lang: "en" | "de", url: string, name: string) => ({

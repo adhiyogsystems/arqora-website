@@ -53,3 +53,13 @@
   .gd-table tbody td:nth-child(2) { text-align: right; white-space: normal; color: #f3d08f; }
   .gd-table tbody td:nth-child(n+3) { grid-column: 1 / -1; font-size: 13.5px; }
 }
+
+/* Free website page (fw-) */
+.fw-terms { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1.2rem 0 0; font-size: 14px; color: rgba(246, 239, 226, .78); }
+.fw-info { position: relative; display: inline-block; }
+.fw-info summary { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid rgba(240, 194, 122, .6); font: italic 700 13px/1 Georgia, serif; color: #f3d08f; cursor: pointer; list-style: none; }
+.fw-info summary::-webkit-details-marker { display: none; }
+.fw-info summary:hover, .fw-info[open] summary { background: rgba(240, 194, 122, .15); }
+.fw-info summary:focus-visible { outline: 2px solid #f0c27a; outline-offset: 2px; }
+.fw-pop { position: absolute; z-index: 5; top: calc(100% + .5rem); left: 50%; transform: translateX(-50%); width: min(19rem, 80vw); padding: .85rem 1rem; border-radius: .9rem; border: 1px solid rgba(240, 194, 122, .45); background: #120d08; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); font-size: 13px; line-height: 1.55; color: rgba(246, 239, 226, .88); }
+@media (max-width: 639px) { .fw-pop { left: auto; right: -1rem; transform: none; } }

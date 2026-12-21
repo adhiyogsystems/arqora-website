@@ -409,6 +409,7 @@ export function BuilderView({ lang, slug }: { lang: Lang; slug?: string }) {
                 <ul>{nt.addOns.map((x) => <li key={x}><Check size={14} aria-hidden="true" />{x}</li>)}</ul>
                 <p>{t.addOnsNote}</p>
                 <Link href={to("/pricing")} className="ap-link">{t.priceCta} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                {lang === "en" && <Link href="/free-website" className="ap-link">Or start with a free one-page website <ArrowUpRight size={15} aria-hidden="true" /></Link>}
               </div>
             </div>
             <p className="wb-running">{t.running}</p>

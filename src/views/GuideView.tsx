@@ -13,7 +13,7 @@ import { orgRef, siteUpdated, siteUrl } from "@/lib/site";
 
 const path = "/website-cost-india";
 const updated = siteUpdated;
-const updatedLabel = "19 December 2026";
+const updatedLabel = "21 December 2026";
 const title = "Website Cost in India 2026: Full Price Guide | ArqoraTech";
 const description = "How much a website costs in India in 2026: prices by type, by who builds it and by industry, plus domain, hosting, GST and hidden costs to watch.";
 
@@ -92,7 +92,7 @@ const examples: [string, string, string][] = [
 
 const faqs: [string, string][] = [
   ["How much does a website cost in India in 2026?", "A basic business website costs ₹5,000 to ₹20,000 from a freelancer and ₹15,000 to ₹60,000 from an agency. Online shops and dynamic websites start around ₹40,000. Add ₹500 to ₹1,500 a year for the domain and up to ₹6,000 a year for hosting."],
-  ["What is the cheapest way to get a business website?", "A hand-coded one-page or basic website from a small studio or freelancer is usually cheapest over time, because static sites cost almost nothing to host. DIY builders look cheap but are billed every year."],
+  ["What is the cheapest way to get a business website?", "A hand-coded one-page or basic website from a small studio or freelancer is usually cheapest over time, because static sites cost almost nothing to host. DIY builders look cheap but are billed every year. ArqoraTech also builds a one-page website for free, with the domain bought by you and hosting charges applying."],
   ["Is GST charged on website development?", "Yes. Website design and development is taxed at 18% GST in India when the developer is GST-registered. Ask whether a quote includes or excludes GST."],
   ["How much does website maintenance cost per year?", "Typically ₹3,000 to ₹15,000 a year for updates, backups and small changes, or a per-change fee. Shops and dynamic websites cost more to maintain."],
   ["How much does an e-commerce website cost in India?", "A small online shop typically costs ₹40,000 to ₹2,00,000 or more, depending on the number of products, payment gateways, delivery integrations and an admin panel. Shopify-type platforms add a monthly fee."],
@@ -255,6 +255,7 @@ export function GuideView() {
           <div className="ap-ctas">
             <Link href="/website-builder" className="ap-btn ap-btn-gold">Build a free preview <ArrowUpRight size={16} aria-hidden="true" /></Link>
             <Link href="/pricing" className="ap-btn ap-btn-ghost">Our prices</Link>
+            <Link href="/free-website" className="ap-btn ap-btn-ghost">Free one-page website</Link>
           </div>
         </div>
       </Sec>

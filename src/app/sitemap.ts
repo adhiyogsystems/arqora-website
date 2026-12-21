@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Bump when page content changes; Google uses lastmod only when it is accurate.
   const lastModified = siteUpdated;
   // Pricing is in rupees for Indian businesses, so it has no German version.
-  const englishOnly = ["/pricing", "/website-cost-india"].map((p) => ({ url: abs(p), lastModified }));
+  const englishOnly = ["/pricing", "/website-cost-india", "/free-website"].map((p) => ({ url: abs(p), lastModified }));
   return [
     ...englishOnly,
     ...paths.flatMap((p) =>

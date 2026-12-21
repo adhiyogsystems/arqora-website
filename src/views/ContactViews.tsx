@@ -192,6 +192,7 @@ const faqs = [
   { q: "Why is the dynamic website priced on a call?", a: "Dynamic websites differ a lot: admin panels, logins, payments, integrations and data. A short call lets us understand what you need and give you a clear written price, so you never pay for things you do not use." },
   { q: "How are custom software, apps, AI and customisation priced?", a: "Custom software, CRM and ERP, mobile apps, AI and automation, integrations and software customisation are quoted separately after a call, based on scope. You get the scope and price in writing before work begins." },
   { q: "Are these prices for clients outside India?", a: "The prices on this page are for India. For clients in Germany, the USA and elsewhere, we quote on a call." },
+  { q: "Do you make free websites?", a: "Yes. We design and build a one-page business website for free for small businesses in India. You buy the domain name in your own name, and small hosting charges apply. Need more pages? The Starter website is ₹4,999." },
   { q: "Who owns the website?", a: "You do. Your website, content and domain are yours, and we hand everything over at launch." },
 ];
 
@@ -239,6 +240,7 @@ export function PricingView() {
               </li>
             ))}
           </ul>
+          <p className="pc-foot">Just need one page? <Link href="/free-website">Get a free one-page website</Link>: ₹0 to design and build, hosting charges apply.</p>
           <p className="pc-foot">Prices for India. Custom software, AI, mobile apps, integrations and software customisation are charged separately and quoted on a call.</p>
         </div>
       </section>
