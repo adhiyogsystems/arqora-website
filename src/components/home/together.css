@@ -143,3 +143,12 @@
 .fq-item[open] > summary > span { transform: rotate(225deg); }
 .fq-item > summary:focus-visible { outline: 2px solid #ffd896; outline-offset: 2px; }
 .fq-item p { margin: 0; padding: 0 0 1rem; font-size: 13.5px; line-height: 1.65; color: rgba(246, 239, 226, .68); }
+
+/* Free website offer banner (English home) */
+.tg-free { display: grid; gap: .35rem; margin: 2.4rem 0 0; padding: 1.3rem 1.5rem; border-radius: 1.4rem; border: 1px solid rgba(255, 214, 150, .65); background: radial-gradient(ellipse 70% 80% at 0% 0%, rgba(255, 220, 160, .16), transparent 70%), #0e0905; color: rgba(246, 239, 226, .8); text-decoration: none; font-size: 14px; transition: border-color .3s, transform .3s; }
+.tg-free:hover { border-color: #f3d08f; transform: translateY(-2px); }
+.tg-free:focus-visible { outline: 2px solid #f0c070; outline-offset: 3px; }
+.tg-freeTag { justify-self: start; padding: .3rem .8rem; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1d1206; background: linear-gradient(135deg, #fff0cc, #e9a94f); }
+.tg-free strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 500; color: #fbf4e6; }
+.tg-free em { font-style: normal; font-weight: 700; color: #f0c27a; }
+@media (min-width: 900px) { .tg-free { grid-template-columns: auto 1fr auto; align-items: center; column-gap: 1.2rem; } .tg-free span:not(.tg-freeTag) { grid-column: 2; grid-row: 2; } .tg-free strong { grid-column: 2; grid-row: 1; } .tg-free .tg-freeTag { grid-row: 1 / span 2; } .tg-free em { grid-column: 3; grid-row: 1 / span 2; } }

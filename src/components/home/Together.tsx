@@ -1,4 +1,5 @@
 import "./together.css";
+import Link from "next/link";
 import { TogetherForm, type Offer, type Office, type TogetherCopy } from "@/components/home/TogetherForm";
 import type { Lang } from "@/i18n/config";
 import { dict } from "@/i18n/dict";
@@ -102,6 +103,14 @@ export function Together({ lang, eyebrow, interest, message, hideOffers, title }
           <h2 id="together-title" className="tg-title"><span>{title?.[0] ?? c.line1}</span> <em>{title?.[1] ?? c.accent}</em></h2>
           <p className="tg-lead">{c.lead}</p>
         </header>
+        {lang === "en" && !hideOffers && (
+          <Link href="/free-website" className="tg-free">
+            <span className="tg-freeTag">Limited-time offer</span>
+            <strong>Free website for your business</strong>
+            <span>₹0 to build · fast delivery · no hidden charges · small hosting charge applies</span>
+            <em>Claim it →</em>
+          </Link>
+        )}
         <TogetherForm offers={c.offers} offices={c.offices} copy={c.ui} lang={lang} whatsapp={wa} phone={site.phone} email={site.email} hideOffers={hideOffers} initialMessage={message} initialInterest={typeof interest === "number" ? c.ui.interests[interest] : (c.offers.find((o) => o.key === interest)?.name ?? "")} />
       </div>
 

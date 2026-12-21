@@ -539,3 +539,15 @@ html.snap-home {
 
 /* "Updated" date under FAQ sections (freshness for readers and search engines) */
 .updated-note { margin: 1.4rem 0 0; font-size: 12.5px; color: rgba(246, 239, 226, .5); }
+
+/* Home hero: free website offer pill (English) */
+.ah-offerWrap { margin-top: 4cqw; }
+.ah-offer { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; padding: .35em 1.1em .35em .4em; border-radius: 999px; border: 1px solid rgba(240, 194, 122, .55); background: rgba(10, 7, 4, .55); font-size: clamp(13px, 3.4cqw, 15px); font-weight: 600; color: #fbf1dc; transition: border-color .3s, background-color .3s; }
+.ah-offer:hover { border-color: #f0c27a; background: rgba(240, 194, 122, .12); }
+.ah-offer:focus-visible { outline: 2px solid #f0c070; outline-offset: 3px; }
+.ah-offerTag { padding: .35em .8em; border-radius: 999px; font-size: .8em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1b1207; background: linear-gradient(180deg, #f8d58c, #d6a049); }
+@media (min-width: 768px) and (min-aspect-ratio: 23/20) {
+  .ah-offerWrap { margin-top: 1.6cqw; }
+  .ah-offer { font-size: clamp(13px, .9cqw, 16px); }
+  .ah-tags { margin-top: 1.8cqw; }
+}

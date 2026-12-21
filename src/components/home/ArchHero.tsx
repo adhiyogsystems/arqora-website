@@ -204,6 +204,11 @@ export function ArchHero({ lang }: { lang: Lang }) {
                 <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </Link>
             </m.div>
+            {lang === "en" && (
+              <m.div {...rise(1.5, 6)} className="ah-m ah-offerWrap">
+                <Link href="/free-website" className="ah-offer"><span className="ah-offerTag">Limited offer</span>Free website for your business<span aria-hidden="true">→</span></Link>
+              </m.div>
+            )}
             <m.ul {...rise(1.6, 6)} className="ah-m ah-tags" aria-label="ArqoraTech">
               {c.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </m.ul>

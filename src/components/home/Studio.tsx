@@ -75,6 +75,7 @@ export function Studio({ lang }: { lang: Lang }) {
           <p className="st-eyebrow">{c.eyebrow}<i aria-hidden="true" /></p>
           <h2 id="studio-title" className="st-title"><span>{c.line1}</span> <em>{c.accent}</em></h2>
           <p className="st-lead">{c.lead}</p>
+          {lang === "en" && <p className="st-free"><Link href="/free-website">Like your preview? Get your website free <span aria-hidden="true">→</span></Link> <small>Limited-time offer</small></p>}
         </header>
         <StudioForm niches={list} copy={c.form} />
         <div className="st-tools">
