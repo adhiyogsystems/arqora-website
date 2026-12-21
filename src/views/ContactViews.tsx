@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Mail, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { SocialLinks } from "@/components/SocialLinks";
 import { Together } from "@/components/home/Together";
 import { ScrollProgress } from "@/components/motion";
 import { liveServices } from "@/data/services";
@@ -88,6 +89,7 @@ export function ContactView({ lang, service, idea }: { lang: Lang; service?: str
         url: siteUrl.toString(),
         email: site.email,
         telephone: site.phone,
+        sameAs: site.sameAs,
         parentOrganization: { "@type": "Organization", name: legal.operator },
         contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: site.phone, email: site.email, availableLanguage: ["English", "German", "Hindi", "Marathi"], areaServed: ["IN", "DE", "US"] }],
         address: offices.filter((o) => o.postal).map((o) => ({ "@type": "PostalAddress", streetAddress: o.postal!.street, postalCode: o.postal!.postalCode, addressLocality: o.postal!.city, addressCountry: o.postal!.countryCode })),
@@ -117,11 +119,15 @@ export function ContactView({ lang, service, idea }: { lang: Lang; service?: str
             </div>
             <ul className="ap-stats">{c.stats.map(([n, l]) => <li key={l}><strong>{n}</strong><span>{l}</span></li>)}</ul>
           </div>
+          <div>
           <ul className="pc-channels">
             {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer"><span className="pc-ico"><MessageCircle size={20} /></span><span><small>{c.whatsapp}</small><strong>{c.whatsappText}</strong></span><em>→</em></a></li>}
             <li><a href={telHref(site.phone)}><span className="pc-ico"><Phone size={20} /></span><span><small>{c.call}</small><strong>{site.phone}</strong></span><em>→</em></a></li>
             {emails.map((e) => <li key={e}><a href={`mailto:${e}`}><span className="pc-ico"><Mail size={20} /></span><span><small>{c.email}</small><strong>{e}</strong></span><em>→</em></a></li>)}
           </ul>
+          <p className="pc-followTitle">{lang === "de" ? "ArqoraTech folgen" : "Follow ArqoraTech"}</p>
+          <SocialLinks className="pc-social" label={lang === "de" ? "ArqoraTech in sozialen Netzwerken" : "ArqoraTech on social media"} />
+          </div>
         </div>
       </section>
       <Together lang={lang} eyebrow={c.formEyebrow} title={c.formTitle} hideOffers interest={service ? serviceInterest[service] : undefined} message={idea?.slice(0, 500)} />

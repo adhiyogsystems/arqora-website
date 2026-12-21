@@ -24,6 +24,7 @@ export const socials = [
   { key: "x", label: "X (Twitter)", url: "https://x.com/arqoratech" },
   { key: "youtube", label: "YouTube", url: "https://www.youtube.com/@ArqoraTech" },
   { key: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/arqoratech" },
+  { key: "behance", label: "Behance", url: "https://www.behance.net/arqoratech" },
   { key: "medium", label: "Medium", url: "https://medium.com/@adhiyogsystems" },
 ] as const;
 

@@ -51,7 +51,7 @@ export function Footer({ lang }: { lang: Lang }) {
             {emails.map((e) => <li key={e}><a href={`mailto:${e}`}><Mail size={14} /> {e}</a></li>)}
             <li><a href={telHref(site.phone)}><Phone size={14} /> {site.phone}</a></li>
           </ul>
-          <SocialLinks className="ft-social" label={c.follow} />
+          <SocialLinks className="ft-social" label={c.follow} only={["linkedin", "instagram", "facebook", "youtube"]} />
         </div>
 
         <nav aria-label={c.disciplines}>

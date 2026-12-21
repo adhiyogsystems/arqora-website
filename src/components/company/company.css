@@ -137,3 +137,11 @@ a.co-shotWrap:hover { border-color: rgba(255, 220, 160, .7); box-shadow: 0 0 40p
 .pc-running div { padding: 1rem 1.1rem; border-radius: 1rem; border: 1px solid rgba(240, 194, 122, .16); background: rgba(255, 240, 210, .03); }
 .pc-running dt { font-size: 13px; color: rgba(246, 239, 226, .6); }
 .pc-running dd { margin: .3rem 0 0; font-weight: 600; color: #fbf4e6; }
+
+/* Contact: social profiles */
+.pc-followTitle { margin: 1.6rem 0 0; font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #f0c27a; }
+.pc-social { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.pc-social a { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; line-height: 0; border-radius: 999px; border: 1px solid rgba(240, 194, 122, .4); color: #f0c27a; text-decoration: none; transition: color .25s, border-color .25s, background .25s; }
+.pc-social a:hover, .pc-social a:focus-visible { color: #1a1206; background: #f0c27a; border-color: #f0c27a; }
+.pc-social svg { display: block; flex: none; }
+@media (max-width: 479px) { .pc-social { gap: .3rem; } .pc-social a { width: 36px; height: 36px; } .pc-social svg { width: 16px; height: 16px; } }
