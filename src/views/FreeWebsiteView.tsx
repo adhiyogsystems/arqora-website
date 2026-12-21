@@ -142,6 +142,11 @@ export function FreeWebsiteView() {
           <p className="fw-badge"><span aria-hidden="true" />Limited-time offer</p>
           <h1 id="fw-title" className="ap-h1"><span>Free website</span> <em className="ap-gold">for your business.</em></h1>
           <p className="fw-sub">Built free by our team. Yours for life.</p>
+          <div className="fw-vs" role="group" aria-label="Price comparison">
+            <div className="fw-vsThem"><span>A one-page website usually costs</span><s>₹5,000 – ₹15,000</s></div>
+            <div className="fw-vsUs"><span>With ArqoraTech</span><strong>₹0</strong></div>
+          </div>
+          <p className="fw-vsNote">Typical market price in India, December 2026. <Link href="/website-cost-india">See the website cost guide</Link></p>
           <HostingInfo />
 
           <ul className="fw-hooks">
@@ -154,6 +159,18 @@ export function FreeWebsiteView() {
           </div>
         </div>
       </section>
+
+      <Sec id="fw-why" eyebrow="The simple truth" h={["No website?", "Customers go elsewhere."]} alt>
+        <p className="ap-lead">Before they visit, call or buy, most customers search online first. If they cannot find a proper website, they trust the business that has one.</p>
+        <ul className="gd-list gd-warn">
+          <li>A Facebook or Instagram page alone is not enough. Customers want your services, prices, timings and location in one trusted place.</li>
+          <li>A website works for you 24 hours a day, even when your shop is closed.</li>
+          <li>Your Google listing gets a website link, so customers see your services and can call or WhatsApp you in one tap.</li>
+        </ul>
+        <div className="ap-ctas" style={{ marginTop: "1.8rem" }}>
+          <a href="#enquiry" className="ap-btn ap-btn-gold">Apply for your free website <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
+      </Sec>
 
       <Sec id="fw-cost" eyebrow="No hidden charges" h={["What you pay.", "Plain and simple."]}>
         <ul className="fw-cost">
