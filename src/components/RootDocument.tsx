@@ -74,6 +74,7 @@ function orgJsonLd(lang: Lang) {
     ],
     contactPoint: [
       { "@type": "ContactPoint", contactType: "customer service", email: site.email, telephone: phoneE164, areaServed: "IN", availableLanguage: ["English", "Hindi", "Marathi"] },
+      { "@type": "ContactPoint", contactType: "emergency support", email: site.emergencyEmail, telephone: phoneE164 },
       ...offices
         .filter((o) => o.email)
         .map((o) => ({ "@type": "ContactPoint", contactType: "customer service", email: o.email, areaServed: o.postal?.countryCode })),

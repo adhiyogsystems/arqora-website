@@ -40,6 +40,7 @@ const contactCopy = {
     whatsappText: "Chat with us now",
     call: "Call",
     email: "Email",
+    emergency: "Emergency contact",
     stats: [["< 1 day", "typical reply"], ["3", "offices, one team"], ["NDA", "on request"]],
     formTitle: ["Tell us what", "you're building."] as [string, string],
     formEyebrow: "Enquiry",
@@ -57,6 +58,7 @@ const contactCopy = {
     whatsappText: "Jetzt chatten",
     call: "Anrufen",
     email: "E-Mail",
+    emergency: "Notfallkontakt",
     stats: [["< 1 Tag", "übliche Antwortzeit"], ["3", "Büros, ein Team"], ["NDA", "auf Wunsch"]],
     formTitle: ["Erzählen Sie uns,", "was Sie bauen."] as [string, string],
     formEyebrow: "Anfrage",
@@ -91,7 +93,7 @@ export function ContactView({ lang, service, idea }: { lang: Lang; service?: str
         telephone: site.phone,
         sameAs: site.sameAs,
         parentOrganization: { "@type": "Organization", name: legal.operator },
-        contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: site.phone, email: site.email, availableLanguage: ["English", "German", "Hindi", "Marathi"], areaServed: ["IN", "DE", "US"] }],
+        contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: site.phone, email: site.email, availableLanguage: ["English", "German", "Hindi", "Marathi"], areaServed: ["IN", "DE", "US"] }, { "@type": "ContactPoint", contactType: "emergency support", telephone: site.phone, email: site.emergencyEmail }],
         address: offices.filter((o) => o.postal).map((o) => ({ "@type": "PostalAddress", streetAddress: o.postal!.street, postalCode: o.postal!.postalCode, addressLocality: o.postal!.city, addressCountry: o.postal!.countryCode })),
       },
     },
@@ -123,7 +125,8 @@ export function ContactView({ lang, service, idea }: { lang: Lang; service?: str
           <ul className="pc-channels">
             {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer"><span className="pc-ico"><MessageCircle size={20} /></span><span><small>{c.whatsapp}</small><strong>{c.whatsappText}</strong></span><em>→</em></a></li>}
             <li><a href={telHref(site.phone)}><span className="pc-ico"><Phone size={20} /></span><span><small>{c.call}</small><strong>{site.phone}</strong></span><em>→</em></a></li>
-            {emails.map((e) => <li key={e}><a href={`mailto:${e}`}><span className="pc-ico"><Mail size={20} /></span><span><small>{c.email}</small><strong>{e}</strong></span><em>→</em></a></li>)}
+            {emails.map((e) => <li key={e}><a href={`mailto:${e}`}><span className="pc-ico"><Mail size={20} /></span><span><small>{c.email}</small><strong className="pc-mail">{e.split("@")[0]}@<wbr />{e.split("@")[1]}</strong></span><em>→</em></a></li>)}
+            <li><a href={`mailto:${site.emergencyEmail}`}><span className="pc-ico"><Mail size={20} /></span><span><small>{c.emergency}</small><strong className="pc-mail">{site.emergencyEmail.split("@")[0]}@<wbr />{site.emergencyEmail.split("@")[1]}</strong></span><em>→</em></a></li>
           </ul>
           <p className="pc-followTitle">{lang === "de" ? "ArqoraTech folgen" : "Follow ArqoraTech"}</p>
           <SocialLinks className="pc-social" label={lang === "de" ? "ArqoraTech in sozialen Netzwerken" : "ArqoraTech on social media"} />

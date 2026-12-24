@@ -35,6 +35,7 @@
 .ft-contact a { display: inline-flex; align-items: center; gap: .55rem; font-size: 14px; color: rgba(251, 244, 230, .88); transition: color .25s; }
 .ft-contact svg { color: #f0c27a; }
 .ft-contact a:hover { color: #f3c06e; }
+.ft-emLabel { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f0c27a; margin-right: .35rem; }
 .ft-social { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
 .ft .ft-social a { display: flex; align-items: center; justify-content: center; padding: 0; line-height: 0; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(240, 194, 122, .4); color: #f0c27a; transition: color .25s, border-color .25s, background .25s; }
 .ft .ft-social a:hover, .ft .ft-social a:focus-visible { color: #1a1206; background: #f0c27a; border-color: #f0c27a; }

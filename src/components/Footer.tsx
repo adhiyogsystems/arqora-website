@@ -12,8 +12,8 @@ import { dict } from "@/i18n/dict";
 import { legal, offices, primaryEmail, site, siteText, telHref, whatsappLink } from "@/lib/site";
 
 const copy = {
-  en: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, software, AI and growth, engineered by one team across three continents.", start: "Start a project", disciplines: "Disciplines", company: "Company", templates: "Website builder", contact: "Contact", follow: "Follow ArqoraTech", offices: "Offices", india: "Headquarters for engineering and delivery. Meetings online or in person." },
-  de: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, Software, KI und Wachstum, entwickelt von einem Team auf drei Kontinenten.", start: "Projekt starten", disciplines: "Disziplinen", company: "Unternehmen", templates: "Website-Baukasten", contact: "Kontakt", follow: "ArqoraTech folgen", offices: "Büros", india: "Hauptsitz für Entwicklung und Umsetzung. Termine online oder vor Ort." },
+  en: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, software, AI and growth, engineered by one team across three continents.", start: "Start a project", disciplines: "Disciplines", company: "Company", templates: "Website builder", contact: "Contact", emergency: "Emergency", follow: "Follow ArqoraTech", offices: "Offices", india: "Headquarters for engineering and delivery. Meetings online or in person." },
+  de: { lineA: "Intelligence,", lineB: "architected.", text: "Websites, Software, KI und Wachstum, entwickelt von einem Team auf drei Kontinenten.", start: "Projekt starten", disciplines: "Disziplinen", company: "Unternehmen", templates: "Website-Baukasten", contact: "Kontakt", emergency: "Notfall", follow: "ArqoraTech folgen", offices: "Büros", india: "Hauptsitz für Entwicklung und Umsetzung. Termine online oder vor Ort." },
 };
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -50,6 +50,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <ul className="ft-contact">
             {emails.map((e) => <li key={e}><a href={`mailto:${e}`}><Mail size={14} /> {e}</a></li>)}
             <li><a href={telHref(site.phone)}><Phone size={14} /> {site.phone}</a></li>
+            <li><a href={`mailto:${site.emergencyEmail}`} aria-label={`${c.emergency}: ${site.emergencyEmail}`}><Mail size={14} /> <span><small className="ft-emLabel">{c.emergency}</small> {site.emergencyEmail}</span></a></li>
           </ul>
           <SocialLinks className="ft-social" label={c.follow} only={["linkedin", "instagram", "facebook", "youtube"]} />
         </div>

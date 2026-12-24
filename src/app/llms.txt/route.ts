@@ -55,6 +55,7 @@ export function GET() {
     "",
     "## Contact",
     `- Email: ${site.email}`,
+    `- Emergency contact: ${site.emergencyEmail}`,
     ...offices.filter((o) => o.email).map((o) => `- Email (${o.country.en}): ${o.email}`),
     `- Phone / WhatsApp: ${site.phone}`,
     ...socials.map((x) => `- ${x.label}: ${x.url}`),

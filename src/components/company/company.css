@@ -145,3 +145,4 @@ a.co-shotWrap:hover { border-color: rgba(255, 220, 160, .7); box-shadow: 0 0 40p
 .pc-social a:hover, .pc-social a:focus-visible { color: #1a1206; background: #f0c27a; border-color: #f0c27a; }
 .pc-social svg { display: block; flex: none; }
 @media (max-width: 479px) { .pc-social { gap: .3rem; } .pc-social a { width: 36px; height: 36px; } .pc-social svg { width: 16px; height: 16px; } }
+.pc-channels a[href^="mailto"] strong.pc-mail { overflow-wrap: anywhere; word-break: normal; }

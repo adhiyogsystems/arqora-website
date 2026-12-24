@@ -34,7 +34,9 @@ export const site = {
   // Digits only, with country code, e.g. "919876543210". Empty hides WhatsApp links.
   whatsapp: "917972091210",
   phone: "+91 79720 91210",
-  email: "adhiyogsystems@gmail.com",
+  email: "info@arqoratech.com",
+  /** Shown as the emergency contact (urgent issues with a live site or system). */
+  emergencyEmail: "adhiyogsystems@gmail.com",
   /** Official profiles, also listed as sameAs in the Organization data for Google. */
   sameAs: socials.map((s) => s.url) as string[],
 };
