@@ -16,6 +16,7 @@ type Base = Pick<Project, "slug" | "name" | "url" | "image" | "stack">;
 type Text = Pick<Project, "category" | "summary" | "built">;
 
 const base: Base[] = [
+  { slug: "ss-academy", name: "SS Academy", url: "https://www.ssaeducare.com", image: "/work/ssaeducare.jpg", stack: ["Next.js", "SEO", "WhatsApp enquiries"] },
   { slug: "akkalkot-yatra", name: "Akkalkot Yatra", url: "https://www.akkalkotyatra.com", image: "/work/akkalkot-yatra.jpg", stack: ["Next.js", "TypeScript", "Vercel"] },
   {
     slug: "sukh-arogyam",
@@ -37,6 +38,17 @@ const base: Base[] = [
 
 const text: Record<Lang, Record<string, Text>> = {
   en: {
+    "ss-academy": {
+      category: "Education & coaching",
+      summary:
+        "The website of a Mumbai coaching institute, teaching since 2000, that prepares Std 6 and Std 9 students for the Dr. Homi Bhabha Young Scientist Exam, in the Ghatkopar classroom and in live online batches for students across India and overseas.",
+      built: [
+        "Admissions-focused website with enquiries sent straight to WhatsApp",
+        "Exam guides for Std 6 and Std 9, syllabus, dates and registration",
+        "Medal winners, faculty, photo and video gallery, and blog",
+        "Local SEO for Homi Bhabha Exam coaching in Mumbai",
+      ],
+    },
     "akkalkot-yatra": {
       category: "Tourism & pilgrimage",
       summary:
@@ -83,6 +95,17 @@ const text: Record<Lang, Record<string, Text>> = {
     },
   },
   de: {
+    "ss-academy": {
+      category: "Bildung & Nachhilfe",
+      summary:
+        "Die Website eines Nachhilfeinstituts in Mumbai, das seit 2000 Schüler der 6. und 9. Klasse auf den Dr. Homi Bhabha Young Scientist Exam vorbereitet, im Klassenzimmer in Ghatkopar und in Live-Online-Kursen für Schüler in ganz Indien und im Ausland.",
+      built: [
+        "Website für Anmeldungen, Anfragen direkt per WhatsApp",
+        "Prüfungsleitfäden für die 6. und 9. Klasse, Lehrplan, Termine und Anmeldung",
+        "Medaillengewinner, Lehrkräfte, Foto- und Videogalerie sowie Blog",
+        "Lokale SEO für Homi-Bhabha-Prüfungsvorbereitung in Mumbai",
+      ],
+    },
     "akkalkot-yatra": {
       category: "Tourismus & Pilgerreisen",
       summary:
