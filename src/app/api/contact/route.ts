@@ -3,13 +3,17 @@
  *
  * Set in Vercel → Settings → Environment Variables:
  *   RESEND_API_KEY  (required)  the Resend API key
- *   CONTACT_TO      (optional)  where enquiries go, default adhiyogsystems@gmail.com
+ *   CONTACT_TO      (optional)  extra addresses for enquiries, comma-separated. The site's main email
+ *                               (info@arqoratech.com) and adhiyogsystems@gmail.com always get a copy.
+ *                               Each address gets its own email, so one failing address never blocks the others.
  *   CONTACT_FROM    (optional)  sender, default "Arqora Website <onboarding@resend.dev>".
  *                               onboarding@resend.dev only delivers to the Resend account's own email;
  *                               verify arqoratech.com in Resend to send from e.g. hello@arqoratech.com.
  *
  * Without a key it answers 503 and the form falls back to WhatsApp / email, so no enquiry is lost.
  */
+
+import { site } from "@/lib/site";
 
 const limits = { name: 80, business: 120, contact: 120, interest: 80, budget: 60, message: 3000, lang: 4, page: 200 } as const;
 type Field = keyof typeof limits;
@@ -49,7 +53,7 @@ export async function POST(req: Request) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return Response.json({ ok: false, error: "not-configured" }, { status: 503 });
 
-  const to = process.env.CONTACT_TO || "adhiyogsystems@gmail.com";
+  const recipients = [...new Set([site.emergencyEmail, site.email, ...(process.env.CONTACT_TO ?? "").split(",")].map((e) => e.trim().toLowerCase()).filter(Boolean))];
   const from = process.env.CONTACT_FROM || "Arqora Website <onboarding@resend.dev>";
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.contact) ? v.contact : undefined;
 
@@ -72,12 +76,20 @@ export async function POST(req: Request) {
 </div>`;
   const text = `${rows.filter(([, x]) => x).map(([l, x]) => `${l}: ${x}`).join("\n")}\n\n${v.message}`;
 
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject: `Website enquiry: ${v.name}${v.business ? ` · ${v.business}` : ""}`, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
-  }).catch(() => null);
+  const subject = `Website enquiry: ${v.name}${v.business ? ` · ${v.business}` : ""}`;
+  // One email per inbox: if one address is rejected (e.g. a sender domain not yet verified), the others still arrive.
+  const sent = await Promise.all(
+    recipients.map((to) =>
+      fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to: [to], subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      })
+        .then((r) => r.ok)
+        .catch(() => false),
+    ),
+  );
 
-  if (!r || !r.ok) return Response.json({ ok: false, error: "send-failed" }, { status: 502 });
+  if (!sent.some(Boolean)) return Response.json({ ok: false, error: "send-failed" }, { status: 502 });
   return Response.json({ ok: true });
 }
